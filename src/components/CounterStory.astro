@@ -1,0 +1,271 @@
+---
+import Icon from "./Icon.astro";
+import Stamp from "./Stamp.astro";
+
+const steps = [
+  { id: "show", title: "Your customer opens their card", text: "They scanned your counter QR once to join. It opens in Chrome or Safari, with nothing to install." },
+  { id: "flip", title: "They flip it", text: "The back shows their code. It changes every 45 seconds and works once, so screenshots don't work." },
+  { id: "scan", title: "Your staff scan it", text: "Any phone with a camera and a browser. Each cashier signs in with their own 4-digit PIN." },
+  { id: "stamp", title: "The stamp lands", text: "It shows on the customer's card right away. A double tap still counts once." },
+  { id: "reward", title: "They get their reward", text: "You choose what it is. Staff hand it over, and a new card begins." },
+];
+---
+
+<section id="how-it-works" class="story">
+  <div class="pin">
+    <div class="wrap grid">
+      <div class="words">
+        <h2 class="h2">From nine stamps to free coffee.</h2>
+        <ol>
+          {steps.map((s, i) => (
+            <li class:list={[i === 0 && "is-now"]} data-step={s.id}>
+              <button type="button" aria-current={i === 0 ? "step" : undefined}>{s.title}</button>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="stage" aria-hidden="true">
+        <div class="night"></div>
+        <p class="count"><span class="roll"><b>9</b><b>10</b></span><small>of 10 stamps</small></p>
+
+        <div class="ticket"><Icon name="Coffee" size="1em" strokeWidth={1.6} /><span><b>Free brewed coffee</b>Ready to claim</span></div>
+
+        <div class="phone">
+          <p class="bar"><b>Kapihan Nene</b><span>Ana Reyes</span></p>
+          <div class="card">
+            <div class="flip">
+              <img class="face" src="/app-preview/card-kapihan.webp" width="1148" height="700" alt="" loading="lazy" decoding="async" />
+              <div class="face back">
+                <span><b>Kapihan<br />Nene</b><em>New code<br />in 45s</em></span>
+                <img src="/qr/qr-kapihan.svg" width="200" height="200" alt="" loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </div>
+          <p class="tally"><span class="roll"><b>9 of 10</b><b>10 of 10</b></span><span class="roll"><b>1 to go</b><b>Card full</b></span></p>
+          <div class="tiles">
+            {Array.from({ length: 10 }, (_, i) => <Stamp kind="kapihan" gift={i === 9} on={i < 9} />)}
+            <div class="next"></div>
+            <div class="press"><Stamp kind="kapihan" gift on /></div>
+          </div>
+          <p class="prize"><Icon name="Gift" size="1.5em" strokeWidth={1.7} />Free brewed coffee at 10</p>
+        </div>
+
+        <div class="staff">
+          <p class="bar"><b>Scan the card</b></p>
+          <div class="view">
+            <div class="seen"><img src="/qr/qr-kapihan.svg" width="200" height="200" alt="" loading="lazy" decoding="async" /></div>
+            <div class="finder"><i></i><i></i><i></i><i></i></div>
+            <span class="beam"></span>
+            <span class="tick"><Icon name="Check" size="58%" strokeWidth={3} /></span>
+          </div>
+          <p class="said"><span>Point at the code</span><span>Code accepted</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .story { background: var(--color-paper); }
+  .pin { min-height: 100svh; display: grid; align-items: center; overflow: clip; padding-block: 88px 28px; }
+  /* Everything in the scene is measured in --u: it is 100u tall and 121u wide, whatever the screen. */
+  .grid { --u: min(.8svh, 7.9px, .49vw); display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--u) * 121); gap: clamp(32px, 4.4vw, 76px); align-items: center; max-width: 1520px; }
+  .words .h2 { font-size: clamp(2.3rem, min(3.7vw, 7.4svh), 3.7rem); margin-bottom: clamp(16px, 3.4svh, 36px); }
+
+  /* The open step pushes the ones under it down. Only transforms move, so scrolling never re-flows the page. */
+  ol { --open: 112px; padding-bottom: var(--open); }
+  li { position: relative; transition: transform .55s var(--ease); }
+  li.is-now ~ li { transform: translateY(var(--open)); }
+  li::before, li::after { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 1px; background: #065F4633; }
+  li::after { height: 3px; background: var(--color-emerald); transform: scaleX(var(--p, 0)); transform-origin: left; }
+  li button { width: 100%; min-height: 48px; text-align: left; padding: clamp(8px, 1.4svh, 14px) 0; font: 700 clamp(1.15rem, 1.5vw, 1.4rem)/1.15 var(--font-display); letter-spacing: -.02em; color: var(--color-ink-dim); transition: color .3s; }
+  li.is-now button, li button:hover { color: var(--color-ink); }
+  li p { position: absolute; top: 100%; left: 0; right: 0; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s, transform .5s var(--ease), visibility 0s .2s; }
+  li.is-now p { opacity: 1; visibility: visible; transform: none; transition: opacity .4s .12s, transform .55s var(--ease), visibility 0s; }
+
+  .stage { position: relative; height: calc(var(--u) * 100); border-radius: 32px; overflow: hidden; isolation: isolate; background: var(--color-line-mint); }
+  .stage > * { position: absolute; }
+  .night { inset: 0; background: var(--color-forest-deep); opacity: 0; }
+
+  .phone { left: calc(var(--u) * 6); top: calc(var(--u) * 7); width: calc(var(--u) * 60); height: calc(var(--u) * 104); padding: calc(var(--u) * 3.2); border-radius: calc(var(--u) * 7); background: #fff; box-shadow: 0 0 0 calc(var(--u) * 1.2) #0c1311, 0 calc(var(--u) * 6) calc(var(--u) * 9) calc(var(--u) * -4) #043f2eaa; z-index: 3; }
+  .bar { display: flex; align-items: baseline; justify-content: space-between; height: calc(var(--u) * 9); padding: calc(var(--u) * 1) calc(var(--u) * 1.5) 0; font-size: max(13px, calc(var(--u) * 2.4)); line-height: 1.2; }
+  .bar b { font: 700 calc(var(--u) * 3.9)/1.1 var(--font-display); letter-spacing: -.02em; }
+  .card { position: relative; perspective: calc(var(--u) * 180); z-index: 2; }
+  .flip { position: relative; aspect-ratio: 1.64; transform-style: preserve-3d; will-change: transform; }
+  .face { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 4%/6.5%; backface-visibility: hidden; }
+  .back { display: flex; justify-content: space-between; padding: 4.5%; transform: rotateY(180deg); background: linear-gradient(135deg, #5A3B28, #1F0F08); color: #F8E7CF; }
+  .back span { display: flex; flex-direction: column; justify-content: space-between; }
+  .back b { font: 700 calc(var(--u) * 4.3)/1.02 var(--font-display); letter-spacing: -.02em; }
+  .back em { font-style: normal; font-size: max(12px, calc(var(--u) * 2.3)); line-height: 1.35; }
+  .back img { width: auto; height: 100%; aspect-ratio: 1; padding: 2.6%; border-radius: 10px; background: #fff; }
+  .tally { display: flex; justify-content: space-between; margin: calc(var(--u) * 4) calc(var(--u) * .5) calc(var(--u) * 2.6); font: 700 calc(var(--u) * 4.2)/1.2 var(--font-display); letter-spacing: -.02em; }
+  .tally .roll + .roll { color: var(--color-emerald); text-align: right; }
+  .roll { display: block; height: 1.2em; overflow: hidden; }
+  .roll b { display: block; height: 1.2em; line-height: 1.2; font-weight: 700; will-change: transform; }
+  .tiles { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: calc(var(--u) * 1.7); color: #3A2114; }
+  .press, .next { position: absolute; right: 0; bottom: 0; width: calc((100% - var(--u) * 6.8) / 5); }
+  .prize { display: flex; align-items: center; gap: .6em; margin-top: calc(var(--u) * 3.4); padding: calc(var(--u) * 2.2) calc(var(--u) * 2.6); border-radius: calc(var(--u) * 2); background: var(--color-paper); color: var(--color-forest); font-weight: 650; font-size: max(13px, calc(var(--u) * 2.6)); line-height: 1.2; }
+  .next { aspect-ratio: 1; border-radius: 9%; box-shadow: 0 0 0 calc(var(--u) * .5) var(--color-emerald-bright); }
+  .press { opacity: 0; will-change: transform; }
+
+  .count { left: calc(var(--u) * 71); top: calc(var(--u) * 15); font: 700 calc(var(--u) * 40)/1 var(--font-display); letter-spacing: -.07em; color: var(--color-forest-deep); z-index: 1; }
+  .count .roll { height: .86em; margin-left: -.05em; padding-right: .06em; }
+  .count .roll b { height: .86em; line-height: .84; }
+  .count small { display: block; margin-top: .5em; font-size: calc(var(--u) * 5); letter-spacing: -.02em; }
+
+  .ticket { left: calc(var(--u) * 70); top: calc(var(--u) * 66); width: calc(var(--u) * 45); display: flex; align-items: center; gap: calc(var(--u) * 2.4); padding: calc(var(--u) * 4) calc(var(--u) * 3.4); border-radius: calc(var(--u) * 3); background: var(--color-lime); color: var(--color-forest-deep); font-size: max(13px, calc(var(--u) * 2.5)); line-height: 1.35; z-index: 2; visibility: hidden; will-change: transform; }
+  .ticket :global(svg) { font-size: calc(var(--u) * 7); }
+  .ticket b { display: block; font: 700 calc(var(--u) * 3.55)/1.15 var(--font-display); letter-spacing: -.025em; white-space: nowrap; }
+
+  .staff { left: calc(var(--u) * 70); top: calc(var(--u) * 9); width: calc(var(--u) * 43); height: calc(var(--u) * 82); padding: calc(var(--u) * 3); border-radius: calc(var(--u) * 6.4); background: #0F1F19; color: #fff; box-shadow: 0 0 0 calc(var(--u) * 1.1) #0c1311, 0 0 0 calc(var(--u) * 1.4) #ffffff2e; z-index: 4; visibility: hidden; will-change: transform; }
+  .view { position: relative; height: calc(var(--u) * 54); border-radius: calc(var(--u) * 3); overflow: hidden; background: linear-gradient(135deg, #5A3B28, #1F0F08); display: grid; place-items: center; }
+  .view > * { grid-area: 1 / 1; }
+  .seen { width: 62%; padding: 3%; border-radius: 8px; background: #fff; will-change: transform; }
+  .seen img { display: block; width: 100%; height: auto; }
+  .finder { position: relative; width: 78%; aspect-ratio: 1; will-change: transform; }
+  .finder i { position: absolute; width: 20%; height: 20%; border: calc(var(--u) * .8) solid #fff; border-radius: 28% 0 0; border-right: 0; border-bottom: 0; }
+  .finder i:nth-child(2) { right: 0; rotate: 90deg; }
+  .finder i:nth-child(3) { right: 0; bottom: 0; rotate: 180deg; }
+  .finder i:nth-child(4) { bottom: 0; rotate: 270deg; }
+  .beam { width: 74%; height: calc(var(--u) * .7); border-radius: 9px; background: var(--color-lime); opacity: 0; will-change: transform; }
+  .tick { display: grid; place-items: center; width: 40%; aspect-ratio: 1; border-radius: 28%; background: var(--color-lime); color: var(--color-forest-deep); visibility: hidden; will-change: transform; }
+  .said { display: grid; margin-top: calc(var(--u) * 3.4); text-align: center; font: 700 calc(var(--u) * 3.6)/1.2 var(--font-display); letter-spacing: -.02em; }
+  .said span { grid-area: 1 / 1; }
+  .said span + span { opacity: 0; color: var(--color-lime); }
+
+  @media (width < 900px) {
+    .pin { min-height: 0; padding-block: var(--section); }
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .words { display: contents; }
+    .words .h2 { margin: 0; font-size: clamp(2.6rem, 8vw, 4rem); }
+    .stage { --u: min(.78vw, 6.6px); order: 1; }
+    ol { order: 2; }
+  }
+  @media (width < 640px) {
+    .stage { --u: min(1.3vw, 6px); height: calc(var(--u) * 106); border-radius: 26px; }
+    .phone { left: calc(50% - var(--u) * 30); }
+    .count { display: none; }
+    .staff { left: auto; right: calc(var(--u) * 3); }
+    .ticket { left: calc(50% - var(--u) * 30); top: calc(var(--u) * 87); width: calc(var(--u) * 60); padding-block: calc(var(--u) * 3.4); z-index: 5; }
+    .ticket b { font-size: calc(var(--u) * 4.4); }
+  }
+  @media (scripting: none) {
+    ol { padding: 0; }
+    li.is-now ~ li { transform: none; }
+    li p { position: static; opacity: 1; visibility: visible; transform: none; padding-bottom: 14px; }
+  }
+</style>
+
+<script>
+  import gsap from "gsap";
+  import "../scripts/warm";
+  import { whenIdle } from "../scripts/later";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  gsap.registerPlugin(ScrollTrigger);
+
+  const root = document.querySelector<HTMLElement>("#how-it-works")!;
+  const q = gsap.utils.selector(root);
+  const steps = q<HTMLElement>("[data-step]"), list = q<HTMLElement>("ol")[0], stage = q<HTMLElement>(".stage")[0];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Each step is one unit: it moves for about 0.6, then holds still so it can be read.
+  const HOLD = 0.82, END = 5;
+
+  function build(narrow: boolean) {
+    const u = stage.offsetHeight / 100;
+    const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.inOut" } });
+    const flip = q(".flip"), phone = q(".phone"), staff = q(".staff");
+    gsap.set(q(".press, .staff, .ticket, .tick"), { autoAlpha: 0 });
+
+    // 1. The phone comes up with the card on it.
+    tl.fromTo(phone, { y: 13 * u, rotate: -5 }, { y: 0, rotate: 0, duration: 0.55, ease: "power2.out" }, 0)
+      .fromTo(flip, { rotateX: 10, rotateY: -20 }, { rotateX: 0, rotateY: 0, duration: 0.6, ease: "power2.out" }, 0)
+      .fromTo(q(".next"), { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power2.out" }, 0.4)
+      // 2. The card turns and lifts, so the code is large and flat.
+      .to(flip, { rotateY: 180, duration: 0.6 }, 1)
+      .fromTo(q(".card"), { scale: 1 }, { scale: narrow ? 1.04 : 1.09, y: narrow ? 0 : 2 * u, duration: 0.6 }, 1)
+      // 3. The staff phone slides in and reads it.
+      .to(q(".night"), { opacity: 1, duration: 0.25, ease: "none" }, 2)
+      .to(q(".count"), { autoAlpha: 0, x: 8 * u, duration: 0.2 }, 2)
+      .set(staff, { autoAlpha: 1 }, 2)
+      .fromTo(staff, { x: 58 * u, rotate: 9 }, { x: 0, rotate: 0, duration: 0.34, ease: "power3.out" }, 2)
+      .to(phone, { x: narrow ? -20 * u : 0, duration: 0.34 }, 2)
+      .fromTo(q(".seen"), { x: 9 * u, y: -7 * u, rotate: 11, scale: 0.8 }, { x: 0, y: 0, rotate: 0, scale: 1, duration: 0.24 }, 2.2)
+      .fromTo(q(".finder"), { scale: 1.22 }, { scale: 1, duration: 0.14, ease: "back.out(2)" }, 2.4)
+      .set(q(".beam"), { opacity: 1 }, 2.5)
+      .fromTo(q(".beam"), { y: -14 * u }, { y: 14 * u, duration: 0.16, ease: "sine.inOut" }, 2.5)
+      .set(q(".beam"), { opacity: 0 }, 2.66)
+      .fromTo(q(".tick"), { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.1, ease: "back.out(2)" }, 2.66)
+      .to(q(".said span:first-child"), { opacity: 0, duration: 0.04 }, 2.64)
+      .to(q(".said span:last-child"), { opacity: 1, duration: 0.05 }, 2.68)
+      // 4. Staff phone leaves, the card turns back, the tenth stamp lands.
+      .to(staff, { x: 58 * u, rotate: 7, duration: 0.3, ease: "power2.in" }, 3)
+      .set(staff, { autoAlpha: 0 }, 3.3)
+      .to(q(".night"), { opacity: 0, duration: 0.25, ease: "none" }, 3.05)
+      .to(phone, { x: 0, duration: 0.3 }, 3.04)
+      .to(q(".count"), { autoAlpha: 1, x: 0, duration: 0.2 }, 3.18)
+      .to(flip, { rotateY: 360, duration: 0.36 }, 3.04)
+      .to(q(".card"), { scale: 1, y: 0, duration: 0.36 }, 3.04)
+      .set(q(".press"), { autoAlpha: 1 }, 3.4)
+      .fromTo(q(".press"), { scale: 3.4, rotate: -22, y: -16 * u }, { scale: 1, rotate: 0, y: 0, duration: 0.17, ease: "power3.in" }, 3.4)
+      .to(q(".next"), { opacity: 0, scale: 1.7, duration: 0.14, ease: "power2.out" }, 3.57)
+      .to(phone, { keyframes: { y: [0, 1.3 * u, 0] }, duration: 0.12, ease: "none" }, 3.57)
+      .to(q(".roll b"), { yPercent: -100, duration: 0.15, ease: "power3.out" }, 3.57)
+      // 5. The whole row moves once and the reward comes out.
+      .to(q(".tiles > .stamp:not(:nth-child(10)), .press"), { keyframes: { y: [0, -1.6 * u, 0] }, stagger: 0.022, duration: 0.2, ease: "sine.inOut" }, 4)
+      .set(q(".ticket"), { autoAlpha: 1 }, 4.14)
+      .fromTo(q(".ticket"), narrow ? { y: 34 * u } : { x: -56 * u, rotate: -3 }, { x: 0, y: 0, rotate: 0, duration: 0.42, ease: "back.out(1.15)" }, 4.14)
+      .to({}, { duration: END - 4.56 }, 4.56);
+
+    let now = 0;
+    const last: number[] = [];
+    tl.eventCallback("onUpdate", () => {
+      const t = tl.time(), n = Math.min(4, Math.floor(t + 0.001));
+      if (n !== now) {
+        steps.forEach((s, i) => { s.classList.toggle("is-now", i === n); s.querySelector("button")!.toggleAttribute("aria-current", false); });
+        steps[n].querySelector("button")!.setAttribute("aria-current", "step");
+        now = n;
+      }
+      steps.forEach((s, i) => { const p = gsap.utils.clamp(0, 1, t - i); if (p !== last[i]) s.style.setProperty("--p", (last[i] = p).toFixed(3)); });
+    });
+    // Draw every part once now, so nothing is prepared for the first time in the middle of a scroll.
+    tl.time(END).time(0);
+    return tl;
+  }
+
+  const room = () => list.style.setProperty("--open", `${Math.max(...steps.map((s) => s.querySelector("p")!.offsetHeight)) + 18}px`);
+
+  whenIdle(() => {
+    room();
+    document.fonts?.ready.then(room);
+    // Pictures are decoded before the section arrives.
+    root.querySelectorAll("img").forEach((img) => { img.loading = "eager"; img.decode?.().catch(() => {}); });
+    let w = innerWidth;
+    addEventListener("resize", () => { if (innerWidth !== w) { w = innerWidth; room(); } }, { passive: true });
+
+    gsap.matchMedia().add({ wide: "(min-width: 900px) and (min-height: 600px)", small: "(max-width: 899px), (max-height: 599px)", narrow: "(max-width: 639px)" }, (ctx) => {
+      const { wide, narrow } = ctx.conditions as { wide: boolean; narrow: boolean };
+      const tl = build(narrow);
+      let trigger: ScrollTrigger | undefined;
+      if (reduced) tl.time(END);
+      // The page scroll is already smoothed, so the scene follows it exactly.
+      else if (wide) trigger = ScrollTrigger.create({ trigger: q(".pin")[0], start: "top top", end: "+=380%", pin: true, scrub: true, animation: tl, refreshPriority: 1 });
+      else ScrollTrigger.create({ trigger: stage, start: "top 60%", once: true, onEnter: () => gsap.to(tl, { time: END, duration: 11, ease: "none", overwrite: true }) });
+
+      const off = steps.map((s, i) => {
+        const run = () => {
+          if (reduced) tl.time(i + HOLD);
+          else if (trigger) {
+            const y = trigger.start + ((i + HOLD) / END) * (trigger.end - trigger.start);
+            window.__sulitapScrollTo ? window.__sulitapScrollTo(y) : scrollTo(0, y);
+          } else { tl.time(i); gsap.to(tl, { time: i + 0.98, duration: 2.1, ease: "none", overwrite: true }); }
+        };
+        const b = s.querySelector("button")!;
+        b.addEventListener("click", run);
+        return () => b.removeEventListener("click", run);
+      });
+      return () => off.forEach((f) => f());
+    });
+  });
+</script>

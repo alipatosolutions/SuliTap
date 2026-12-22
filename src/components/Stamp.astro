@@ -1,0 +1,47 @@
+---
+import Icon from "./Icon.astro";
+interface Props { kind: string; gift?: boolean; on?: boolean; class?: string }
+const { kind, gift = false, on = false, class: cls = "" } = Astro.props;
+const icon = gift ? "Gift" : ({ kapihan: "Coffee", gupit: "Scissors", panaderia: "Croissant", linis: "Shirt", sulitap: "Check" } as Record<string, string>)[kind];
+const seal = Array.from({ length: 36 }, (_, i) => {
+  const r = i % 2 ? 43 : 49;
+  return [50 + r * Math.cos((i * Math.PI) / 18), 50 + r * Math.sin((i * Math.PI) / 18)].map((n) => n.toFixed(1)).join(",");
+}).join(" ");
+---
+<span class:list={["stamp", `k-${kind}`, on && "is-on", gift && "is-gift", cls]} aria-hidden="true">
+  <span class="well">{icon && <Icon name={icon} size="42%" strokeWidth={1.5} />}</span>
+  <span class="mark">
+    {kind === "panaderia" && <svg viewBox="0 0 100 100"><polygon points={seal} fill="#E9B955" /></svg>}
+    {kind === "ganda" && (
+      <svg viewBox="0 0 100 100">
+        {[0, 72, 144, 216, 288].map((a) => <path d="M50 52C36 40 33 16 50 5C67 16 64 40 50 52Z" fill="#B8664D" stroke="#7D3A28" stroke-width="1.5" transform={`rotate(${a} 50 52)`} />)}
+        <circle cx="50" cy="52" r="7" fill="#F6D9C8" />
+      </svg>
+    )}
+    {icon && <Icon name={icon} size="46%" strokeWidth={1.7} />}
+  </span>
+</span>
+
+<style is:global>
+  .stamp { position: relative; display: block; width: 100%; aspect-ratio: 1; }
+  .stamp > span { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; }
+  .stamp > span > svg { grid-area: 1 / 1; }
+  .stamp .well { border: 1.5px solid color-mix(in srgb, currentColor 38%, transparent); opacity: .8; }
+  .stamp .mark { visibility: hidden; }
+  .stamp.is-on .mark { visibility: visible; }
+  .stamp.is-on .well { opacity: 0; }
+  .k-kapihan > span { border-radius: 9%; }
+  .k-kapihan .mark { background: url(/app-preview/card-kapihan.webp) 12.4% 43% / 1060% auto; color: #3A2114; box-shadow: 0 6px 16px -6px #0009, inset 0 0 0 1px #fff6; }
+  .k-sulitap > span { border-radius: 24%; }
+  .k-sulitap .mark { background: #D9F99D; color: #065F46; }
+  .k-perlas .mark { background: radial-gradient(circle at 33% 25%, #F5B9C4 0 4%, #8C2B3A 10%, #4A0F1C 38%, #1D0409 78%); box-shadow: 0 8px 16px -6px #4A0A2299, inset -3px -5px 10px #A63C4F66; }
+  .k-perlas .mark::after { content: ""; position: absolute; inset: 12% 48% 62% 20%; border-radius: 50%; background: #fff9; filter: blur(2px); transform: rotate(-28deg); }
+  .k-perlas .mark svg { color: #FFC2CF; }
+  .k-gupit .mark { background: linear-gradient(145deg, #fff, #D8D8DC); color: #B01217; box-shadow: 0 6px 14px -6px #000; }
+  .k-panaderia .mark { color: #12301F; filter: drop-shadow(0 4px 6px #0006); }
+  .k-panaderia .mark > svg:first-child { width: 104%; height: 104%; }
+  .k-linis .mark { background: radial-gradient(circle at 32% 24%, #CDEBFF 0 5%, #4E9CCB 22%, #14598A 66%, #0B3A63); color: #fff; box-shadow: 0 8px 16px -7px #0B3A63, inset 0 -3px 8px #8FE0FF88; }
+  .k-ganda .mark { filter: drop-shadow(0 4px 5px #4A1A1055); }
+  .k-ganda .mark > svg:first-child { width: 108%; height: 108%; }
+  .k-ganda .mark > svg + svg { width: 30%; height: 30%; color: #4A1A10; }
+</style>

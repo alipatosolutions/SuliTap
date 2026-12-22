@@ -11,6 +11,7 @@ const demoLink = Astro.url.pathname.startsWith("/demo") ? "#schedule" : "/demo/"
   id="chat-launcher"
   popovertarget="sulitap-chat"
   aria-label="Open SuliTap chat"
+  data-chat-fab
   class="fixed bottom-4 right-4 z-40 grid size-13 sm:size-15 place-items-center rounded-full bg-emerald text-white ring-2 ring-white shadow-[0_6px_24px_#043f2e40] hover:bg-emerald-dark cursor-pointer motion-safe:transition-colors"
 >
   <Icon name="MessageCircle" size={27} strokeWidth={2.2} />
@@ -23,7 +24,7 @@ const demoLink = Astro.url.pathname.startsWith("/demo") ? "#schedule" : "/demo/"
       <SuliTapLogo size={25} color="currentColor" />
     </span>
     <div class="flex-1">
-      <h2 id="chat-title" class="font-display text-xl font-extrabold tracking-tight leading-tight">SuliTap</h2>
+      <h2 id="chat-title" class="font-display text-xl font-bold tracking-tight leading-tight">SuliTap</h2>
       <p class="text-xs font-medium text-mint">Automated assistant</p>
     </div>
     <button type="button" aria-label="Close chat" popovertarget="sulitap-chat" popovertargetaction="hide"
@@ -65,6 +66,9 @@ const demoLink = Astro.url.pathname.startsWith("/demo") ? "#schedule" : "/demo/"
 </aside>
 
 <style>
+  #sulitap-chat header :focus-visible { outline-color: #fff; }
+  #sulitap-chat input:focus-visible { outline: 0; }
+  #sulitap-chat form:focus-within { outline: 2px solid var(--color-emerald); outline-offset: 1px; }
   #chat-launcher, #sulitap-chat {
     right: max(1rem, env(safe-area-inset-right));
     bottom: max(1rem, env(safe-area-inset-bottom));
@@ -134,6 +138,27 @@ const demoLink = Astro.url.pathname.startsWith("/demo") ? "#schedule" : "/demo/"
       text: "Email us at hello@sulitap.ph. Our team replies within one working day.",
       link: { label: "Email our team", href: "mailto:hello@sulitap.ph" },
     },
+    {
+      match: /\b(upload|own (logo|icon|image|picture))\b/,
+      text: "For stamps, you choose from our icons and shapes. Uploading your own stamp icon is not available yet. Your card itself is designed around your brand.",
+      link: { label: "Make a stamp", href: "/#make-a-stamp" },
+    },
+    {
+      match: /\b(icons?|shapes?|own (stamps?|events?)|(create|make|design)\b.*\b(stamps?|events?))\b/,
+      text: faqs.stamps.a,
+      link: { label: "Make a stamp", href: "/#make-a-stamp" },
+    },
+    {
+      match: /\b(design|custom|customi[sz]ed?|personali[sz]ed?|templates?|samples?)\b/,
+      text: faqs.custom.a,
+      link: { label: "See sample cards", href: "/#cards" },
+    },
+    {
+      match: /\b(seasons?|seasonal|halloween|christmas|summer|holidays?|events?|promos?)\b/,
+      text: "Yes. A shop can run a seasonal card next to its regular one, each with its own stamps, reward and QR code. Starter runs 2 cards at once, Growth runs 5.",
+      link: { label: "See seasonal cards", href: "/#seasons" },
+    },
+    { match: /\b(near ?by|location|gps|geofenc\w*)\b/, text: "SuliTap doesn’t track where your customers are. You can send messages such as one stamp to go, double stamps or a birthday treat." },
     { match: /\b(forgot|forget|forgets|forgotten|lost|without|no|walang)\b.*\b(phone|mobile|cellphone)\b/, text: faqs.phone.a },
     { match: /\b(privacy|private|customer data|other shops|other stores|customer list)\b/, text: faqs.privacy.a },
     { match: /\b(fake|fraud|secure|security|cheat|cheating|screenshots?|pin)\b/, text: faqs.security.a },
@@ -155,8 +180,8 @@ const demoLink = Astro.url.pathname.startsWith("/demo") ? "#schedule" : "/demo/"
     },
     {
       match: /\b(trial|free|sign up|signup|start|started|register|subscribe|subukan)\b/,
-      text: "Try either plan free for 14 days. There’s no setup fee or credit card required upfront. Email us with your business name to get started.",
-      link: { label: "Request a trial", href: "mailto:hello@sulitap.ph?subject=Start%20a%20SuliTap%20trial" },
+      text: "Try either plan free for 14 days. There’s no setup fee or credit card required upfront. The easiest way to start is a short demo with our team.",
+      link: { label: "Book a demo", href: booking.href },
     },
     { match: /\b(pay|payments?|gcash|maya|visa|mastercard|credit card)\b/, text: "You can pay for your plan with GCash, Maya, Visa or Mastercard." },
     {
@@ -164,11 +189,11 @@ const demoLink = Astro.url.pathname.startsWith("/demo") ? "#schedule" : "/demo/"
       text: "SuliTap works for food, beauty, fitness and service businesses. You choose what earns a stamp and which reward your regulars get.",
       link: { label: "See industries", href: "/#industries" },
     },
-    { match: /\b(set (?:it )?up|setup|design|custom|customize|training|onboarding|logo|menu)\b/, text: faqs.setup.a },
+    { match: /\b(set (?:it )?up|setup|training|onboarding|logo|menu)\b/, text: faqs.setup.a },
     {
       match: /\b(work|works|paano|what is sulitap|qr|scan|cards?|stamps?|rewards?|loyalty|redeem)\b/,
       text: "Customers scan your counter QR to join. On each visit, staff scan the customer’s code to add a stamp. When the card fills up, the customer can claim your reward.",
-      link: { label: "Try the live card", href: "/#live-demo" },
+      link: { label: "Press a stamp yourself", href: "/#cards" },
     },
     { match: /^(hi|hey|hello|kumusta|kamusta|help)\b/, text: "Hi! Ask me about pricing, setup, stamp cards or booking a demo." },
     { match: /\b(thanks|thank you|salamat)\b/, text: "You’re welcome!" },

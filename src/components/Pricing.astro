@@ -3,135 +3,80 @@ import Icon from "./Icon.astro";
 import { plans } from "../data/shopInfo";
 ---
 
-<section id="pricing" class="py-24 lg:py-32 bg-mint border-y border-line">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
-      <div>
-        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-lime text-xs font-bold uppercase tracking-[0.14em] text-forest mb-4 shadow-2xs">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald"></span>
-          14-day free trial on every plan
-        </div>
-        <h2 data-split-heading class="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-[-0.04em] leading-[0.95] text-forest">
-          Simple peso plans.
-        </h2>
-        <p data-reveal="up" class="text-lg text-ink-muted mt-4 max-w-xl">
-          Try SuliTap free for 14 days with zero setup fee and no credit card upfront.
-          Pay via GCash or Maya only if your regulars keep coming back.
-        </p>
-      </div>
-      <div
-        id="pricing-billing-group"
-        data-flip-group
-        class="relative inline-flex rounded-full bg-white border border-line p-1 self-start lg:self-end shadow-2xs"
-      >
-        <span
-          data-flip-indicator
-          class="pointer-events-none absolute top-0 left-0 rounded-full bg-emerald shadow-xs z-0"
-        ></span>
-        <button type="button" data-billing="monthly" data-flip-active="true" class="billing-btn relative z-10 px-5 py-2 rounded-full text-sm font-bold text-white transition-colors cursor-pointer">Monthly</button>
-        <button type="button" data-billing="annual" data-flip-active="false" class="billing-btn relative z-10 px-5 py-2 rounded-full text-sm font-bold text-ink-muted hover:text-ink transition-colors cursor-pointer">Yearly <span class="opacity-75">(−2 mo)</span></button>
+<section id="pricing" class="sec">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h2" data-split>Simple peso plans.</h2>
+      <div id="pricing-billing-group" class="seg" data-flip-group role="group" aria-label="Billing">
+        <span data-flip-indicator></span>
+        <button type="button" data-billing="monthly" data-flip-active="true" aria-pressed="true">Monthly</button>
+        <button type="button" data-billing="annual" data-flip-active="false" aria-pressed="false">Yearly, 2 months free</button>
       </div>
     </div>
 
-    <div data-stagger-group data-stagger-delay="0.1" class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+    <div class="plans">
       {plans.map((p) => (
-        <div
-          data-stagger-item
-          data-spotlight-card
-          class:list={[
-            "rounded-[32px] p-8 sm:p-9 flex flex-col justify-between relative overflow-hidden transition-transform duration-300",
-            p.featured
-              ? "spotlight-card-dark forest-band text-white shadow-[0_28px_65px_-20px_rgba(6,95,70,0.45)] md:-translate-y-2 hover:md:-translate-y-3"
-              : "spotlight-card bg-white border border-line shadow-2xs hover:-translate-y-1 hover:shadow-lg",
-          ]}
-        >
-          {p.featured && (
-            <span class="absolute top-6 right-6 text-[11px] font-bold uppercase tracking-wider bg-lime text-ink px-3 py-1 rounded-full">
-              Most popular
-            </span>
-          )}
-          <div>
-            <h3 class={`font-display text-3xl font-extrabold ${p.featured ? "text-white" : "text-ink"}`}>{p.name}</h3>
-            <p class={p.featured ? "text-white/75 mt-1" : "text-ink-muted mt-1"}>{p.who}</p>
-            <p class="mt-7 flex items-baseline gap-1.5">
-              <span class={`price font-display text-6xl font-extrabold tracking-tight ${p.featured ? "text-white" : "text-ink"}`} data-monthly={p.monthly} data-annual={p.annual}>{p.monthly}</span>
-              <span class={`period text-sm font-semibold ${p.featured ? "text-white/70" : "text-ink-dim"}`}>/month</span>
-            </p>
-            <p class={`note text-sm font-semibold mt-1.5 ${p.featured ? "text-lime" : "text-emerald-dark"}`} data-monthly={p.note} data-annual={p.noteAnnual}>{p.note}</p>
-            <ul class="mt-8 space-y-3">
-              {p.features.map((f) => (
-                <li class={`flex items-center gap-3 font-medium ${p.featured ? "text-white/95" : "text-ink"}`}>
-                  <Icon name="Check" size={17} strokeWidth={2.6} class={p.featured ? "text-lime" : "text-emerald"} />
-                  <span>{f}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <a
-            href="#pilot"
-            data-magnetic={p.featured ? "0.2" : undefined}
-            class:list={[
-              "mt-9 inline-flex w-full items-center justify-center rounded-full h-13 py-3.5 font-bold transition-all",
-              p.featured
-                ? "btn-sheen bg-emerald text-white hover:bg-emerald-dark shadow-sm"
-                : "bg-emerald text-white hover:bg-emerald-dark hover:-translate-y-0.5",
-            ]}
-          >
-            {p.cta}
-          </a>
-        </div>
+        <article class:list={["plan", p.featured && "is-main"]}>
+          <h3 class="h3">{p.name}</h3>
+          <p>{p.who}</p>
+          <p class="price" data-monthly={p.monthly} data-annual={p.annual}><span class="roll"><b>{p.monthly}</b></span><small data-period>a month</small></p>
+          <ul>{p.features.map((f) => <li><Icon name="Check" size={19} strokeWidth={2.5} />{f}</li>)}</ul>
+          <a class:list={["btn", !p.featured && "btn-line"]} href="/demo/">Book a demo <Icon name="ArrowRight" size={18} strokeWidth={2.2} /></a>
+        </article>
       ))}
     </div>
 
-    <!-- Concierge Done-For-You Callout -->
-    <div data-reveal="up" class="max-w-4xl mx-auto mt-8 rounded-[28px] bg-white border border-line p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5 shadow-2xs">
-      <div>
-        <p class="text-xs font-bold uppercase tracking-[0.14em] text-emerald-dark mb-1">Prefer us to set it up with you?</p>
-        <p class="text-base font-bold text-ink">
-          We design your first card, enter your menu, prepare your counter QR stand, and train your staff.
-        </p>
-        <p class="text-xs text-ink-muted mt-1">
-          Included in your 14-day free trial · GCash &amp; Maya via QR Ph, Visa &amp; Mastercard supported.
-        </p>
-      </div>
-      <a
-        href="/demo/"
-        data-magnetic="0.2"
-        class="btn-sheen shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-emerald hover:bg-emerald-dark text-white text-sm font-bold group"
-      >
-        Book a demo
-        <Icon name="ArrowRight" size={15} strokeWidth={2.4} class="group-hover:translate-x-0.5 transition-transform" />
-      </a>
+    <div class="foot" data-reveal>
+      <p><b>We set it up for you.</b> We design your first card, add your menu, prepare your counter QR and train your staff. No setup fee.</p>
+      <p><b>Pay the way you already do.</b> GCash and Maya through QR Ph, Visa or Mastercard. No credit card to start the trial.</p>
+      <p><b>Stop anytime.</b> Rewards your customers already earned are not deleted. *Fair use applies.</p>
     </div>
-    <p class="max-w-4xl mx-auto mt-4 text-right text-xs text-ink-dim">*Fair use applies. Cancel anytime during your 14-day free trial.</p>
   </div>
 </section>
 
+<style>
+  #pricing { padding-bottom: 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 28px; }
+  .plans { display: grid; grid-template-columns: 1.35fr 1fr; margin-top: clamp(32px, 4.6vw, 68px); }
+  .plan { padding: clamp(26px, 3.6vw, 56px); border-radius: 0 28px 28px 0; background: var(--color-paper); }
+  .is-main { border-radius: 28px 0 0 28px; background: var(--color-emerald-dark); color: #fff; }
+  .is-main .btn { --b: #fff; --f: var(--color-emerald-dark); }
+  .is-main :focus-visible { outline-color: #fff; }
+  .plan > p { margin-top: 4px; }
+  .price { display: flex; align-items: baseline; gap: 12px; margin: clamp(26px, 3vw, 46px) 0 !important; }
+  .roll { display: block; overflow: hidden; padding: .06em .05em .06em 0; margin-block: -.06em; font: 700 clamp(4.2rem, 7.6vw, 7.6rem)/.86 var(--font-display); letter-spacing: -.055em; }
+  .plan:not(.is-main) .roll { font-size: clamp(3.4rem, 5.2vw, 5.2rem); }
+  .roll b { display: block; font-weight: 700; }
+  small { font-size: 1.05rem; font-weight: 600; white-space: nowrap; }
+  ul { display: grid; gap: 12px 28px; margin-bottom: clamp(28px, 3vw, 44px); }
+  .is-main ul { grid-template-columns: 1fr 1fr; }
+  li { display: flex; gap: 11px; align-items: center; font-weight: 550; }
+  .foot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px clamp(28px, 4vw, 64px); margin-top: 44px; color: var(--color-ink-muted); }
+  .foot b { display: block; color: var(--color-ink); }
+  @media (width < 900px) {
+    .plans, .foot { grid-template-columns: minmax(0, 1fr); }
+    .is-main { border-radius: 26px 26px 0 0; }
+    .plan:not(.is-main) { border-radius: 0 0 26px 26px; }
+    .seg { width: 100%; }
+    .seg button { flex: 1 1 auto; padding-inline: .5em; white-space: nowrap; }
+  }
+  @media (width < 560px) { .is-main ul { grid-template-columns: 1fr; } .btn { width: 100%; } }
+</style>
+
 <script>
-  const billingGroup = document.getElementById("pricing-billing-group");
-  const btns = document.querySelectorAll<HTMLButtonElement>(".billing-btn");
-  btns.forEach((btn) =>
-    btn.addEventListener("click", () => {
-      const mode = btn.dataset.billing as "monthly" | "annual";
-      btns.forEach((b) => {
-        const on = b === btn;
-        b.setAttribute("data-flip-active", String(on));
-        b.classList.toggle("text-white", on);
-        b.classList.toggle("text-ink-muted", !on);
-        b.classList.toggle("hover:text-ink", !on);
-      });
-      window.__sulitapFlipIndicator?.(billingGroup, btn);
-      document.querySelectorAll<HTMLElement>(".price, .note").forEach((el) => {
-        el.textContent = el.dataset[mode] || "";
-        if (el.classList.contains("price")) {
-          el.classList.remove("animate-price-roll");
-          void el.offsetWidth;
-          el.classList.add("animate-price-roll");
-        }
-      });
-      document.querySelectorAll<HTMLElement>(".period").forEach((el) => {
-        el.textContent = mode === "annual" ? "/year" : "/month";
-      });
-    })
-  );
+  import gsap from "gsap";
+  const group = document.getElementById("pricing-billing-group")!;
+  const buttons = [...group.querySelectorAll<HTMLButtonElement>("[data-billing]")];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  buttons.forEach((b) => b.addEventListener("click", () => {
+    if (b.getAttribute("aria-pressed") === "true") return;
+    const mode = b.dataset.billing as "monthly" | "annual", dir = mode === "annual" ? 1 : -1;
+    buttons.forEach((o) => { o.setAttribute("aria-pressed", String(o === b)); o.setAttribute("data-flip-active", String(o === b)); });
+    window.__sulitapFlipIndicator?.(group, b);
+    document.querySelectorAll<HTMLElement>("#pricing .price").forEach((p) => {
+      const n = p.querySelector("b")!, set = () => { n.textContent = p.dataset[mode]!; p.querySelector("[data-period]")!.textContent = mode === "annual" ? "a year" : "a month"; };
+      if (reduced) return set();
+      gsap.timeline({ overwrite: true }).to(n, { yPercent: -110 * dir, duration: 0.26, ease: "power3.in" }).add(set).fromTo(n, { yPercent: 110 * dir }, { yPercent: 0, duration: 0.5, ease: "power3.out" });
+    });
+  }));
 </script>

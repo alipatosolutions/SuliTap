@@ -1,0 +1,159 @@
+---
+import Icon from "./Icon.astro";
+import Stamp from "./Stamp.astro";
+import { cards } from "../data/cards";
+---
+
+<section id="cards" class="cards">
+  <div class="wrap head">
+    <h2 class="h2" data-split>Your shop. Your own card.</h2>
+    <p class="lead" data-reveal>We design every card around your business and what you like. These six are samples. Pick one, then press its next stamp.</p>
+  </div>
+
+  <div class="rail no-scrollbar" data-rail role="group" aria-label="Sample cards">
+    {cards.map((c, i) => (
+      <button type="button" data-rail-card={i} aria-pressed={i === 1 ? "true" : "false"} aria-label={`Open the ${c.name} card`}>
+        <img src={`/app-preview/card-${c.id}.webp`} width="1148" height="700" alt="" loading="lazy" draggable="false" />
+      </button>
+    ))}
+    <a href="/demo/" class="yours" draggable="false"><b>Your shop here</b><span>Book a demo <Icon name="ArrowRight" size={19} strokeWidth={2.2} /></span></a>
+  </div>
+
+  <div class="open" id="live-demo">
+    {cards.map((c, i) => (
+      <div class="wrap shop" data-shop={i} hidden={i !== 1}>
+        <div class="about">
+          <h3>{c.name}</h3>
+          <p>{c.type}, {c.material.toLowerCase()}</p>
+          <p class="status" aria-live="polite"><b data-left>{c.goal - c.have} more to go</b><span data-note>Then: {c.reward.toLowerCase()}</span></p>
+          <button type="button" class="btn btn-line btn-sm" data-again><Icon name="RotateCcw" size={17} /> Start again</button>
+        </div>
+        <div class="stamps" style={{ "--n": c.goal === 10 ? 5 : c.goal === 8 ? 4 : c.goal === 6 ? 3 : 5 }}>
+          {Array.from({ length: c.goal }, (_, n) => (
+            <button type="button" data-press={n} aria-label={`Stamp ${n + 1} of ${c.goal}`}><Stamp kind={c.id} gift={n === c.goal - 1} on={n < c.have} /></button>
+          ))}
+        </div>
+      </div>
+    ))}
+    <ol class="wrap how">
+      <li data-reveal><b>Tell us about your shop</b>Your business, your brand and the look you want.</li>
+      <li data-reveal><b>We design your card</b>The material, colors, lettering and stamps are made for you.</li>
+      <li data-reveal><b>You approve it</b>Ask for changes first. It goes live when you are happy with it.</li>
+    </ol>
+  </div>
+</section>
+
+<style>
+  .cards { padding-top: var(--section); background: #fff; }
+  .head { display: grid; grid-template-columns: 1.5fr 1fr; gap: 32px; align-items: end; }
+  .rail { display: flex; gap: clamp(14px, 1.8vw, 28px); margin-top: clamp(30px, 4vw, 60px); padding: 40px max(var(--gutter), calc((100vw - 1480px) / 2 + var(--gutter))) 0; overflow-x: auto; overflow-y: hidden; cursor: grab; position: relative; z-index: 1; margin-bottom: clamp(-150px, -9vw, -74px); }
+  .rail.is-drag { cursor: grabbing; }
+  .rail button { flex: none; width: clamp(236px, 27vw, 420px); padding-bottom: 60px; cursor: inherit; transition: transform .7s var(--ease); transform: translateY(26px) scale(.94); }
+  .rail img { width: 100%; border-radius: 4%/6.5%; box-shadow: 0 26px 40px -26px #043f2ecc; transition: transform .5s var(--ease); pointer-events: none; }
+  .rail button[aria-pressed="true"] { transform: translateY(-22px) scale(1); }
+  .rail button:hover img { transform: translateY(-6px); }
+  .rail button:active img { transform: scale(.98); }
+  .rail button:focus-visible { outline: 0; }
+  .rail button:focus-visible img { outline: 4px solid var(--color-emerald-bright); outline-offset: 4px; }
+  .open { background: var(--color-line-mint); color: var(--color-forest-deep); padding: clamp(150px, 15vw, 230px) 0 clamp(64px, 7vw, 110px); scroll-margin-top: -60px; }
+  .yours { flex: none; align-self: flex-start; display: flex; flex-direction: column; justify-content: space-between; width: clamp(236px, 27vw, 420px); aspect-ratio: 1.64; padding: 24px; border: 3px dashed var(--color-emerald); border-radius: 18px; background: #fff; color: var(--color-forest); transform: translateY(26px) scale(.94); transition: background-color .3s; }
+  .yours:hover { background: var(--color-lime); }
+  .yours b { font: 700 clamp(1.7rem, 2.9vw, 2.7rem)/.98 var(--font-display); letter-spacing: -.04em; max-width: 5em; }
+  .yours span { display: flex; align-items: center; gap: 8px; font-weight: 650; }
+  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px clamp(28px, 4vw, 64px); margin-top: clamp(56px, 6vw, 96px); }
+  .how li { padding-top: 18px; border-top: 2px solid var(--color-forest); }
+  .how b { display: block; margin-bottom: 5px; font: 700 1.5rem/1.15 var(--font-display); letter-spacing: -.025em; }
+  .shop { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(32px, 6vw, 100px); align-items: center; min-height: 330px; }
+  .about h3 { font: 700 clamp(2.4rem, 4.6vw, 4.4rem)/.95 var(--font-display); letter-spacing: -.045em; }
+  .about > p { margin-top: 12px; font-size: 1.1rem; }
+  .status { display: grid; margin: 30px 0 22px !important; }
+  .status b { font: 700 1.7rem/1.15 var(--font-display); letter-spacing: -.025em; }
+  .stamps { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: clamp(10px, 1.5vw, 22px); width: min(100%, calc(var(--n) * 128px)); justify-self: end; }
+  .stamps button { border-radius: 24%; transition: transform .3s var(--ease); }
+  .stamps button.is-next { animation: beckon 2.2s ease-in-out infinite; }
+  .stamps button.is-next:hover { transform: scale(1.08); }
+  .stamps button:active { transform: scale(.9); }
+  .open :focus-visible { outline-color: var(--color-forest-deep); }
+  @keyframes beckon { 50% { transform: translateY(-7px); } }
+  @media (width < 900px) {
+    .head, .shop, .how { grid-template-columns: minmax(0, 1fr); }
+    .head { gap: 18px; }
+    .shop { gap: 34px; }
+    .status { margin: 20px 0 16px !important; }
+    .stamps { justify-self: start; width: min(100%, calc(var(--n) * 104px)); }
+    .open { padding-top: 112px; }
+  }
+</style>
+
+<script>
+  import gsap from "gsap";
+  import { whenNear } from "../scripts/later";
+  import { cards } from "../data/cards";
+
+  const root = document.querySelector<HTMLElement>("#cards")!;
+  const rail = root.querySelector<HTMLElement>("[data-rail]")!;
+  const tabs = [...rail.querySelectorAll<HTMLButtonElement>("[data-rail-card]")];
+  const shops = [...root.querySelectorAll<HTMLElement>("[data-shop]")];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const have: number[] = cards.map((c) => c.have);
+
+  function show(i: number, center = true) {
+    tabs.forEach((t, n) => t.setAttribute("aria-pressed", String(n === i)));
+    shops.forEach((s, n) => { s.hidden = n !== i; });
+    const t = tabs[i];
+    if (center) rail.scrollTo({ left: t.offsetLeft - (rail.clientWidth - t.offsetWidth) / 2, behavior: reduced ? "instant" : "smooth" });
+    if (!reduced) {
+      gsap.fromTo(shops[i].querySelectorAll(".about > *"), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.05, ease: "power3.out", clearProps: "all" });
+      gsap.fromTo(shops[i].querySelectorAll(".stamp"), { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, stagger: 0.035, ease: "back.out(1.8)", clearProps: "all" });
+    }
+  }
+
+  function render(i: number) {
+    const c = cards[i], left = c.goal - have[i], s = shops[i];
+    s.querySelectorAll("[data-press]").forEach((b, n) => {
+      b.querySelector(".stamp")!.classList.toggle("is-on", n < have[i]);
+      b.classList.toggle("is-next", n === have[i]);
+      (b as HTMLButtonElement).tabIndex = n === have[i] ? 0 : -1;
+    });
+    s.querySelector("[data-left]")!.textContent = left ? `${left} more to go` : "Reward ready";
+    s.querySelector("[data-note]")!.textContent = left ? `Then: ${c.reward.toLowerCase()}` : c.reward;
+  }
+
+  shops.forEach((s, i) => {
+    render(i);
+    s.querySelectorAll<HTMLButtonElement>("[data-press]").forEach((b) => b.addEventListener("click", () => {
+      if (have[i] >= cards[i].goal) return;
+      const target = s.querySelector<HTMLElement>(`[data-press="${have[i]}"]`)!;
+      const refocus = document.activeElement === b;
+      have[i]++;
+      render(i);
+      if (refocus) (s.querySelector<HTMLElement>(`[data-press="${have[i]}"]`) ?? s.querySelector<HTMLElement>("[data-again]"))?.focus({ preventScroll: true });
+      if (reduced) return;
+      gsap.fromTo(target.querySelector(".mark"), { scale: 3.2, rotate: -26, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: 0.3, ease: "power4.in", clearProps: "all" });
+      gsap.fromTo(s.querySelector(".stamps"), { y: 0 }, { keyframes: { y: [0, 8, -4, 0] }, duration: 0.28, delay: 0.29, ease: "none" });
+      if (have[i] === cards[i].goal) gsap.delayedCall(0.34, () => window.__sulitapCelebrate?.(target));
+    }));
+    s.querySelector("[data-again]")!.addEventListener("click", () => { have[i] = 0; render(i); });
+  });
+
+  whenNear(root, () => { rail.scrollLeft = tabs[1].offsetLeft - (rail.clientWidth - tabs[1].offsetWidth) / 2; });
+
+  // Mouse drag with momentum. Touch uses native scrolling.
+  let from: { x: number; left: number; v: number; at: number; moved: boolean } | null = null, blocked = false;
+  rail.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse") { gsap.killTweensOf(rail); from = { x: e.clientX, left: rail.scrollLeft, v: 0, at: e.clientX, moved: false }; } });
+  addEventListener("pointermove", (e) => {
+    if (!from) return;
+    if (Math.abs(e.clientX - from.x) > 5) { from.moved = true; rail.classList.add("is-drag"); }
+    from.v = e.clientX - from.at; from.at = e.clientX;
+    if (from.moved) rail.scrollLeft = from.left - (e.clientX - from.x);
+  });
+  addEventListener("pointerup", () => {
+    if (!from) return;
+    blocked = from.moved;
+    if (from.moved && !reduced) gsap.to(rail, { scrollLeft: rail.scrollLeft - from.v * 18, duration: 0.9, ease: "power3.out" });
+    rail.classList.remove("is-drag"); from = null;
+    setTimeout(() => { blocked = false; });
+  });
+  rail.querySelector(".yours")!.addEventListener("click", (e) => { if (blocked) e.preventDefault(); });
+  tabs.forEach((t, i) => t.addEventListener("click", () => { if (!blocked) show(i); }));
+</script>

@@ -1,0 +1,189 @@
+---
+import Icon from "./Icon.astro";
+import Stamp from "./Stamp.astro";
+import { cards } from "../data/cards";
+
+/* Order, wording and progress follow the Figma customer screens: "My cards" and each shop's card. */
+const wallet = [
+  { id: "linis", left: "Five more to go", next: "Then your next 7 kg wash is free.", rule: "One stamp for each load", last: "October 18" },
+  { id: "ganda", left: "Four more to go", next: "Then your next gel polish is free.", rule: "One stamp for each visit", last: "October 9" },
+  { id: "panaderia", left: "Six more to go", next: "Then you get a free dozen pandesal.", rule: "One stamp each day you buy", last: "Yesterday, 6:20 AM" },
+  { id: "perlas", have: 8, left: "Your free drink is ready", next: "Show your code to get a regular milk tea.", rule: "One stamp for each regular or large cup", last: "Today, 1:40 PM" },
+  { id: "gupit", left: "Four more to go", next: "Then your next haircut is free.", rule: "One stamp for each haircut", last: "October 12" },
+  { id: "kapihan", left: "Three more to go", next: "Then your next brewed coffee is free.", rule: "One stamp each time you buy", last: "Today, 8:12 AM" },
+].map((w) => { const c = cards.find((c) => c.id === w.id)!; return { ...c, ...w, have: w.have ?? c.have }; });
+---
+
+<section id="wallet" class="wallet sec" data-wallet>
+  <div class="wrap grid">
+    <div class="copy">
+      <h2 class="h2" data-split>All their shops in one wallet.</h2>
+      <p class="lead" data-reveal>Your card sits beside the other shops your customers love, and still looks like yours. They open it in the browser, see their stamps, and show the code at your counter.</p>
+      <p class="live" aria-live="polite"><b data-w-title>Tap any card</b><span data-w-note>See its stamps and what comes next.</span></p>
+    </div>
+
+    <div class="phone">
+      <div class="screen">
+        <div class="top" data-w-home>
+          <p><b>My cards</b><span>Your free milk tea at Perlas is ready.</span></p>
+          <i aria-hidden="true"><Icon name="Bell" size="100%" strokeWidth={1.8} /></i><i aria-hidden="true"><Icon name="Plus" size="100%" strokeWidth={1.8} /></i>
+        </div>
+        <button type="button" class="back" data-w-back hidden><Icon name="ChevronLeft" size={20} strokeWidth={2.2} /> My cards</button>
+
+        {wallet.map((c, i) => (
+          <button type="button" class="card" data-w-card={i} data-bg={c.bg} data-ink={c.ink} style={{ "--i": i }} aria-expanded="false" aria-label={`${c.name}, ${c.have} of ${c.goal} stamps`}>
+            <span class="turn">
+              <img src={`/app-preview/card-${c.id}.webp`} width="1148" height="700" alt="" loading="lazy" draggable="false" />
+              <img class="rear" data-src={`/app-preview/back-${c.id}.webp`} width="1148" height="700" alt="" draggable="false" />
+            </span>
+          </button>
+        ))}
+
+        <div class="tabs" aria-hidden="true">
+          <span class="on"><Icon name="CreditCard" size="6cqw" strokeWidth={1.8} />My cards</span>
+          <span><Icon name="Gift" size="6cqw" strokeWidth={1.6} />Rewards</span>
+          <span><Icon name="User" size="6cqw" strokeWidth={1.6} />Account</span>
+        </div>
+
+        {wallet.map((c, i) => (
+          <div class:list={["panel", `p-${c.id}`]} data-w-panel={i} data-name={c.name} hidden style={{ color: c.ink, "--paper": c.bg }}>
+            <p class="say"><b data-w-left>{c.left}</b><span data-w-next data-next={c.next} data-scan={c.have === c.goal ? "Staff scan this and give you the drink." : "Staff scan this to add your stamp."}>{c.next}</span></p>
+            <div class="stamps" style={{ "--n": c.goal === 8 ? 4 : c.goal === 6 ? 3 : 5 }}>
+              {Array.from({ length: c.goal }, (_, n) => <span style={{ "--n": n }}><Stamp kind={c.id} gift={n === c.goal - 1 && c.have < c.goal} on={n < c.have} /></span>)}
+            </div>
+            <p class="rule"><b>{c.rule}</b><span>Last stamp: {c.last}</span></p>
+            <button type="button" class="code" data-w-code data-show={c.have === c.goal ? "Show my code to claim" : "Show my code"}><span>{c.have === c.goal ? "Show my code to claim" : "Show my code"}</span></button>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .wallet { background: var(--color-forest); color: #fff; overflow: clip; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 110px); align-items: center; }
+  .lead { margin-top: 26px; }
+  .live { display: grid; margin-top: clamp(30px, 4vw, 58px); padding-top: 22px; border-top: 1px solid #ffffff40; max-width: 34em; }
+  .live b { font: 700 clamp(1.7rem, 2.7vw, 2.5rem)/1.1 var(--font-display); letter-spacing: -.03em; }
+
+  .phone { justify-self: center; width: min(100%, 392px, 37svh + 20px); min-width: min(100%, 326px); padding: 10px; border-radius: 52px; background: #0c1311; box-shadow: 0 50px 80px -40px #0009; }
+  /* Everything inside is sized from the screen's width: 1cqw is 3.9px in the Figma frame. */
+  .screen { container-type: inline-size; position: relative; aspect-ratio: 390 / 867; overflow: hidden; border-radius: 42px; background: var(--shop, #E5EAEC); color: var(--shop-ink, var(--color-ink)); transition: background-color .5s, color .3s; }
+  .top { position: absolute; inset: 5cqw 6.15cqw auto; display: flex; align-items: center; gap: 5cqw; }
+  .top p { flex: 1; display: grid; gap: 1.4cqw; }
+  .top b { font-weight: 700; font-size: 7.2cqw; line-height: 1.15; letter-spacing: -.02em; }
+  .top span { max-width: 15em; color: var(--color-ink-muted); font-size: 4.1cqw; line-height: 1.4; }
+  .top i { position: relative; width: 5.4cqw; height: 5.4cqw; margin-top: 7cqw; }
+  .top i:first-of-type::after { content: ""; position: absolute; top: -.8cqw; right: -.6cqw; width: 2.6cqw; height: 2.6cqw; border-radius: 50%; background: #CF1F1F; }
+  .back { position: absolute; z-index: 1; top: 3cqw; left: 3.4cqw; display: flex; align-items: center; gap: 4px; min-height: 44px; padding-inline: 6px 12px; font-weight: 650; font-size: 4.2cqw; }
+
+  .card { --y: calc(31.7cqw + var(--i) * 21.54cqw); position: absolute; top: 0; left: 6.15cqw; width: 87.7cqw; aspect-ratio: 1.64; perspective: 260cqw; transform: translateY(var(--y)); transition: transform .75s var(--ease), visibility 0s; }
+  .turn { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .8s var(--ease); }
+  .turn img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 4%/6.5%; backface-visibility: hidden; box-shadow: 0 5px 14px -4px #0006, 0 -2px 8px -3px #0004; }
+  .turn .rear { transform: rotateY(180deg); }
+  .screen:not(.is-open) .card:hover .turn { transform: translateY(-2.5cqw); }
+  .card:active { scale: .985; }
+  .screen.is-away .card { --y: 230cqw; transition: none; }
+  .screen.is-dealing .card { transition-delay: calc(var(--i) * 70ms); }
+  .is-open .card { --y: 236cqw; visibility: hidden; transition: transform .6s cubic-bezier(.5, 0, .75, 0), visibility 0s .6s; }
+  .is-open .card.is-up { --y: 18cqw; visibility: visible; transition: transform .75s var(--ease); }
+  .card.is-code .turn { transform: rotateY(180deg); }
+  .card:focus-visible { outline: 0; }
+  .card:focus-visible img { outline: 4px solid var(--color-emerald-bright); outline-offset: -4px; }
+
+  .tabs { position: absolute; inset: auto 0 0; height: 21.5cqw; display: flex; justify-content: space-between; padding: 3.6cqw 5cqw 0; background: #fff; color: var(--color-ink-muted); font-size: 3.1cqw; font-weight: 550; transition: transform .5s var(--ease); }
+  .tabs span { display: flex; flex-direction: column; align-items: center; gap: .6cqw; width: 14cqw; height: max-content; white-space: nowrap; }
+  .tabs .on { color: var(--color-ink); font-weight: 750; }
+  .tabs .on::after { content: ""; width: 6cqw; height: .7cqw; border-radius: 9px; background: currentColor; }
+  .is-open .tabs { transform: translateY(105%); }
+
+  .panel { --head: var(--font-display); position: absolute; inset: 77cqw 6.15cqw 12cqw; display: flex; flex-direction: column; }
+  .p-kapihan, .p-panaderia { --head: Georgia, serif; }
+  .p-gupit .say b { text-transform: uppercase; letter-spacing: 0; }
+  .say, .rule { display: grid; gap: .6cqw; font-size: 4.1cqw; line-height: 1.35; }
+  .say b { font: 700 7.4cqw/1.15 var(--head); letter-spacing: -.025em; }
+  .rule b { font-weight: 700; }
+  .rule span { font-size: 3.6cqw; opacity: .8; }
+  .stamps { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3.4cqw; margin: 6cqw 0 6.5cqw; }
+  .p-linis .stamps, .p-perlas .stamps { gap: 4cqw 5.5cqw; }
+  .p-gupit .stamps { gap: 3.4cqw 9cqw; padding-inline: 5cqw; }
+  .p-kapihan .stamps { gap: .8cqw; padding: .8cqw; background: #5A3B28; }
+  .p-kapihan :global(.stamp > span) { border-radius: 0 !important; box-shadow: none !important; }
+  .p-kapihan :global(.stamp .well) { border: 0; background: #1A0D06; opacity: 1; }
+  .code { margin-top: auto; min-height: max(48px, 12.8cqw); border-radius: 14px; background: currentColor; font-weight: 650; font-size: 4.2cqw; transition: transform .3s var(--ease); }
+  .code span { color: var(--paper); }
+  .code:active { transform: scale(.97); }
+  .screen :focus-visible { outline-color: currentColor; }
+  @media (prefers-reduced-motion: no-preference) {
+    .panel { animation: up .55s .12s var(--ease) backwards; }
+    .stamps > span { animation: pop .4s calc(.2s + var(--n) * 30ms) cubic-bezier(.3, 1.6, .5, 1) backwards; }
+  }
+  @keyframes up { from { opacity: 0; transform: translateY(8cqw); } }
+  @keyframes pop { from { opacity: 0; transform: scale(.4); } }
+  @media (width < 900px) {
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .live { min-height: 6.6em; margin-top: 26px; }
+    .phone { width: min(100%, 372px); }
+  }
+</style>
+
+<script>
+  import { whenNear } from "../scripts/later";
+
+  const root = document.querySelector<HTMLElement>("[data-wallet]")!;
+  const $ = <T extends HTMLElement>(s: string, from: ParentNode = root) => from.querySelector<T>(s)!;
+  const screen = $(".screen"), home = $("[data-w-home]"), back = $("[data-w-back]"), title = $("[data-w-title]"), note = $("[data-w-note]");
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-w-card]")];
+  const panels = [...root.querySelectorAll<HTMLElement>("[data-w-panel]")];
+  let open = -1;
+
+  function show(i: number) {
+    const last = open, card = buttons[i];
+    open = i;
+    screen.classList.remove("is-dealing");
+    screen.classList.toggle("is-open", i >= 0);
+    if (card) {
+      screen.style.setProperty("--shop", card.dataset.bg!);
+      screen.style.setProperty("--shop-ink", card.dataset.ink!);
+      const rear = $<HTMLImageElement>(".rear", card);
+      rear.src ||= rear.dataset.src!;
+    } else screen.removeAttribute("style");
+    home.hidden = i >= 0; back.hidden = i < 0;
+    buttons.forEach((b, n) => {
+      b.classList.toggle("is-up", n === i);
+      b.setAttribute("aria-expanded", String(n === i));
+    });
+    panels.forEach((p, n) => { p.hidden = n !== i; });
+    code(false);
+    if (!card) buttons[last]?.focus({ preventScroll: true });
+  }
+
+  /** Turns the open card over to its code, or back to its front. */
+  function code(on: boolean) {
+    const p = panels[open];
+    buttons.forEach((b, n) => b.classList.toggle("is-code", on && n === open));
+    if (!p) { title.textContent = "Tap any card"; note.textContent = "See its stamps and what comes next."; return; }
+    const button = $("[data-w-code]", p), next = $("[data-w-next]", p);
+    button.firstElementChild!.textContent = on ? "Hide my code" : button.dataset.show!;
+    next.textContent = on ? next.dataset.scan! : next.dataset.next!;
+    title.textContent = p.dataset.name!;
+    note.textContent = on ? "The card turns over to its code for your staff to scan." : `${$("[data-w-left]", p).textContent}. ${next.textContent}`;
+  }
+  const flip = () => code(!buttons[open].classList.contains("is-code"));
+
+  buttons.forEach((b, i) => b.addEventListener("click", () => (open === i ? flip() : show(i))));
+  root.querySelectorAll("[data-w-code]").forEach((b) => b.addEventListener("click", flip));
+  back.addEventListener("click", () => show(-1));
+  root.addEventListener("keydown", (e) => { if (e.key === "Escape" && open >= 0) show(-1); });
+
+  // The cards deal in once, when the phone comes into view.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) whenNear(root, () => {
+    if (open >= 0 || screen.getBoundingClientRect().top < innerHeight * 0.7) return;
+    screen.classList.add("is-away");
+    whenNear(screen, () => {
+      screen.classList.replace("is-away", "is-dealing");
+      setTimeout(() => screen.classList.remove("is-dealing"), 1300);
+    }, "-25%");
+  });
+</script>

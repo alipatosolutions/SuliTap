@@ -2,8 +2,8 @@
 import Icon from "../Icon.astro";
 interface Props { name: "overview" | "items" | "design" }
 const { name } = Astro.props;
-const menu = [["House","Today"],["Store","Shops"],["Activity","Activity"],["BadgeDollarSign","Subscriptions"],["MessageSquare","Texts"],["UsersRound","Our team"]];
-const pages = ["Overview","Page and items","Card design","Events","Offers and messages","Subscription","Access"];
+const menu = [["House","Today"],["Store","My shop"],["Activity","Activity"],["BadgeDollarSign","My plan"],["MessageSquare","Messages"],["UsersRound","Staff"]];
+const pages = ["Overview","Page and items","Card design","Events","Offers and messages","My plan","Staff"];
 const selected = { overview:0, items:1, design:2 }[name];
 const weekly = [182,190,201,188,214,226,231,240];
 const materials = [
@@ -17,11 +17,10 @@ const products = [["Barako","Brewed Batangas coffee","₱75"],["Coconut latte","
     {menu.map(([icon, label]) => <b><Icon name={icon} size="1.2em"/>{label}</b>)}
   </span>
   <span class="main">
-    <b class="back"><Icon name="ChevronLeft" size="1.25em"/> Shops</b>
+    <b class="back"><Icon name="ChevronLeft" size="1.25em"/> My shop</b>
     <span class="line header">
-      <img src="/app-preview/card-kapihan.jpg" alt="" class="small-card" loading="lazy" />
-      <span class="shop"><strong>Kapihan Nene</strong>Nena Cruz. Quezon City. Client since June 2026.</span>
-      {name === "overview" && <b class="pill">Message owner</b>}
+      <img src="/app-preview/card-kapihan.webp" alt="" class="small-card" loading="lazy" />
+      <span class="shop"><strong>Kapihan Nene</strong>Nena Cruz, owner. Quezon City.</span>
       <b class="pill">See it as a customer</b>
     </span>
     <span class="tabs">{pages.map((label,i) => <span class:list={[i===selected && "current"]}>{label}</span>)}</span>
@@ -38,29 +37,29 @@ const products = [["Barako","Brewed Batangas coffee","₱75"],["Coconut latte","
           </span>
           <span class="box">
             <span class="line"><b class="heading">Events</b><b class="pill">Open events</b></span>
-            <span class="row"><img src="/app-preview/card-kapihan.jpg" loading="lazy" alt="" /><span><b>Ten visits</b><br/>10 stamps, free brewed coffee</span><b>412 joined</b></span>
+            <span class="row"><img src="/app-preview/card-kapihan.webp" loading="lazy" alt="" /><span><b>Ten visits</b><br/>10 stamps, free brewed coffee</span><b>412 joined</b></span>
             <span class="row"><span class="moon"></span><span><b>Halloween Nights</b><br/>5 stamps, free ube latte</span><b>86 joined</b></span>
           </span>
         </span>
         <span>
           <span class="box">
             <b class="heading">At a glance</b>
-            {["Last stamp given","Card holders","Staff","Subscription","Payment"].map((label,i) =>
+            {["Last stamp given","Card holders","Staff","My plan","Payment"].map((label,i) =>
               <span class="row">{label}<b class:list={[i===4 && "positive"]}>{["4 minutes ago","412","5","Growth","Paid"][i]}</b></span>
             )}
           </span>
           <span class="box">
-            <b class="heading">What they did lately</b>
-            <span class="activity"><Icon name="Pencil" size="1.25em"/>Nena, owner, changed the price of Coconut latte from ₱130 to ₱140</span>
+            <b class="heading">Latest activity</b>
+            <span class="activity"><Icon name="Pencil" size="1.25em"/>You changed the price of Coconut latte from ₱130 to ₱140</span>
             <span class="activity"><Icon name="Gift" size="1.25em"/>Jo, staff, gave a free brewed coffee</span>
-            <span class="activity"><Icon name="Pencil" size="1.25em"/>You changed the photo of Ensaymada for the owner</span>
+            <span class="activity"><Icon name="Pencil" size="1.25em"/>You changed the photo of Ensaymada</span>
           </span>
         </span>
       </span>
     )}
     {name === "items" && (
       <>
-        <span class="notice"><Icon name="Pencil" size="1.2em"/> You are editing Kapihan Nene’s page. Nena will see what you changed.</span>
+        <span class="notice"><Icon name="Pencil" size="1.2em"/> You are editing your shop page.</span>
         <span class="columns items">
           <span>
             <span class="box">
@@ -83,7 +82,7 @@ const products = [["Barako","Brewed Batangas coffee","₱75"],["Coconut latte","
           </span>
           <span class="phone">
             <b>‹　My cards</b>
-            <img src="/app-preview/card-kapihan.jpg" loading="lazy" alt="" />
+            <img src="/app-preview/card-kapihan.webp" loading="lazy" alt="" />
             <span class="line"><span><b>Open until 9 PM</b><br/>12 Maginhawa St, Quezon City</span><b class="pill">Directions</b></span>
             <span class="promo">×2　Double stamps today<br/>　　 2 to 5 PM, once per person</span>
             <span class="event"><b>Ten visits</b>　　　 7 of 10<br/>Free brewed coffee</span>
@@ -95,7 +94,7 @@ const products = [["Barako","Brewed Batangas coffee","₱75"],["Coconut latte","
     {name === "design" && (
       <span class="columns design">
         <span class="canvas">
-          <img id="owner-design-preview" src="/app-preview/card-kapihan.jpg" loading="lazy" alt="Capiz shell"/>
+          <img id="owner-design-preview" src="/app-preview/card-kapihan.webp" loading="lazy" alt="Capiz shell"/>
           Tap a material or lettering to try it on the card.
         </span>
         <span>
@@ -106,7 +105,7 @@ const products = [["Barako","Brewed Batangas coffee","₱75"],["Coconut latte","
                 <span>
                   {["pool","leather","upload"].includes(shop)
                     ? <span class:list={["sample",shop]}>{shop==="upload" && <Icon name="Plus" size="1.4em"/>}</span>
-                    : <img src={`/app-preview/card-${shop}.jpg`} loading="lazy" alt="" data-swatch={shop} class:list={["sample",i===0 && "chosen"]}/>}
+                    : <img src={`/app-preview/card-${shop}.webp`} loading="lazy" alt="" data-swatch={shop} class:list={["sample",i===0 && "chosen"]}/>}
                   {label}
                 </span>
               ))}

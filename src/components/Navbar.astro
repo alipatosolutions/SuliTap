@@ -2,104 +2,86 @@
 import Icon from "./Icon.astro";
 import SuliTapLogo from "./SuliTapLogo.astro";
 
-const navLinks = [
+const links = [
+  { href: "#how-it-works", label: "How it works" },
   { href: "#cards", label: "Cards" },
-  { href: "#live-demo", label: "Try It" },
-  { href: "#app-screens", label: "App Tour" },
-  { href: "#how-it-works", label: "How It Works" },
+  { href: "#seasons", label: "Seasons" },
+  { href: "#app-screens", label: "The app" },
   { href: "#pricing", label: "Pricing" },
   { href: "#faq", label: "FAQ" },
 ];
 ---
 
-<nav id="site-nav" class="fixed top-0 inset-x-0 z-50 bg-canvas/95 backdrop-blur-md border-b border-line">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between">
-    <a href="#" class="flex items-center gap-1.5 group">
-      <SuliTapLogo
-        size={34}
-        class="shrink-0 group-hover:scale-105 transition-transform duration-500 ease-out"
-      />
-      <span class="font-display text-xl min-[360px]:text-2xl font-extrabold tracking-tight leading-none text-emerald">SuliTap</span>
-    </a>
-
-    <div
-      id="nav-pill-group"
-      data-flip-group
-      class="hidden lg:flex relative items-center gap-1 text-sm font-semibold text-ink-muted"
-    >
-      <span
-        data-flip-indicator
-        class="pointer-events-none absolute top-0 left-0 rounded-full bg-emerald opacity-0 z-0"
-      ></span>
-      {navLinks.map((link) => (
-        <a
-          href={link.href}
-          class="relative z-10 px-3.5 py-1.5 rounded-full hover:text-forest aria-[current=location]:text-white transition-colors"
-        >
-          {link.label}
-        </a>
-      ))}
+<nav id="site-nav" aria-label="Main">
+  <div class="bar">
+    <a href="#" class="brand"><SuliTapLogo size={32} color="currentColor" /> SuliTap</a>
+    <div id="nav-pill-group" class="links" data-flip-group>
+      <span data-flip-indicator="underline" aria-hidden="true"></span>
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
     </div>
-
-    <div class="flex items-center gap-2 sm:gap-3">
-      <a
-        href="#pilot"
-        data-magnetic="0.22"
-        class="btn-sheen inline-flex items-center gap-2 text-xs sm:text-sm font-bold bg-emerald hover:bg-emerald-dark text-white px-3 sm:px-5 py-2.5 whitespace-nowrap rounded-full shadow-sm group"
-      >
-        Start free trial
-        <Icon name="ArrowRight" size={15} strokeWidth={2.4} class="max-sm:hidden! group-hover:translate-x-0.5 transition-transform" />
-      </a>
-      <button
-        id="mobile-menu-toggle"
-        type="button"
-        class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-line bg-white text-ink hover:bg-mint transition-all active:scale-95"
-        aria-label="Toggle navigation menu"
-        aria-expanded="false"
-      >
-        <Icon name="Menu" size={18} />
-      </button>
-    </div>
+    <a href="/demo/" class="btn btn-sm cta">Book a demo</a>
+    <button id="mobile-menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><i></i><i></i></button>
   </div>
-
-  <!-- Live Scroll Reading Progress Hairline -->
-  <div class="h-[2.5px] w-full bg-transparent overflow-hidden pointer-events-none">
-    <div
-      id="scroll-progress"
-      class="h-full w-full origin-left bg-gradient-to-r from-emerald via-emerald-300 to-lime"
-      style="transform: scaleX(0);"
-    ></div>
-  </div>
-
-  <div id="mobile-menu" class="hidden lg:hidden border-t border-line bg-canvas/98 backdrop-blur-md px-6 py-5 animate-panel-enter">
-    <div class="flex flex-col gap-3 text-base font-semibold text-ink-muted">
-      {navLinks.map((link) => (
-        <a href={link.href} class="mobile-nav-link py-1.5 hover:text-forest aria-[current=location]:text-emerald transition-colors">{link.label}</a>
-      ))}
-      <a
-        href="#pilot"
-        class="mobile-nav-link btn-sheen mt-2 py-3 text-center rounded-full bg-emerald text-white font-bold"
-      >
-        Start 14-day free trial
-      </a>
+  <div id="mobile-menu" data-lenis-prevent inert>
+    <div>
+      {links.map((l) => <a href={l.href}>{l.label}<Icon name="ArrowRight" size={22} /></a>)}
+      <a href="/demo/" class="btn">Book a demo</a>
     </div>
   </div>
 </nav>
 
-<script>
-  const toggleBtn = document.getElementById("mobile-menu-toggle");
-  const mobileMenu = document.getElementById("mobile-menu");
-
-  if (toggleBtn && mobileMenu) {
-    toggleBtn.addEventListener("click", () => {
-      const isHidden = mobileMenu.classList.toggle("hidden");
-      toggleBtn.setAttribute("aria-expanded", String(!isHidden));
-    });
-    mobileMenu.querySelectorAll(".mobile-nav-link").forEach((link) => {
-      link.addEventListener("click", () => {
-        mobileMenu.classList.add("hidden");
-        toggleBtn.setAttribute("aria-expanded", "false");
-      });
-    });
+<style>
+  nav { position: fixed; inset: 0 0 auto; z-index: 50; color: var(--t-ink); transition: background-color .4s, color .4s, box-shadow .4s; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 76px; padding-inline: var(--gutter); }
+  .brand { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; font: 700 1.6rem/1 var(--font-display); letter-spacing: -.04em; }
+  .brand :global(svg) { transition: rotate .8s var(--ease); }
+  .brand:hover :global(svg) { rotate: 180deg; }
+  .links { position: relative; display: flex; gap: 4px; font-weight: 600; font-size: 1rem; }
+  .links a { padding: 10px 13px; }
+  .links [data-flip-indicator] { position: absolute; left: 0; bottom: 3px; height: 2.5px; background: currentColor; opacity: 0; }
+  .cta { --b: var(--color-lime); --f: var(--color-forest-deep); }
+  nav.is-moving { background: var(--t-bg); }
+  nav:not(.nav-scrolled) :focus-visible { outline-color: var(--t-ink); }
+  nav.nav-scrolled { background: #fff; color: var(--color-ink); box-shadow: 0 1px 0 var(--color-line); }
+  nav.nav-scrolled .brand { color: var(--color-emerald); }
+  nav.nav-scrolled .cta { --b: var(--color-emerald); --f: #fff; }
+  #mobile-menu-toggle { display: none; position: relative; width: 46px; height: 46px; margin-right: -10px; }
+  #mobile-menu-toggle i { position: absolute; left: 11px; top: 18px; width: 24px; height: 2.5px; background: currentColor; transition: transform .45s var(--ease); }
+  #mobile-menu-toggle i + i { top: 27px; }
+  [aria-expanded="true"] i { transform: translateY(4.5px) rotate(45deg); }
+  [aria-expanded="true"] i + i { transform: translateY(-4.5px) rotate(-45deg); }
+  #mobile-menu { display: none; }
+  @media (width < 1000px) {
+    .links { display: none; }
+    .cta { margin-left: auto; }
+    .bar { gap: 8px; }
+    #mobile-menu-toggle { display: block; }
+    #mobile-menu { display: block; position: absolute; inset: 76px 0 auto; height: calc(100dvh - 76px); background: #fff; color: var(--color-ink); clip-path: inset(0 0 100%); visibility: hidden; overflow-y: auto; overscroll-behavior: contain; transition: clip-path .6s var(--ease), visibility 0s .6s; }
+    #mobile-menu > div { display: grid; padding: 12px var(--gutter) 32px; }
+    #mobile-menu a:not(.btn) { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid var(--color-line); font: 700 1.75rem/1.1 var(--font-display); letter-spacing: -.03em; }
+    #mobile-menu .btn { margin-top: 24px; }
+    nav.is-open { background: #fff; color: var(--color-ink); }
+    nav.is-open .cta { visibility: hidden; }
+    nav.is-open #mobile-menu { clip-path: inset(0); visibility: visible; transition: clip-path .6s var(--ease); }
   }
+  @media (scripting: none) { nav { position: absolute; } }
+  @media (width < 380px) { .cta { padding-inline: .8em; } }
+</style>
+
+<script>
+  const nav = document.getElementById("site-nav")!, menu = document.getElementById("mobile-menu")!, toggle = document.getElementById("mobile-menu-toggle")!;
+  const set = (open: boolean) => {
+    nav.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    menu.inert = !open;
+    document.documentElement.style.overflow = open ? "hidden" : "";
+  };
+  // Solid once the hero has passed under the bar.
+  const hero = document.getElementById("top");
+  if (hero) new IntersectionObserver(([e]) => nav.classList.toggle("nav-scrolled", !e.isIntersecting), { rootMargin: "-76px 0px 0px" }).observe(hero);
+  addEventListener("scroll", () => nav.classList.toggle("is-moving", scrollY > 8), { passive: true });
+  toggle.addEventListener("click", () => set(!nav.classList.contains("is-open")));
+  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => set(false)));
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("is-open")) { set(false); toggle.focus(); } });
+  matchMedia("(min-width: 1000px)").addEventListener("change", (e) => { if (e.matches) set(false); });
 </script>

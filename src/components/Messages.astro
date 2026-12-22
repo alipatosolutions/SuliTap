@@ -1,0 +1,104 @@
+---
+import Icon from "./Icon.astro";
+const items = [
+  { id: "welcome", label: "Welcome", shop: "Kapihan Nene", art: "kapihan", time: "8:05 AM", text: "Hi Ana! Your card is ready. Ten visits, then a free brewed coffee.", on: true },
+  { id: "almost", label: "One stamp to go", shop: "Panaderia Luz", art: "panaderia", time: "10:20 AM", text: "One more stamp for a free pan de coco.", on: true },
+  { id: "double", label: "Double stamps", shop: "Kapihan Nene", art: "kapihan", time: "1:00 PM", text: "Double stamps from 2 to 5 PM today.", on: true },
+  { id: "ready", label: "Reward ready", shop: "Perlas Milk Tea", art: "perlas", time: "1:42 PM", text: "Your free regular milk tea is ready. Show your code to get it.", on: true },
+  { id: "birthday", label: "Birthday treat", shop: "Ganda Nail Studio", art: "ganda", time: "now", text: "Happy birthday, Ana! We added a stamp to your card.", on: false },
+];
+---
+
+<section id="return-visits" class="msgs">
+  <div class="wrap grid">
+    <div class="copy">
+      <h2 class="h2" data-split>A reason to come back, sent for you.</h2>
+      <p class="lead" data-reveal>Switch on the messages you want. They appear on the customer's card, and as a phone alert if they turned alerts on.</p>
+      <div class="switches" role="group" aria-label="Messages to send">
+        {items.map((m) => (
+          <button type="button" role="switch" aria-checked={m.on ? "true" : "false"} data-switch={m.id}><i></i>{m.label}</button>
+        ))}
+      </div>
+      <p class="quiet"><Icon name="Moon" size={19} /> Nothing is sent from 9 PM to 8 AM.</p>
+    </div>
+    <div class="phone" aria-label="Preview of a customer's lock screen" role="img">
+      <p class="clock"><b>1:42</b>Tuesday, October 20</p>
+      <div class="stack" data-stack>
+        {[...items].reverse().map((m) => (
+          <div class="note" data-note={m.id} hidden={!m.on}>
+            <img src={`/app-preview/thumb-${m.art}.webp`} width="90" height="55" alt="" loading="lazy" />
+            <p><b>{m.shop}</b><time>{m.time}</time><span>{m.text}</span></p>
+          </div>
+        ))}
+        <p class="none" data-none hidden>No messages. Your regulars will not hear from you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .msgs { background: #fff; overflow: clip; padding-top: var(--section); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 110px); align-items: center; }
+  .copy { padding-bottom: var(--section); }
+  .copy .h2 { font-size: clamp(2.6rem, 5vw, 4.9rem); }
+  .lead { margin-top: 24px; }
+  .switches { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin-top: 30px; }
+  .switches button { display: flex; align-items: center; gap: 14px; min-height: 54px; font-weight: 650; text-align: left; border-bottom: 1px solid var(--color-line); }
+  .switches i { flex: none; width: 46px; height: 28px; padding: 4px; border-radius: 99px; background: #75857E; transition: background-color .3s; }
+  .switches i::before { content: ""; display: block; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .45s var(--ease), width .2s; }
+  .switches button:active i::before { width: 25px; }
+  .switches [aria-checked="true"] i { background: var(--color-emerald); }
+  .switches [aria-checked="true"] i::before { transform: translateX(18px); }
+  .switches [aria-checked="true"]:active i::before { transform: translateX(13px); }
+  .quiet { display: flex; gap: 10px; align-items: center; margin-top: 22px; color: var(--color-ink-muted); }
+  .phone { align-self: end; justify-self: center; width: min(100%, 500px); height: min(82svh, 760px); padding: 44px 22px; border: 12px solid #0c1311; border-bottom: 0; border-radius: 68px 68px 0 0; background: linear-gradient(#043F2E, #047857 60%, #34D399); color: #fff; }
+  .clock { text-align: center; font-weight: 600; font-size: 1.1rem; }
+  .clock b { display: block; font: 700 6.6rem/.95 var(--font-display); letter-spacing: -.05em; }
+  .stack { display: grid; gap: 9px; margin-top: 34px; }
+  .note { display: flex; align-items: center; gap: 13px; padding: 13px 15px; border-radius: 20px; background: #F7FAF8; color: var(--color-ink); font-size: .97rem; line-height: 1.32; }
+  .note img { flex: none; width: 48px; height: 48px; border-radius: 12px; object-fit: cover; object-position: 88% 60%; }
+  .note p { flex: 1; display: grid; grid-template-columns: 1fr auto; gap: 1px 10px; }
+  .note span { grid-column: 1 / -1; }
+  .note time { font-size: .86rem; color: var(--color-ink-muted); }
+  .none { text-align: center; padding: 20px; }
+  @media (width < 900px) {
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+    .copy { padding-bottom: 0; }
+    .switches { grid-template-columns: 1fr; }
+    .phone { height: 610px; padding: 34px 14px; border-radius: 54px 54px 0 0; }
+    .clock b { font-size: 5rem; }
+    .stack { margin-top: 20px; }
+  }
+</style>
+
+<script>
+  import gsap from "gsap";
+  import { whenNear } from "../scripts/later";
+  import { Flip } from "gsap/Flip";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  gsap.registerPlugin(Flip, ScrollTrigger);
+
+  const root = document.querySelector<HTMLElement>("#return-visits")!;
+  const notes = [...root.querySelectorAll<HTMLElement>("[data-note]")];
+  const none = root.querySelector<HTMLElement>("[data-none]")!;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  root.querySelectorAll<HTMLButtonElement>("[data-switch]").forEach((b) => b.addEventListener("click", () => {
+    const on = b.getAttribute("aria-checked") !== "true", note = notes.find((n) => n.dataset.note === b.dataset.switch)!;
+    b.setAttribute("aria-checked", String(on));
+    gsap.killTweensOf(notes); gsap.set(notes, { clearProps: "transform,opacity" });
+    const state = Flip.getState(notes.filter((n) => !n.hidden));
+    note.hidden = !on;
+    if (on) { note.querySelector("time")!.textContent = "now"; note.parentElement!.prepend(note); }
+    none.hidden = notes.some((n) => !n.hidden);
+    if (reduced) return;
+    Flip.from(state, { duration: 0.6, ease: "power3.out" });
+    if (on) gsap.fromTo(note, { y: -70, scale: 0.86, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.65, ease: "back.out(1.4)", clearProps: "all" });
+  }));
+  if (!reduced) whenNear(root, () => {
+    gsap.from(notes.filter((n) => !n.hidden).reverse(), {
+    y: -60, scale: 0.86, opacity: 0, duration: 0.7, stagger: 0.28, ease: "back.out(1.4)", clearProps: "transform,opacity",
+    scrollTrigger: { trigger: root.querySelector("[data-stack]"), start: "top 80%", once: true },
+  });
+  });
+</script>

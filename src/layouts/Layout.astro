@@ -1,4 +1,8 @@
 ---
+import "@fontsource-variable/familjen-grotesk/wght.css";
+import "@fontsource-variable/hanken-grotesk/wght.css";
+import headingFont from "@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2?url";
+import textFont from "@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url";
 import "../styles/global.css";
 import Chatbot from "../components/Chatbot.astro";
 
@@ -8,8 +12,8 @@ interface Props {
 }
 
 const {
-  title = "SuliTap — Digital Stamp Cards for Philippine Shops",
-  description = "Digital stamp cards for Philippine cafés, salons, gyms, car washes, water refilling stations and more. We set up your card. Try it free for 14 days, then from ₱299/month.",
+  title = "SuliTap: Digital Stamp Cards for Philippine Shops",
+  description = "Digital stamp cards for Philippine cafés, salons, gyms, car washes, water refilling stations and more. Every shop gets its own card design, set up by our team. From ₱299 a month.",
 } = Astro.props;
 ---
 
@@ -24,18 +28,15 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#F0FDF4" />
+    <meta name="theme-color" content="#065F46" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" as="font" type="font/woff2" href={headingFont} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={textFont} crossorigin />
   </head>
   <body
-    class="bg-canvas text-ink font-sans antialiased selection:bg-lime selection:text-ink overflow-x-hidden"
+    class="bg-canvas text-ink font-sans antialiased selection:bg-lime selection:text-ink "
   >
+    <a href="#main" class="skip">Skip to content</a>
     <slot />
     <Chatbot />
     <script>

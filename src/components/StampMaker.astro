@@ -1,0 +1,209 @@
+---
+import Icon from "./Icon.astro";
+import { shapes, icons, inks, presets, goals } from "../data/stamps";
+const first = presets[0], ink = inks[0];
+const shape = shapes.find((s) => s.id === first.shape)!;
+---
+
+<section id="make-a-stamp" class="maker">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h2" data-split>Make your own event. Pick your own stamp.</h2>
+      <p class="lead" data-reveal>Owners on both plans create events themselves. Choose an icon, a shape and a reward. Try it here.</p>
+    </div>
+
+    <div class="grid" data-maker>
+      <div class="view">
+        <div class="card" data-card style={{ "--bg": ink.bg, "--ink": ink.ink, "--mark": ink.mark, "--on": ink.on }}>
+          <p class="top"><b data-out-name>{first.name}</b><span>Your shop</span></p>
+          <div class="slots" data-slots style={{ "--n": 5 }}>
+            {Array.from({ length: 10 }, (_, i) => (
+              <button type="button" data-slot={i} hidden={i >= first.goal} aria-label={`Stamp ${i + 1}`} class:list={[i < 2 && "is-on"]}>
+                <svg viewBox="0 0 100 100" aria-hidden="true"><polygon class="line" points={shape.points} /><polygon class="fill" points={shape.points} /></svg>
+                <span class="ic" data-slot-icon><Icon name={first.icon} size="100%" strokeWidth={1.8} /></span>
+              </button>
+            ))}
+          </div>
+          <p class="end"><span data-out-reward>{first.reward}</span><b data-count aria-live="polite">2 of {first.goal}</b></p>
+        </div>
+        <p class="hint"><Icon name="Pointer" size={19} /> <span data-hint>Press the next stamp on the card.</span></p>
+      </div>
+
+      <div class="tools">
+        <div class="field presets" role="group" aria-label="Start from an example">
+          {presets.map((p, i) => <button type="button" data-preset={i} aria-pressed={i === 0 ? "true" : "false"}>{p.label}</button>)}
+        </div>
+        <fieldset>
+          <legend>Icon</legend>
+          <div class="icons">
+            {icons.map(([name, label]) => <button type="button" data-icon={name} aria-label={label} aria-pressed={name === first.icon ? "true" : "false"}><Icon name={name} size={25} strokeWidth={1.8} /></button>)}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Shape</legend>
+          <div class="shapes">
+            {shapes.map((s) => <button type="button" data-shape={s.id} data-points={s.points} aria-label={s.label} aria-pressed={s.id === first.shape ? "true" : "false"}><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points={s.points} /></svg></button>)}
+          </div>
+        </fieldset>
+        <div class="two">
+          <fieldset>
+            <legend>Stamps needed</legend>
+            <div class="nums">{goals.map((g) => <button type="button" data-goal={g} aria-pressed={g === first.goal ? "true" : "false"}>{g}</button>)}</div>
+          </fieldset>
+          <fieldset>
+            <legend>Color</legend>
+            <div class="inks">{inks.map((c, i) => <button type="button" data-ink={i} aria-label={c.label} aria-pressed={i === 0 ? "true" : "false"}><i style={{ background: `linear-gradient(135deg, ${c.bg} 50%, ${c.mark} 50%)` }}></i></button>)}</div>
+          </fieldset>
+        </div>
+        <div class="two">
+          <label>Event name<input type="text" data-in-name maxlength="22" value={first.name} autocomplete="off" /></label>
+          <label>Reward<input type="text" data-in-reward maxlength="26" value={first.reward} autocomplete="off" /></label>
+        </div>
+        <p class="fine">This is a preview. Nothing you type is saved or sent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .maker { padding-block: clamp(80px, 7.5vw, 116px) var(--section); background: #fff; }
+  .head .h2 { font-size: clamp(2.6rem, 4.9vw, 4.7rem); }
+  .head { display: grid; grid-template-columns: 1.7fr 1fr; gap: 32px; align-items: end; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(36px, 5.5vw, 96px); align-items: center; margin-top: clamp(30px, 3.2vw, 48px); }
+  .card { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; container-type: inline-size; aspect-ratio: 1.32; padding: 6.5%; border-radius: 26px; background: var(--bg); color: var(--ink); box-shadow: 0 50px 70px -44px #043f2ecc; transition: background-color .6s var(--ease), color .4s; }
+  .card p { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+  .top b { font: 700 10cqw/.94 var(--font-display); letter-spacing: -.045em; overflow-wrap: anywhere; }
+  .top span { flex: none; font-weight: 650; padding-top: .4em; }
+  .end { align-items: baseline !important; }
+  .end span { font: 700 max(1.1rem, 5cqw)/1.1 var(--font-display); letter-spacing: -.02em; overflow-wrap: anywhere; }
+  .end b { flex: none; }
+  .slots { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2.4cqw; width: min(100%, calc(var(--n) * 22.4cqw)); }
+  .slots button { position: relative; aspect-ratio: 1; min-width: 0; transition: transform .3s var(--ease); }
+  .slots button[hidden] { display: none; }
+  .slots svg { width: 100%; height: 100%; }
+  .slots > button > svg { position: absolute; inset: 0; overflow: visible; }
+  .line { fill: none; stroke: currentColor; stroke-width: 2; opacity: .5; }
+  .fill { fill: var(--mark); opacity: 0; transition: fill .5s; }
+  .ic { position: absolute; inset: 27%; display: grid; opacity: .5; }
+  .is-on .fill { opacity: 1; }
+  .is-on .line { opacity: 0; }
+  .is-on .ic { opacity: 1; color: var(--on); }
+  .slots .is-next { animation: beckon 2.2s ease-in-out infinite; }
+  .slots button:active { transform: scale(.9); }
+  @keyframes beckon { 50% { transform: translateY(-6px); } }
+  .hint { display: flex; align-items: center; gap: 9px; margin-top: 20px; color: var(--color-ink-muted); }
+  .tools { display: grid; gap: 22px; }
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; }
+  .presets button, .nums button { min-height: 44px; padding: 0 1em; border-radius: 12px; background: var(--color-mint); font-weight: 650; box-shadow: inset 0 0 0 1px var(--color-line-mint); transition: background-color .25s, color .25s, transform .3s var(--ease); }
+  .presets button:active, .nums button:active, .icons button:active, .shapes button:active, .inks button:active { transform: scale(.93); }
+  .presets [aria-pressed="true"], .nums [aria-pressed="true"] { background: var(--color-forest); color: #fff; box-shadow: none; }
+  fieldset { min-width: 0; }
+  legend, label { font-weight: 650; }
+  legend { margin-bottom: 8px; }
+  .icons, .shapes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .icons button, .shapes button { display: grid; place-items: center; height: 54px; border-radius: 13px; color: var(--color-forest); transition: background-color .25s, color .25s, transform .3s var(--ease); }
+  .icons button:hover, .shapes button:hover { background: var(--color-mint); }
+  .icons [aria-pressed="true"] { background: var(--color-forest); color: #fff !important; }
+  .shapes svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 6; transition: fill .25s; }
+  .shapes [aria-pressed="true"] { background: var(--color-mint); }
+  .shapes [aria-pressed="true"] svg { fill: currentColor; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 28px; }
+  .nums, .inks { display: flex; gap: 6px; }
+  .nums button { flex: 1; padding: 0; }
+  .inks button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; box-shadow: inset 0 0 0 2px transparent; }
+  .inks i { width: 32px; height: 32px; border-radius: 9px; box-shadow: inset 0 0 0 1px #0002; }
+  .inks [aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--color-forest); }
+  input { display: block; width: 100%; min-height: 48px; border-bottom: 2px solid var(--color-forest); font-size: 1.12rem; font-weight: 600; background: none; }
+  input:focus { outline: 0; box-shadow: 0 2px 0 var(--color-emerald); }
+  .fine { font-size: .97rem; color: var(--color-ink-muted); }
+  @media (width < 900px) {
+    .head, .grid { grid-template-columns: minmax(0, 1fr); }
+    .head { gap: 18px; }
+    .card { aspect-ratio: 1.24; border-radius: 20px; }
+    .hint { margin-top: 14px; }
+  }
+  @media (width < 480px) { .two { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<script>
+  import gsap from "gsap";
+  import { inks, presets } from "../data/stamps";
+
+  const root = document.querySelector<HTMLElement>("[data-maker]")!;
+  const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const all = <T extends HTMLElement>(s: string) => [...root.querySelectorAll<T>(s)];
+  const card = $("[data-card]"), slotsBox = $("[data-slots]"), slots = all<HTMLButtonElement>("[data-slot]");
+  const nameIn = $<HTMLInputElement>("[data-in-name]"), rewardIn = $<HTMLInputElement>("[data-in-reward]");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let goal = presets[0].goal, have = 2;
+
+  const press = (attr: string, value: string) => all(`[data-${attr}]`).forEach((b) => b.setAttribute("aria-pressed", String(b.getAttribute(`data-${attr}`) === value)));
+  const ownDesign = () => all("[data-preset]").forEach((b) => b.setAttribute("aria-pressed", "false"));
+
+  function render() {
+    slots.forEach((s, i) => {
+      s.hidden = i >= goal;
+      s.classList.toggle("is-on", i < have);
+      s.classList.toggle("is-next", i === have);
+      s.tabIndex = i === have || (have === goal && i === goal - 1) ? 0 : -1;
+      s.setAttribute("aria-label", `Stamp ${i + 1} of ${goal}${i < have ? ", added" : ""}`);
+    });
+    slotsBox.style.setProperty("--n", String(goal === 6 ? 3 : goal === 8 ? 4 : 5));
+    $("[data-count]").textContent = have === goal ? "Reward ready" : `${have} of ${goal}`;
+    $("[data-hint]").textContent = have === goal ? "Card complete. Press any stamp to start again." : "Press the next stamp on the card.";
+  }
+  function land(slot: HTMLElement) {
+    if (reduced) return;
+    gsap.fromTo([slot.querySelector(".fill"), slot.querySelector(".ic")], { scale: 3, rotate: -24, transformOrigin: "50% 50%" }, { scale: 1, rotate: 0, duration: 0.3, ease: "power4.in", overwrite: true, clearProps: "transform" });
+    gsap.fromTo(card, { y: 0, rotate: 0 }, { keyframes: { y: [0, 7, -3, 0], rotate: [0, -0.5, 0.2, 0] }, duration: 0.3, delay: 0.28, ease: "none", overwrite: true, clearProps: "transform" });
+  }
+  function setIcon(name: string) {
+    press("icon", name);
+    const art = $(`[data-icon="${name}"] svg`);
+    slots.forEach((s, i) => {
+      const box = s.querySelector<HTMLElement>("[data-slot-icon]")!, copy = art.cloneNode(true) as SVGElement;
+      copy.setAttribute("width", "100%"); copy.setAttribute("height", "100%");
+      const swap = () => box.replaceChildren(copy);
+      if (reduced) return swap();
+      gsap.timeline({ delay: i * 0.03, overwrite: true }).to(box, { scale: 0, rotate: 40, duration: 0.16, ease: "power2.in" }).add(swap).to(box, { scale: 1, rotate: 0, duration: 0.42, ease: "back.out(2.2)", clearProps: "transform" });
+    });
+  }
+  function setShape(id: string) {
+    press("shape", id);
+    const points = $(`[data-shape="${id}"]`).dataset.points!;
+    slots.forEach((s, i) => gsap.to(s.querySelectorAll("polygon"), { attr: { points }, duration: reduced ? 0 : 0.6, delay: reduced ? 0 : i * 0.03, ease: "back.out(1.4)", overwrite: "auto" }));
+  }
+  function setInk(i: number) {
+    press("ink", String(i));
+    const c = inks[i];
+    card.style.cssText = `--bg:${c.bg};--ink:${c.ink};--mark:${c.mark};--on:${c.on}`;
+  }
+  function setGoal(n: number) { goal = n; have = Math.min(have, n - 1); press("goal", String(n)); render(); }
+  function setText() {
+    const n = nameIn.value.trim() || "Your event";
+    $("[data-out-name]").textContent = n;
+    $("[data-out-name]").style.fontSize = n.length > 15 ? "8cqw" : "";
+    $("[data-out-reward]").textContent = rewardIn.value.trim() || "Your reward";
+  }
+
+  slots.forEach((s) => s.addEventListener("click", () => {
+    if (have === goal) { have = 0; render(); slots[0].focus({ preventScroll: true }); return; }
+    const target = slots[have++];
+    render();
+    slots[Math.min(have, goal - 1)].focus({ preventScroll: true });
+    land(target);
+    if (have === goal) gsap.delayedCall(0.32, () => window.__sulitapCelebrate?.(target));
+  }));
+  all("[data-icon]").forEach((b) => b.addEventListener("click", () => { ownDesign(); setIcon(b.dataset.icon!); }));
+  all("[data-shape]").forEach((b) => b.addEventListener("click", () => { ownDesign(); setShape(b.dataset.shape!); }));
+  all("[data-goal]").forEach((b) => b.addEventListener("click", () => { ownDesign(); setGoal(Number(b.dataset.goal)); }));
+  all("[data-ink]").forEach((b) => b.addEventListener("click", () => { ownDesign(); setInk(Number(b.dataset.ink)); }));
+  [nameIn, rewardIn].forEach((i) => i.addEventListener("input", () => { ownDesign(); setText(); }));
+  all("[data-preset]").forEach((b) => b.addEventListener("click", () => {
+    const p = presets[Number(b.dataset.preset)];
+    press("preset", b.dataset.preset!);
+    nameIn.value = p.name; rewardIn.value = p.reward; have = 2;
+    setText(); setGoal(p.goal); setInk(inks.findIndex((c) => c.id === p.ink)); setShape(p.shape); setIcon(p.icon);
+  }));
+  render();
+</script>
