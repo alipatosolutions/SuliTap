@@ -1,6 +1,7 @@
 ---
 import Icon from "./Icon.astro";
 import Stamp from "./Stamp.astro";
+import ShopMenu from "./ShopMenu.astro";
 
 const messages = [
   { label: "Welcome", at: 0, text: "Hi Ana! Your card is ready. Ten visits, then a free brewed coffee." },
@@ -14,17 +15,22 @@ const days = [
   { d: "Mon", v: 18, top: ["Ana", "Ben", "Carlo"] }, { d: "Tue", v: 22, top: ["Ana", "Dina", "Ben"] }, { d: "Wed", v: 20, top: ["Joel", "Ana", "Tess"] },
   { d: "Thu", v: 27, top: ["Ben", "Tess", "Ana"] }, { d: "Fri", v: 36, top: ["Ana", "Joel", "Dina"] }, { d: "Sat", v: 44, top: ["Ana", "Carlo", "Tess"] }, { d: "Sun", v: 31, top: ["Dina", "Ana", "Joel"] },
 ];
-const list = ["Ana Reyes", "Ben Cruz", "Carlo Tan", "Dina Lopez"];
+const list = [["Ana Reyes", 24], ["Ben Cruz", 17], ["Carlo Tan", 12], ["Dina Lopez", 9]] as const;
 ---
 
 <section id="features" class="feat sec">
   <div class="wrap">
     <div class="head">
       <h2 class="h2" data-split>One stamp card. A&nbsp;whole team behind it.</h2>
-      <p class="lead" data-reveal>Six jobs SuliTap does for your shop. Try each one to stamp it.</p>
+      <p class="lead" data-reveal>Seven jobs SuliTap does for your shop. Try each one to stamp it.</p>
     </div>
 
     <div class="board">
+      <article class="t t-shop" data-tile="shop">
+        <Stamp kind="sulitap" class="done" />
+        <ShopMenu />
+      </article>
+
       <article class="t t-msg" data-tile="msg">
         <Stamp kind="sulitap" class="done" />
         <h3 class="h3">Messages that know when to go.</h3>
@@ -73,6 +79,7 @@ const list = ["Ana Reyes", "Ben Cruz", "Carlo Tan", "Dina Lopez"];
           <div class="pair" data-pair data-at="0" aria-hidden="true">
             <figure><img src="/app-preview/thumb-kapihan.webp" width="90" height="55" alt="" loading="lazy" /><figcaption>Ana</figcaption></figure>
             <figure><img src="/app-preview/thumb-kapihan.webp" width="90" height="55" alt="" loading="lazy" /><figcaption>Ben</figcaption></figure>
+            <span class="invite"><Icon name="Send" size={20} strokeWidth={2} /></span>
             <p>How was your visit? Leave us a Google review.</p>
           </div>
           <button type="button" class="act" data-refer>Send Ana's invite</button>
@@ -102,7 +109,7 @@ const list = ["Ana Reyes", "Ben Cruz", "Carlo Tan", "Dina Lopez"];
         <p>We never sell their data or show them ads. Download your list any time.</p>
         <div class="demo">
           <div class="file" data-file aria-hidden="true">
-            {list.map((n, i) => <span style={`--i:${i}`}>{n}</span>)}
+            <div class="sheet">{list.map(([n, v]) => <span><i>{n.split(" ").map((w) => w[0]).join("")}</i>{n}<em>{v} visits</em></span>)}</div>
             <b><Icon name="FileSpreadsheet" size={30} strokeWidth={1.6} />my-customers.csv</b>
           </div>
           <button type="button" class="act" data-own>Show the download</button>
@@ -111,8 +118,8 @@ const list = ["Ana Reyes", "Ben Cruz", "Carlo Tan", "Dina Lopez"];
     </div>
 
     <div class="strip">
-      <p><b>Also included:</b> a page for your shop with menu and services, and a counter poster ready to print.</p>
-      <p class="full"><span class="six" data-six aria-hidden="true">{[0, 1, 2, 3, 4, 5].map(() => <i></i>)}</span><span data-full aria-live="polite">0 of 6 stamped</span><a href="#pilot">Make your card <Icon name="ArrowRight" size={18} strokeWidth={2.2} /></a></p>
+      <p><b>Also included:</b> a counter poster with your join QR, ready to print.</p>
+      <p class="full"><span class="trail" data-trail aria-hidden="true">{[0, 1, 2, 3, 4, 5, 6].map(() => <i></i>)}</span><span data-full aria-live="polite">0 of 7 stamped</span><a href="#pilot">Make your card <Icon name="ArrowRight" size={18} strokeWidth={2.2} /></a></p>
     </div>
     <p class="fine">Names and numbers in these examples are samples.</p>
   </div>
@@ -121,8 +128,9 @@ const list = ["Ana Reyes", "Ben Cruz", "Carlo Tan", "Dina Lopez"];
 <style>
   .feat { background: #fff; }
   .head { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 24px clamp(28px, 5vw, 90px); align-items: end; }
-  .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "msg msg team" "news refer team" "days days own"; gap: 2px; margin-top: clamp(32px, 4.4vw, 64px); border-radius: 32px; overflow: hidden; background: #fff; }
+  .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "shop shop shop" "msg msg team" "news refer team" "days days own"; gap: 2px; margin-top: clamp(32px, 4.4vw, 64px); border-radius: 32px; overflow: hidden; background: #fff; }
   .t { --well: #D9F99D; position: relative; display: flex; flex-direction: column; padding: clamp(22px, 2.3vw, 36px); background: var(--color-forest-deep); color: #F0FDF4; }
+  .t-shop { grid-area: shop; background: var(--color-forest); }
   .t-msg { grid-area: msg; }
   .t-team { grid-area: team; background: var(--color-line-mint); color: var(--color-forest-deep); }
   .t-news { grid-area: news; background: var(--color-forest); }
@@ -137,6 +145,10 @@ const list = ["Ana Reyes", "Ben Cruz", "Carlo Tan", "Dina Lopez"];
   .t :global(.done .well svg) { display: none; }
   .t :global(.done .mark) { transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); transform: scale(2.4) rotate(-20deg); }
   .t :global(.done.is-on .mark) { transform: none; }
+  /* Peek: a faint stamp waits in the corner until the tile has been tried. */
+  .t.is-peek :global(.done:not(.is-on) .mark) { visibility: visible; opacity: .34; transform: scale(1.18) rotate(-12deg); }
+  /* The phone fills the corner of the menu tile, so its stamp sits beside the heading. */
+  @media (width >= 1200px) { .t-shop > :global(.done) { right: calc(clamp(22px, 2.3vw, 36px) + 650px + 2 * clamp(24px, 3vw, 52px)); } }
   .demo { margin-top: auto; padding-top: 28px; }
 
   .picks { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -157,6 +169,8 @@ const list = ["Ana Reyes", "Ben Cruz", "Carlo Tan", "Dina Lopez"];
   .bubble { position: relative; max-width: 640px; min-height: 78px; margin: 22px 0 20px; padding: 13px 18px; border-radius: 16px; background: #fff; color: var(--color-ink); line-height: 1.4; }
   .bubble::before { content: ""; position: absolute; top: -6px; left: clamp(14px, calc(var(--tail, 85%) - 8px), calc(100% - 30px)); width: 16px; height: 16px; rotate: 45deg; background: inherit; border-radius: 3px; }
   .bubble b { display: block; }
+  .bubble { transition: translate .5s var(--ease); }
+  .is-peek .bubble { translate: 0 -6px; }
   .bubble.is-new { animation: arrive .5s var(--ease); }
   @keyframes arrive { from { opacity: 0; transform: translateY(14px) scale(.96); } }
 
@@ -166,6 +180,8 @@ const list = ["Ana Reyes", "Ben Cruz", "Carlo Tan", "Dina Lopez"];
   .pin i { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 2px currentColor; position: relative; }
   .pin i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: currentColor; transform: scale(0); transition: transform .18s; }
   .pin i.on::after { transform: none; }
+  .pin i.on { animation: bounce .34s var(--ease); }
+  @keyframes bounce { 40% { transform: translateY(-9px); } }
   .given { width: min(78%, 290px); margin: 20px auto; }
   .given :global(.mark) { transform: scale(1.9) rotate(-16deg); transition: transform .3s cubic-bezier(.5, 0, .6, 1.4); }
   .given :global(.is-on .mark) { transform: none; }
@@ -176,6 +192,7 @@ const list = ["Ana Reyes", "Ben Cruz", "Carlo Tan", "Dina Lopez"];
   .people { display: grid; grid-template-columns: repeat(6, minmax(0, 46px)); gap: 9px; margin-bottom: 20px; }
   .people i { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; font-style: normal; font-weight: 650; font-size: .95rem; background: #F0FDF4; color: var(--color-forest-deep); opacity: .28; transform: scale(.84); transition: opacity .3s, transform .45s cubic-bezier(.3, 1.5, .5, 1); }
   .people i.on { opacity: 1; transform: none; }
+  .people i { translate: 0 calc(var(--near, 0) * -11px); }
 
   .pair { position: relative; height: 176px; margin-bottom: 18px; }
   .pair figure { position: absolute; left: 0; top: 0; width: 118px; z-index: 1; transition: transform .7s var(--ease), opacity .3s; }
@@ -183,42 +200,51 @@ const list = ["Ana Reyes", "Ben Cruz", "Carlo Tan", "Dina Lopez"];
   .pair figcaption { margin-top: 5px; font-weight: 650; }
   .pair figure + figure { z-index: 0; opacity: 0; }
   .pair:not([data-at="0"]) figure + figure { opacity: 1; transform: translateX(134px); }
+  .is-peek .pair figure { transform: translate(5px, 3px) rotate(6deg); }
+  .is-peek .pair figure + figure { opacity: .4; transform: translate(129px, 3px) rotate(-6deg); }
+  .is-peek .pair:not([data-at="0"]) figure + figure { opacity: 1; transform: translate(129px, 3px) rotate(-6deg); }
+  .invite { position: absolute; z-index: 2; left: 40px; top: 16px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--color-lime); color: var(--color-forest-deep); opacity: 0; }
   .pair p { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 11px 15px; border-radius: 13px; background: #fff; color: var(--color-ink); font-weight: 600; line-height: 1.3; opacity: 0; transform: translateY(26px); transition: transform .6s var(--ease), opacity .25s; }
   .pair[data-at="2"] p { opacity: 1; transform: none; }
 
   .t-days .demo { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(150px, 1fr); gap: clamp(20px, 3vw, 48px); align-items: end; }
   .bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: clamp(4px, .6vw, 10px); }
   .bars button { display: grid; grid-template-rows: 220px auto; gap: 7px; min-width: 0; font-weight: 600; }
-  .bars i { display: block; transform: scaleY(var(--v)); transform-origin: bottom; border-radius: 9px; background: #9CCDB4; transition: background-color .3s, transform .5s var(--ease); }
+  .bars i { display: block; transform: scaleY(calc(var(--v) + var(--near, 0) * .075)); transform-origin: bottom; border-radius: 9px; background: #9CCDB4; transition: background-color .3s, transform .35s var(--ease); }
   .bars button:hover i { background: #5FAE8B; }
   .bars [aria-pressed="true"] i { background: var(--color-emerald); }
   .who p { font-weight: 600; }
   .who p b { display: block; font: 700 4.2rem/.9 var(--font-display); letter-spacing: -.05em; }
   .who ol { display: grid; margin: 14px 0 8px; font-weight: 650; }
   .who li { padding: 5px 0; border-top: 1px solid #065F462b; }
-  .who ol.is-new li { animation: arrive .45s var(--ease) backwards; }
-  .who ol.is-new li:nth-child(2) { animation-delay: .06s; }
-  .who ol.is-new li:nth-child(3) { animation-delay: .12s; }
 
-  .file { position: relative; height: 172px; margin-bottom: 18px; }
-  .file span, .file b { position: absolute; left: 0; right: 0; display: flex; align-items: center; height: 38px; padding: 0 14px; border-radius: 10px; background: #F0FDF4; color: var(--color-forest-deep); font-weight: 600; transition: transform .55s var(--ease), opacity .3s; transition-delay: calc(var(--i, 0) * 45ms); }
-  .file span { top: calc(var(--i) * 44px); }
-  .file b { top: 50px; height: 72px; gap: 12px; background: var(--color-lime); font-size: 1.1rem; opacity: 0; transform: scale(.8); }
-  .file.is-file span { transform: translateY(calc(67px - var(--i) * 44px)) scale(.7); opacity: 0; }
-  .file.is-file b { opacity: 1; transform: none; transition-delay: .22s; }
+  .file { position: relative; height: 212px; margin-bottom: 18px; }
+  .sheet { height: 100%; padding: 6px; border-radius: 18px; background: #F0FDF4; color: var(--color-forest-deep); transition: transform .55s var(--ease), opacity .3s; }
+  .sheet span { position: relative; display: flex; align-items: center; gap: 12px; height: 50px; padding: 0 12px 0 8px; border-radius: 13px; font-weight: 650; transition: background-color .25s; }
+  .sheet span + span::before { content: ""; position: absolute; top: 0; left: 56px; right: 12px; height: 1px; background: #065F4626; }
+  .sheet i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--color-line-mint); font-style: normal; font-size: .9rem; transition: background-color .25s, transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+  .sheet em { margin-left: auto; font-style: normal; font-weight: 500; }
+  @media (hover: hover) {
+    .sheet span:hover { background: var(--color-line-mint); }
+    .sheet span:hover i { background: var(--color-lime); transform: scale(1.1); }
+  }
+  .file b { position: absolute; left: 0; right: 0; top: 62px; display: flex; align-items: center; gap: 12px; height: 88px; padding: 0 20px; border-radius: 18px; background: var(--color-lime); color: var(--color-forest-deep); font-size: 1.1rem; opacity: 0; transform: scale(.8); pointer-events: none; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1), opacity .25s; }
+  /* The whole list folds down into the file. */
+  .file.is-file .sheet { transform: scale(.9, .3); opacity: 0; pointer-events: none; }
+  .file.is-file b { opacity: 1; transform: none; transition-delay: .2s; }
 
   .strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 40px; margin-top: 26px; }
   .strip > p:first-child { max-width: 38em; }
   .full { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-weight: 650; }
   .full a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--color-emerald); text-decoration: underline; text-underline-offset: 4px; }
-  .six { display: flex; gap: 5px; }
-  .six i { width: 20px; height: 20px; border-radius: 6px; box-shadow: inset 0 0 0 1.5px #065F4666; transition: background-color .3s, scale .4s cubic-bezier(.3, 1.6, .5, 1); }
-  .six i.on { background: var(--color-emerald-bright); box-shadow: none; animation: pop .45s var(--ease); }
+  .trail { display: flex; gap: 5px; }
+  .trail i { width: 20px; height: 20px; border-radius: 6px; box-shadow: inset 0 0 0 1.5px #065F4666; transition: background-color .3s, scale .4s cubic-bezier(.3, 1.6, .5, 1); }
+  .trail i.on { background: var(--color-emerald-bright); box-shadow: none; animation: pop .45s var(--ease); }
   @keyframes pop { 40% { scale: 1.45; } }
   .fine { margin-top: 10px; color: var(--color-ink-muted); font-size: 1rem; }
 
   @media (width < 1100px) {
-    .board { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "msg msg" "news team" "refer team" "days days" "own own"; }
+    .board { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "shop shop" "msg msg" "news team" "refer team" "days days" "own own"; }
   }
   @media (width < 700px) {
     .head { grid-template-columns: minmax(0, 1fr); }
@@ -235,6 +261,8 @@ const list = ["Ana Reyes", "Ben Cruz", "Carlo Tan", "Dina Lopez"];
 </style>
 
 <script>
+  import { hop, land, inkOn, peek, near, carry, still } from "../scripts/touch";
+
   const root = document.querySelector<HTMLElement>("#features")!;
   const $ = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
   const $$ = <T extends HTMLElement = HTMLElement>(s: string) => [...root.querySelectorAll<T>(s)];
@@ -242,15 +270,18 @@ const list = ["Ana Reyes", "Ben Cruz", "Carlo Tan", "Dina Lopez"];
   const press = (all: HTMLElement[], one?: HTMLElement) => all.forEach((b) => b.setAttribute("aria-pressed", String(b === one)));
 
   // Trying a tile stamps it.
-  const six = $$("[data-six] i");
+  const trail = $$("[data-trail] i");
   function done(name: string) {
     const stamp = $(`[data-tile="${name}"] .done`);
     if (stamp.classList.contains("is-on")) return;
-    stamp.classList.add("is-on");
+    stamp.classList.add("is-on"); inkOn(stamp, 62);
     const n = $$(".done.is-on").length;
-    six[n - 1].classList.add("on");
-    $("[data-full]").textContent = n === 6 ? "Card full." : `${n} of 6 stamped`;
+    trail[n - 1].classList.add("on");
+    if (n === 7) setTimeout(() => window.__sulitapCelebrate?.(stamp, true), 260);
+    $("[data-full]").textContent = n === 7 ? "Card full." : `${n} of 7 stamped`;
   }
+
+  $("[data-shop-menu]").addEventListener("tried", () => done("shop"));
 
   // Messages
   const track = $("[data-track]"), marks = [...track.children] as HTMLElement[], bubble = $("[data-bubble]"), msgs = $$("[data-msg]");
@@ -261,11 +292,13 @@ const list = ["Ana Reyes", "Ben Cruz", "Carlo Tan", "Dina Lopez"];
     track.classList.toggle("is-old", b.dataset.msg === "3");
     bubble.querySelector("span")!.textContent = b.dataset.text!;
     bubble.style.setProperty("--tail", `${Math.max(0, Number(b.dataset.at) - 1) * 10 + 5}%`);
+    land(marks[Number(b.dataset.at) - 1], 2.1);
     restart(bubble); done("msg");
   }));
 
   // Team
   const names = $$("[data-staff]"), pins = $$("[data-pin] i"), given = $("[data-given] .stamp"), log = $("[data-log]"), undo = $("[data-undo]"), left = $("[data-left]");
+  const hand = carry($('[data-tile="team"]'), () => { const s = given.cloneNode(true) as HTMLElement; s.classList.add("is-on"); return s; });
   let timers: number[] = [], tick = 0;
   const clear = () => { timers.forEach(clearTimeout); timers = []; clearInterval(tick); };
   names.forEach((b) => b.addEventListener("click", () => {
@@ -274,11 +307,13 @@ const list = ["Ana Reyes", "Ben Cruz", "Carlo Tan", "Dina Lopez"];
     log.textContent = `${b.dataset.staff} types their PIN`;
     pins.forEach((p, i) => timers.push(window.setTimeout(() => p.classList.add("on"), 160 + i * 130)));
     timers.push(window.setTimeout(() => {
-      given.classList.add("is-on"); log.textContent = `Stamp given by ${b.dataset.staff}`; done("team");
+      hand.press(given); given.classList.add("is-on"); setTimeout(() => inkOn(given), 180); log.textContent = `Stamp given by ${b.dataset.staff}`; done("team");
       let s = 10; left.textContent = "10"; undo.hidden = false;
       tick = window.setInterval(() => { left.textContent = String(--s); if (s <= 0) { clearInterval(tick); const had = document.activeElement === undo; undo.hidden = true; if (had) b.focus({ preventScroll: true }); } }, 1000);
     }, 820));
   }));
+  // Pressing the stamp straight onto the card works too.
+  $("[data-given]").addEventListener("click", () => { if (!given.classList.contains("is-on")) (names.find((n) => n.getAttribute("aria-pressed") === "true") ?? names[0]).click(); });
   undo.addEventListener("click", () => {
     clear(); given.classList.remove("is-on"); pins.forEach((p) => p.classList.remove("on"));
     names.find((n) => n.getAttribute("aria-pressed") === "true")?.focus({ preventScroll: true });
@@ -290,6 +325,7 @@ const list = ["Ana Reyes", "Ben Cruz", "Carlo Tan", "Dina Lopez"];
   who.forEach((b) => b.addEventListener("click", () => {
     press(who, b);
     people.forEach((p) => p.classList.toggle("on", b.dataset.who === "all" || Number(p.dataset.away) >= 30));
+    hop(people.filter((p) => p.classList.contains("on")), 45, 12); // The news passes from one to the next.
     $("[data-who-out]").textContent = `Goes to ${people.filter((p) => p.classList.contains("on")).length} customers`;
     done("news");
   }));
@@ -299,6 +335,9 @@ const list = ["Ana Reyes", "Ben Cruz", "Carlo Tan", "Dina Lopez"];
   const beats = [["Send Ana's invite", "Ana has her own invite code"], ["Ask for a Google review", "Ben joined with Ana's code"], ["Start again", "Sent after a few visits"]];
   refer.addEventListener("click", () => {
     const n = (Number(pair.dataset.at) + 1) % 3;
+    if (n === 1 && !still) $(".invite").animate(
+      [{ transform: "scale(.4)", opacity: 0 }, { transform: "translate(28px, -14px) rotate(-8deg)", opacity: 1, offset: 0.25 }, { transform: "translate(96px, -12px) rotate(10deg)", opacity: 1, offset: 0.7 }, { transform: "translate(134px, 8px) scale(.5) rotate(20deg)", opacity: 0 }],
+      { duration: 720, easing: "ease-in-out" });
     pair.dataset.at = String(n); [refer.textContent, referOut.textContent] = beats[n]; done("refer");
   });
 
@@ -307,11 +346,25 @@ const list = ["Ana Reyes", "Ben Cruz", "Carlo Tan", "Dina Lopez"];
   days.forEach((b) => b.addEventListener("click", () => {
     press(days, b);
     $("[data-visits]").textContent = b.dataset.v!; $("[data-dayname]").textContent = b.dataset.day!;
-    b.dataset.top!.split(",").forEach((n, i) => { top.children[i].textContent = n; });
-    restart(top); done("days");
+    // Names that stay slide to their new place, new ones come up from below.
+    const was = [...top.children].map((c) => c.textContent), row = top.children[1].getBoundingClientRect().top - top.children[0].getBoundingClientRect().top;
+    b.dataset.top!.split(",").forEach((n, i) => {
+      const li = top.children[i], from = was.indexOf(n);
+      li.textContent = n;
+      if (!still && from !== i) li.animate([{ transform: `translateY(${from < 0 ? 22 : (from - i) * row}px)`, opacity: from < 0 ? 0 : 1 }, { transform: "none", opacity: 1 }], { duration: 480, easing: "cubic-bezier(.22,1,.36,1)" });
+    });
+    land($("[data-visits]"), 1.12); done("days");
   }));
 
   // Own data
+  near($("[data-people]"), people, 105);
+  near($(".bars"), days, 190, true);
+  $$("[data-tile]").forEach((t) => peek(t, () => {
+    if (t.dataset.tile === "msg") hop(marks, 45);
+    if (t.dataset.tile === "own") hop($$(".sheet i"), 70, 5);
+    t.dispatchEvent(new Event("peek"));
+  }));
+
   const file = $("[data-file]"), own = $("[data-own]");
   own.addEventListener("click", () => { own.textContent = file.classList.toggle("is-file") ? "Show the list" : "Show the download"; done("own"); });
 </script>

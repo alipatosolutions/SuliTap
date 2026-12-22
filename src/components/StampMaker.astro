@@ -128,6 +128,7 @@ const shape = shapes.find((s) => s.id === first.shape)!;
 <script>
   import gsap from "gsap";
   import { inks, presets } from "../data/stamps";
+  import { carry, inkOn } from "../scripts/touch";
 
   const root = document.querySelector<HTMLElement>("[data-maker]")!;
   const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
@@ -156,6 +157,7 @@ const shape = shapes.find((s) => s.id === first.shape)!;
     if (reduced) return;
     gsap.fromTo([slot.querySelector(".fill"), slot.querySelector(".ic")], { scale: 3, rotate: -24, transformOrigin: "50% 50%" }, { scale: 1, rotate: 0, duration: 0.3, ease: "power4.in", overwrite: true, clearProps: "transform" });
     gsap.fromTo(card, { y: 0, rotate: 0 }, { keyframes: { y: [0, 7, -3, 0], rotate: [0, -0.5, 0.2, 0] }, duration: 0.3, delay: 0.28, ease: "none", overwrite: true, clearProps: "transform" });
+    gsap.delayedCall(0.28, () => inkOn(slot));
   }
   function setIcon(name: string) {
     press("icon", name);
@@ -186,9 +188,24 @@ const shape = shapes.find((s) => s.id === first.shape)!;
     $("[data-out-reward]").textContent = rewardIn.value.trim() || "Your reward";
   }
 
+  // The stamp being designed waits in the visitor's hand, in its own shape, icon and color.
+  const hand = carry(slotsBox, () => {
+    if (have === goal) return null;
+    const face = slots[0].cloneNode(true) as HTMLElement, tool = document.createElement("div");
+    tool.style.cssText = `${card.style.cssText};position:relative;width:100%;height:100%`;
+    [...face.children].forEach((n) => tool.append(n));
+    const fill = tool.querySelector<SVGElement>(".fill")!, icon = tool.querySelector<HTMLElement>(".ic")!;
+    tool.querySelector(".line")!.remove();
+    fill.style.opacity = "1"; icon.style.cssText = "opacity:1;color:var(--on)";
+    const art = tool.querySelector<SVGElement>("svg")!;
+    art.style.cssText = "position:absolute;inset:0;width:100%;height:100%";
+    return tool;
+  }, 62);
+
   slots.forEach((s) => s.addEventListener("click", () => {
     if (have === goal) { have = 0; render(); slots[0].focus({ preventScroll: true }); return; }
     const target = slots[have++];
+    hand.press(target);
     render();
     slots[Math.min(have, goal - 1)].focus({ preventScroll: true });
     land(target);

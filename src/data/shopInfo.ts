@@ -8,11 +8,11 @@ export const plans = [
     note: "14-day free trial · Less than ₱10 a day",
     noteAnnual: "14-day free trial · 2 months free",
     features: [
-      "14-day free trial included",
       "Unlimited members*",
       "2 stamp cards at once",
       "Owner + 3 staff",
       "Card designed for your shop",
+      "Shop page with your menu or services",
       "Make your own events and stamps",
       "Reminders and trends",
       "Priority support",
@@ -29,9 +29,9 @@ export const plans = [
     note: "14-day free trial · Per brand, not per branch",
     noteAnnual: "14-day free trial · 2 months free",
     features: [
-      "14-day free trial included",
       "Everything in Starter",
       "Card designed for your shop",
+      "Shop page with your menu or services",
       "Make your own events and stamps",
       "5 stamp cards at once",
       "Owner + 10 staff",
@@ -51,6 +51,7 @@ export const faqs = {
   privacy: { q: "Will customers see other shops?", a: "No. Customers only see the shops they joined, and each shop's customer list is kept separate from every other shop." },
   security: { q: "How do you stop fake stamps?", a: "The QR code changes every 45 seconds and works once, so screenshots don't work. A double tap counts once, and every cashier signs in with their own PIN." },
   setup: { q: "Do you really set it up for me?", a: "Yes. We design your card, add your menu, prepare your counter QR and train your staff." },
+  trial: { q: "How does the free trial work?", a: "You can try either plan free for 14 days. There is no setup fee, and you don't need a credit card to start. Book a demo and our team sets up your shop with you." },
   phone: { q: "What if a customer forgets their phone?", a: "Staff can look them up by mobile number, but only if they already joined your shop." },
   cancel: { q: "What happens if I stop?", a: "Rewards your customers already earned are not deleted. They can still use them under the terms you set." },
 };

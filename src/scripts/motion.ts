@@ -18,7 +18,7 @@ const prefersReducedMotion = window.matchMedia(
 // Shared helpers for the interactive demos
 declare global {
   interface Window {
-    __sulitapCelebrate?: (originEl?: HTMLElement | null) => void;
+    __sulitapCelebrate?: (originEl?: HTMLElement | null, green?: boolean) => void;
     __sulitapFlipIndicator?: (
       groupEl: HTMLElement | null,
       targetBtn: HTMLElement | null
@@ -37,7 +37,7 @@ window.__sulitapMakeQR = async (text: string) => {
   });
 };
 
-window.__sulitapCelebrate = (originEl?: HTMLElement | null) => {
+window.__sulitapCelebrate = (originEl, green) => {
   if (prefersReducedMotion) return;
   let origin = { x: 0.5, y: 0.55 };
   if (originEl) {
@@ -47,7 +47,7 @@ window.__sulitapCelebrate = (originEl?: HTMLElement | null) => {
       y: Math.min(0.9, Math.max(0.1, (rect.top + rect.height / 2) / window.innerHeight)),
     };
   }
-  const palette = ["#D9F99D", "#F6E9CF", "#E9B955", "#059669", "#FFFFFF"];
+  const palette = green ? ["#D9F99D", "#059669", "#34D399", "#065F46"] : ["#D9F99D", "#F6E9CF", "#E9B955", "#059669", "#FFFFFF"];
   confetti({
     particleCount: 46,
     spread: 68,
@@ -56,6 +56,7 @@ window.__sulitapCelebrate = (originEl?: HTMLElement | null) => {
     scalar: 0.9,
     ticks: 130,
     colors: palette,
+    ...(green && { shapes: ["square"], scalar: 1.5, spread: 90 }),
     origin,
     disableForReducedMotion: true,
   });

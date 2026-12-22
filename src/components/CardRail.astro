@@ -13,10 +13,10 @@ import { cards } from "../data/cards";
   <div class="rail no-scrollbar" data-rail role="group" aria-label="Sample cards">
     {cards.map((c, i) => (
       <button type="button" data-rail-card={i} aria-pressed={i === 1 ? "true" : "false"} aria-label={`Open the ${c.name} card`}>
-        <img src={`/app-preview/card-${c.id}.webp`} width="1148" height="700" alt="" loading="lazy" draggable="false" />
+        <span class="lean"><img src={`/app-preview/card-${c.id}.webp`} width="1148" height="700" alt="" loading="lazy" draggable="false" /><i class="glint"></i></span>
       </button>
     ))}
-    <a href="/demo/" class="yours" draggable="false"><b>Your shop here</b><span>Book a demo <Icon name="ArrowRight" size={19} strokeWidth={2.2} /></span></a>
+    <a href="#demo" class="yours" draggable="false"><b>Your shop here</b><span>Book a demo <Icon name="ArrowRight" size={19} strokeWidth={2.2} /></span></a>
   </div>
 
   <div class="open" id="live-demo">
@@ -51,7 +51,14 @@ import { cards } from "../data/cards";
   .rail button { flex: none; width: clamp(236px, 27vw, 420px); padding-bottom: 60px; cursor: inherit; transition: transform .7s var(--ease); transform: translateY(26px) scale(.94); }
   .rail img { width: 100%; border-radius: 4%/6.5%; box-shadow: 0 26px 40px -26px #043f2ecc; transition: transform .5s var(--ease); pointer-events: none; }
   .rail button[aria-pressed="true"] { transform: translateY(-22px) scale(1); }
-  .rail button:hover img { transform: translateY(-6px); }
+  .lean { position: relative; display: block; border-radius: 4%/6.5%; }
+  .rail button, .yours { transition: transform .7s var(--ease), translate .5s var(--ease), background-color .3s; }
+  @media (hover: hover) {
+    .rail button:hover img { transform: translateY(-6px); }
+    /* The cards beside the one under the cursor make room for it. */
+    .rail:not(.is-drag) button:has(+ button:hover) { translate: -12px 0; }
+    .rail:not(.is-drag) button:hover + * { translate: 12px 0; }
+  }
   .rail button:active img { transform: scale(.98); }
   .rail button:focus-visible { outline: 0; }
   .rail button:focus-visible img { outline: 4px solid var(--color-emerald-bright); outline-offset: 4px; }
@@ -89,6 +96,7 @@ import { cards } from "../data/cards";
   import gsap from "gsap";
   import { whenNear } from "../scripts/later";
   import { cards } from "../data/cards";
+  import { tilt, carry, inkOn } from "../scripts/touch";
 
   const root = document.querySelector<HTMLElement>("#cards")!;
   const rail = root.querySelector<HTMLElement>("[data-rail]")!;
@@ -119,18 +127,29 @@ import { cards } from "../data/cards";
     s.querySelector("[data-note]")!.textContent = left ? `Then: ${c.reward.toLowerCase()}` : c.reward;
   }
 
+  tabs.forEach((t) => tilt(t, t.querySelector<HTMLElement>(".lean")!, 11));
+
   shops.forEach((s, i) => {
     render(i);
+    // The shop's own stamp waits in the visitor's hand.
+    const hand = carry(s.querySelector<HTMLElement>(".stamps")!, () => {
+      if (have[i] >= cards[i].goal) return null;
+      const face = s.querySelector(".stamp")!.cloneNode(true) as HTMLElement;
+      face.classList.add("is-on"); face.style.color = getComputedStyle(s).color;
+      return face;
+    }, 58);
     s.querySelectorAll<HTMLButtonElement>("[data-press]").forEach((b) => b.addEventListener("click", () => {
       if (have[i] >= cards[i].goal) return;
       const target = s.querySelector<HTMLElement>(`[data-press="${have[i]}"]`)!;
       const refocus = document.activeElement === b;
       have[i]++;
+      hand.press(target);
       render(i);
       if (refocus) (s.querySelector<HTMLElement>(`[data-press="${have[i]}"]`) ?? s.querySelector<HTMLElement>("[data-again]"))?.focus({ preventScroll: true });
       if (reduced) return;
       gsap.fromTo(target.querySelector(".mark"), { scale: 3.2, rotate: -26, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: 0.3, ease: "power4.in", clearProps: "all" });
       gsap.fromTo(s.querySelector(".stamps"), { y: 0 }, { keyframes: { y: [0, 8, -4, 0] }, duration: 0.28, delay: 0.29, ease: "none" });
+      gsap.delayedCall(0.28, () => inkOn(target));
       if (have[i] === cards[i].goal) gsap.delayedCall(0.34, () => window.__sulitapCelebrate?.(target));
     }));
     s.querySelector("[data-again]")!.addEventListener("click", () => { have[i] = 0; render(i); });

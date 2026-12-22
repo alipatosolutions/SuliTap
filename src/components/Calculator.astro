@@ -37,7 +37,10 @@ import Stamp from "./Stamp.astro";
   input::-moz-range-track { height: 6px; border-radius: 9px; background: linear-gradient(90deg, #F0FDF4 var(--fill, 13%), #F0FDF438 0); }
   input::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 32px; margin-top: -13px; border-radius: 10px; background: #F0FDF4; transition: scale .3s var(--ease); }
   input::-moz-range-thumb { width: 32px; height: 32px; border: 0; border-radius: 10px; background: #F0FDF4; }
-  input:active::-webkit-slider-thumb { scale: 1.2; }
+  /* The handle squashes in the hand, like rubber. */
+  input:hover::-webkit-slider-thumb { scale: 1.12; }
+  input:active::-webkit-slider-thumb { scale: 1.42 .92; }
+  .dots :global(.stamp) { translate: 0 calc(var(--near, 0) * -9px); transition: translate .3s var(--ease); }
   .answer > p:first-child { display: flex; align-items: end; gap: 22px; }
   strong { font: 700 clamp(8rem, 19vw, 18rem)/.74 var(--font-display); letter-spacing: -.07em; }
   .answer > p > span { max-width: 9em; font: 700 clamp(1.4rem, 2.1vw, 2rem)/1.08 var(--font-display); letter-spacing: -.02em; }
@@ -53,6 +56,7 @@ import Stamp from "./Stamp.astro";
 
 <script>
   import gsap from "gsap";
+  import { near } from "../scripts/touch";
   const root = document.querySelector<HTMLElement>("#calculator")!;
   const slider = root.querySelector<HTMLInputElement>("#profit")!;
   const plans = [...root.querySelectorAll<HTMLButtonElement>("[data-plan]")];
@@ -60,7 +64,8 @@ import Stamp from "./Stamp.astro";
   const big = root.querySelector<HTMLElement>("[data-visits]")!;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let price = 299, last = 5;
-  function update() {
+  near(root.querySelector<HTMLElement>("[data-dots]")!, dots, 80);
+  function update(roll = 14) {
     const profit = Number(slider.value), visits = Math.ceil(price / profit);
     root.querySelector("[data-profit]")!.textContent = `₱${profit}`;
     slider.style.setProperty("--fill", `${((profit - 20) / 380) * 100}%`);
@@ -71,16 +76,16 @@ import Stamp from "./Stamp.astro";
     dots.forEach((d, i) => d.classList.toggle("is-on", i < visits));
     if (!reduced) {
       if (visits > last) gsap.fromTo(dots.slice(last, visits).map((d) => d.querySelector(".mark")), { scale: 2.4, rotate: -20, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: 0.24, stagger: { amount: 0.25 }, ease: "power3.in", clearProps: "all" });
-      gsap.fromTo(big, { yPercent: visits > last ? 9 : -9 }, { yPercent: 0, duration: 0.5, ease: "back.out(2.5)", overwrite: true });
+      gsap.fromTo(big, { yPercent: visits > last ? roll : -roll, opacity: roll > 20 ? 0 : 1 }, { yPercent: 0, opacity: 1, duration: 0.5, ease: "back.out(2.5)", overwrite: true });
     }
     last = visits;
   }
-  slider.addEventListener("input", update);
+  slider.addEventListener("input", () => update());
   plans.forEach((b) => b.addEventListener("click", () => {
     price = Number(b.dataset.plan);
     plans.forEach((o) => { o.setAttribute("aria-pressed", String(o === b)); o.setAttribute("data-flip-active", String(o === b)); });
     window.__sulitapFlipIndicator?.(root.querySelector<HTMLElement>("#calc-plan"), b);
     root.querySelector("[data-name]")!.textContent = b.textContent!.split(" ")[0];
-    update();
+    update(48);
   }));
 </script>

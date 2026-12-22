@@ -14,21 +14,28 @@ import { plans } from "../data/shopInfo";
       </div>
     </div>
 
+    <div class="trial" data-trial>
+      <h3>14 days free.</h3>
+      <p>Try either plan with your own customers. No setup fee, and no credit card to start.</p>
+      <div class="days" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i>{i + 1}</i>)}</div>
+    </div>
+
     <div class="plans">
       {plans.map((p) => (
         <article class:list={["plan", p.featured && "is-main"]}>
           <h3 class="h3">{p.name}</h3>
           <p>{p.who}</p>
+          <p class="after"><b>₱0</b> for your first 14 days</p>
           <p class="price" data-monthly={p.monthly} data-annual={p.annual}><span class="roll"><b>{p.monthly}</b></span><small data-period>a month</small></p>
           <ul>{p.features.map((f) => <li><Icon name="Check" size={19} strokeWidth={2.5} />{f}</li>)}</ul>
-          <a class:list={["btn", !p.featured && "btn-line"]} href="/demo/">Book a demo <Icon name="ArrowRight" size={18} strokeWidth={2.2} /></a>
+          <a class:list={["btn", !p.featured && "btn-line"]} href="#demo">Book a demo <Icon name="ArrowRight" size={18} strokeWidth={2.2} /></a>
         </article>
       ))}
     </div>
 
     <div class="foot" data-reveal>
       <p><b>We set it up for you.</b> We design your first card, add your menu, prepare your counter QR and train your staff. No setup fee.</p>
-      <p><b>Pay the way you already do.</b> GCash and Maya through QR Ph, Visa or Mastercard. No credit card to start the trial.</p>
+      <p><b>Pay the way you already do.</b> GCash and Maya through QR Ph, Visa or Mastercard.</p>
       <p><b>Stop anytime.</b> Rewards your customers already earned are not deleted. *Fair use applies.</p>
     </div>
   </div>
@@ -37,7 +44,15 @@ import { plans } from "../data/shopInfo";
 <style>
   #pricing { padding-bottom: 0; }
   .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 28px; }
-  .plans { display: grid; grid-template-columns: 1.35fr 1fr; margin-top: clamp(32px, 4.6vw, 68px); }
+  .plans { display: grid; grid-template-columns: 1.35fr 1fr; margin-top: 14px; }
+  .trial { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 6px clamp(28px, 4vw, 64px); align-items: center; margin-top: clamp(32px, 4.6vw, 68px); padding: clamp(24px, 2.6vw, 40px) clamp(26px, 3.6vw, 56px); border-radius: 28px; background: var(--color-lime); color: var(--color-forest-deep); }
+  .trial h3 { align-self: end; font: 700 clamp(3.5rem, 7.4vw, 7.2rem)/.9 var(--font-display); letter-spacing: -.055em; }
+  .trial p { text-wrap: balance; align-self: start; margin-top: 10px; font-size: clamp(1.06rem, 1.3vw, 1.25rem); line-height: 1.45; }
+  .days { grid-area: 1 / 2 / 3 / 3; display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+  .days i { display: grid; place-items: center; aspect-ratio: 1; border-radius: 26%; background: var(--color-forest); color: #fff; font: 700 clamp(1.05rem, 1.7vw, 1.6rem)/1 var(--font-display); }
+  .after { display: flex; align-items: baseline; gap: .4em; width: fit-content; margin-top: clamp(22px, 2.4vw, 34px) !important; padding: 9px 16px 10px; border-radius: 14px; background: var(--color-lime); color: var(--color-forest-deep); font-size: 1.12rem; font-weight: 650; line-height: 1.2; }
+  .after b { font: 700 1.6rem/1 var(--font-display); letter-spacing: -.03em; }
+  .after + .price { margin-top: clamp(18px, 2vw, 28px) !important; }
   .plan { padding: clamp(26px, 3.6vw, 56px); border-radius: 0 28px 28px 0; background: var(--color-paper); }
   .is-main { border-radius: 28px 0 0 28px; background: var(--color-emerald-dark); color: #fff; }
   .is-main .btn { --b: #fff; --f: var(--color-emerald-dark); }
@@ -54,6 +69,8 @@ import { plans } from "../data/shopInfo";
   .foot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px clamp(28px, 4vw, 64px); margin-top: 44px; color: var(--color-ink-muted); }
   .foot b { display: block; color: var(--color-ink); }
   @media (width < 900px) {
+    .trial { grid-template-columns: minmax(0, 1fr); gap: 10px; border-radius: 26px; }
+    .days { grid-area: auto; gap: 6px; margin-top: 10px; }
     .plans, .foot { grid-template-columns: minmax(0, 1fr); }
     .is-main { border-radius: 26px 26px 0 0; }
     .plan:not(.is-main) { border-radius: 0 0 26px 26px; }
@@ -65,6 +82,16 @@ import { plans } from "../data/shopInfo";
 
 <script>
   import gsap from "gsap";
+  import { peek, hop } from "../scripts/touch";
+
+  const trial = document.querySelector<HTMLElement>("#pricing [data-trial]")!;
+  peek(trial, () => hop(trial.querySelectorAll(".days i"), 45, 8));
+
+  // The checks are ticked one by one.
+  document.querySelectorAll<HTMLElement>("#pricing .plan").forEach((plan) => peek(plan, () => plan.querySelectorAll("li svg").forEach((c, i) => c.animate(
+    [{ scale: 0.2, rotate: "-40deg", opacity: 0 }, { scale: 1.35, rotate: "6deg", opacity: 1, offset: 0.6 }, { scale: 1, rotate: "0deg", opacity: 1 }],
+    { duration: 380, delay: i * 55, easing: "ease-out", fill: "backwards" },
+  ))));
   const group = document.getElementById("pricing-billing-group")!;
   const buttons = [...group.querySelectorAll<HTMLButtonElement>("[data-billing]")];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;

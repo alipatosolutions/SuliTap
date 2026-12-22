@@ -1,6 +1,7 @@
 ---
 import Icon from "./Icon.astro";
 import SuliTapLogo from "./SuliTapLogo.astro";
+import TrialSticker from "./TrialSticker.astro";
 
 const links = [
   { href: "#how-it-works", label: "How it works" },
@@ -19,13 +20,13 @@ const links = [
       <span data-flip-indicator="underline" aria-hidden="true"></span>
       {links.map((l) => <a href={l.href}>{l.label}</a>)}
     </div>
-    <a href="/demo/" class="btn btn-sm cta">Book a demo</a>
+    <a href="#demo" class="btn btn-sm cta">Book a demo<TrialSticker /></a>
     <button id="mobile-menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><i></i><i></i></button>
   </div>
   <div id="mobile-menu" data-lenis-prevent inert>
     <div>
       {links.map((l) => <a href={l.href}>{l.label}<Icon name="ArrowRight" size={22} /></a>)}
-      <a href="/demo/" class="btn">Book a demo</a>
+      <a href="#demo" class="btn">Book a demo, 14 days free</a>
     </div>
   </div>
 </nav>
@@ -39,7 +40,7 @@ const links = [
   .links { position: relative; display: flex; gap: 4px; font-weight: 600; font-size: 1rem; }
   .links a { padding: 10px 13px; }
   .links [data-flip-indicator] { position: absolute; left: 0; bottom: 3px; height: 2.5px; background: currentColor; opacity: 0; }
-  .cta { --b: var(--color-lime); --f: var(--color-forest-deep); }
+  .cta { position: relative; --b: var(--color-lime); --f: var(--color-forest-deep); }
   nav.is-moving { background: var(--t-bg); }
   nav:not(.nav-scrolled) :focus-visible { outline-color: var(--t-ink); }
   nav.nav-scrolled { background: #fff; color: var(--color-ink); box-shadow: 0 1px 0 var(--color-line); }

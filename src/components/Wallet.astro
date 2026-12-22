@@ -82,7 +82,11 @@ const wallet = [
   .turn { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .8s var(--ease); }
   .turn img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 4%/6.5%; backface-visibility: hidden; box-shadow: 0 5px 14px -4px #0006, 0 -2px 8px -3px #0004; }
   .turn .rear { transform: rotateY(180deg); }
-  .screen:not(.is-open) .card:hover .turn { transform: translateY(-2.5cqw); }
+  @media (hover: hover) {
+    /* The card under the cursor rises, and the ones in front of it slide down to show it. */
+    .screen:not(.is-open, .is-dealing, .is-away) .card:hover .turn { transform: translateY(-4cqw) rotate(-1deg); }
+    .screen:not(.is-open, .is-dealing, .is-away) .card:hover ~ .card .turn { transform: translateY(6cqw); }
+  }
   .card:active { scale: .985; }
   .screen.is-away .card { --y: 230cqw; transition: none; }
   .screen.is-dealing .card { transition-delay: calc(var(--i) * 70ms); }

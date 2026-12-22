@@ -1,0 +1,219 @@
+---
+/* The owner's list and the page customers see. Wording and prices follow the Figma "Shop page" and "Menu" screens. */
+import Icon from "./Icon.astro";
+import { cards } from "../data/cards";
+import { menus } from "../data/menus";
+const shops = menus.map((m) => ({ ...m, ...cards.find((c) => c.id === m.shop)! }));
+---
+
+<div class="shop" data-shop-menu>
+  <div class="words">
+    <h3 class="h3">Your menu and services, beside your card.</h3>
+    <p class="say">Customers see what you offer and what it costs. You add items, change prices and mark what's sold out.</p>
+    <div class="kinds" role="group" aria-label="Kind of shop">
+      {shops.map((s, i) => (
+        <button type="button" data-kind={s.id} aria-pressed={i === 0 ? "true" : "false"}><img src={`/app-preview/thumb-${s.id}.webp`} width="90" height="55" alt="" loading="lazy" />{s.type}</button>
+      ))}
+    </div>
+  </div>
+
+  <div class="owner">
+    {shops.map((s, i) => {
+      const all = s.sections.flatMap((x) => x.items.map((item) => ({ ...item, section: x.name })));
+      const draft = all.find((x) => x.draft)!;
+      return (
+        <div data-owner={s.id} hidden={i !== 0}>
+          <p class="cap"><b>You edit</b>{s.word}</p>
+          <ul>
+            {all.filter((x) => !x.draft).map((x, n) => (
+              <li data-row={n}>
+                <span><b>{x.name}</b>{x.price}</span>
+                {s.word === "Menu" && <button type="button" role="switch" aria-checked="true" aria-label={`${x.name} available today`} data-sold={n}><i></i></button>}
+              </li>
+            ))}
+          </ul>
+          <div class="draft">
+            <span><b>{draft.name}</b>{draft.price}, {draft.section}</span>
+            <button type="button" data-add>Add item</button>
+          </div>
+        </div>
+      );
+    })}
+    <p class="told" data-told aria-live="polite">Add the new item, or switch one off.</p>
+  </div>
+
+  <div class="phone" data-phone style={`--bg:${shops[0].bg};--fg:${shops[0].ink}`}>
+    {shops.map((s, i) => {
+      let n = 0;
+      return (
+        <div class="page" data-page={s.id} data-bg={s.bg} data-ink={s.ink} hidden={i !== 0}>
+          <p class="cap"><b>Customers see</b>{s.name}</p>
+          <p class="title">{s.word}</p>
+          {s.sections.map((x) => (
+            <div class:list={["part", x.items.every((it) => it.draft) && "is-draft"]}>
+              <p class="head">{x.name}</p>
+              <ul>
+                {x.items.map((it) => (
+                  <li class:list={[it.draft && "is-draft"]} data-item={it.draft ? "draft" : n++}>
+                    {it.photo && <img src={`/app-preview/item-${it.photo}.webp`} width="132" height="132" alt="" loading="lazy" />}
+                    <span><b>{it.name}</b><span class="under"><i>{it.note}</i><em>Sold out today</em></span></span>
+                    <b class="cost">{it.price}</b>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      );
+    })}
+    <div class="bar" aria-hidden="true">
+      <span><Icon name="Store" size={19} />Shop</span><span class="on"><Icon name="AlignLeft" size={19} /><i data-word>Menu</i></span><span class="code"><Icon name="QrCode" size={19} />My code</span><span><Icon name="Gift" size={19} />Stamps</span><span><Icon name="Star" size={19} />Reviews</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .shop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px) 330px; gap: clamp(24px, 3vw, 52px); align-items: center; }
+  .words { align-self: stretch; display: flex; flex-direction: column; }
+  .words .h3 { max-width: 11em; font-size: clamp(2rem, 3.1vw, 2.9rem); line-height: 1; letter-spacing: -.035em; }
+  .say { margin-top: 16px; max-width: 30em; text-wrap: pretty; }
+  .kinds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: auto; padding-top: 28px; max-width: 420px; }
+  .kinds button { display: flex; align-items: center; gap: 11px; min-height: 52px; padding: 6px 12px 6px 9px; border-radius: 13px; background: #F0FDF41f; font-weight: 650; line-height: 1.15; text-align: left; transition: background-color .25s, color .25s, transform .3s var(--ease); }
+  .kinds button:hover { background: #F0FDF433; }
+  .kinds button:active { transform: scale(.97); }
+  .kinds button[aria-pressed="true"] { background: #F0FDF4; color: var(--color-forest-deep); }
+  .kinds img { width: 48px; height: auto; border-radius: 5px; }
+
+  .cap { font-size: 1rem; line-height: 1.3; }
+  .cap b { display: block; }
+  .owner { padding: 20px; border-radius: 22px; background: #E5EAEC; color: var(--color-ink); }
+  .owner ul { margin-top: 14px; border-radius: 14px; background: #fff; padding-inline: 14px; }
+  .owner li { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 60px; }
+  .owner li + li { border-top: 1px solid #DDE3E6; }
+  .owner span { line-height: 1.3; }
+  .owner span b { display: block; font-weight: 700; }
+  [role="switch"] { flex: none; display: grid; place-items: center; width: 58px; height: 48px; margin-right: -4px; }
+  [role="switch"] i { position: relative; width: 50px; height: 30px; border-radius: 99px; background: #7B8791; transition: background-color .25s; }
+  [role="switch"] i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .35s var(--ease); }
+  [aria-checked="true"] i { background: var(--color-emerald); }
+  [aria-checked="true"] i::after { transform: translateX(20px); }
+  .draft { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding: 10px 10px 10px 14px; border-radius: 14px; background: #fff; }
+  .draft button { flex: none; min-height: 46px; min-width: 104px; padding-inline: 14px; border-radius: 11px; background: var(--color-ink); color: #fff; font-weight: 650; transition: background-color .25s, transform .3s var(--ease); }
+  .draft button:hover { background: #2B3646; }
+  .draft button:active { transform: scale(.96); }
+  .draft button.is-in { background: #E5EAEC; color: var(--color-ink); }
+  .told { margin-top: 12px; min-height: 2.7em; font-weight: 600; line-height: 1.35; }
+  .owner :focus-visible { outline-color: var(--color-emerald); }
+
+  .phone { position: relative; height: 624px; overflow: hidden; border: 9px solid #0c1311; border-radius: 42px; background: var(--bg); color: var(--fg); transition: background-color .45s, color .3s, transform .6s var(--ease); }
+  .phone:global(.is-tilted) { transition-duration: .45s, .3s, .25s; }
+  .page { padding: 20px 18px; animation: page .5s var(--ease); }
+  @keyframes page { from { opacity: 0; transform: translateX(26px); } }
+  .title { margin-top: 12px; font: 700 1.9rem/1.1 var(--font-display); letter-spacing: -.03em; }
+  .head { margin-top: 13px; font: 700 1.24rem/1.2 var(--font-display); letter-spacing: -.02em; }
+  /* Pointing at an item on one side lights it on the other. */
+  .phone li, .owner li, .draft { position: relative; }
+  .phone li::before, .owner li::before { content: ""; position: absolute; z-index: 0; inset: 3px -8px; border-radius: 11px; background: currentColor; opacity: 0; transform: scale(.96); transition: opacity .2s, transform .35s var(--ease); pointer-events: none; }
+  .phone li.is-lit::before, .owner li.is-lit::before { opacity: .13; transform: none; }
+  .page.is-ghost:not(.is-added) .is-draft { visibility: visible; opacity: .38; transform: none; transition: transform .5s var(--ease), opacity .3s; }
+  .phone li { display: flex; align-items: center; gap: 11px; min-height: 59px; padding-block: 6px; font-size: .95rem; line-height: 1.3; }
+  .phone li + li { border-top: 1px solid color-mix(in srgb, currentColor 26%, transparent); }
+  .phone li img { width: 46px; height: 46px; border-radius: 9px; }
+  .phone li b { display: block; font-size: 1.02rem; font-weight: 700; }
+  .phone li img, .cost, .under i { transition: opacity .3s; }
+  .cost { margin-left: auto; white-space: nowrap; }
+  .under { display: grid; }
+  .under > * { grid-area: 1 / 1; font-style: normal; }
+  .under em { font-weight: 700; opacity: 0; transform: translateX(-24px); transition: transform .45s var(--ease), opacity .25s; }
+  .is-out .under i { opacity: 0; }
+  .is-out .under em { opacity: 1; transform: none; }
+  .is-out .cost, .is-out img { opacity: .5; }
+  /* A new item comes in from the owner's side. Its place is already kept, so nothing else moves. */
+  .is-draft { visibility: hidden; opacity: 0; transform: translateX(-70px); }
+  .page.is-added .is-draft { visibility: visible; opacity: 1; transform: none; transition: transform .6s cubic-bezier(.3, 1.35, .5, 1), opacity .3s; }
+  .bar { position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; align-items: center; height: 66px; padding-inline: 14px; background: color-mix(in srgb, var(--fg) 11%, var(--bg)); font-size: .75rem; font-weight: 550; transition: background-color .45s; }
+  .bar span { display: grid; justify-items: center; gap: 3px; min-width: 46px; }
+  .bar i { font-style: normal; }
+  .bar .on { font-weight: 750; }
+  .bar .code { white-space: nowrap; padding: 7px 8px; border-radius: 12px; background: var(--fg); color: var(--bg); font-weight: 700; }
+
+  @media (width < 1200px) {
+    .shop { grid-template-columns: minmax(0, 1fr) 330px; }
+    .words { grid-column: 1 / -1; }
+    .kinds { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
+    .words .h3 { max-width: 14em; padding-right: 60px; }
+  }
+  @media (width < 760px) {
+    .shop { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 22px; }
+    .kinds button { gap: 8px; padding: 6px 8px; }
+    .kinds img { width: 34px; }
+    .bar { padding-inline: 8px; }
+    .phone { order: 1; width: min(100%, 350px); margin-inline: auto; }
+    .owner { order: 2; padding: 16px; }
+    /* The add button comes first, so the change is seen while tapping it. */
+    .owner > div { display: flex; flex-direction: column; }
+    .owner > div[hidden] { display: none; }
+    .draft { order: -1; margin-top: 12px; }
+    .owner .cap { order: -2; }
+  }
+</style>
+
+<script>
+  import { tilt, canHover } from "../scripts/touch";
+
+  document.querySelectorAll<HTMLElement>("[data-shop-menu]").forEach((root) => {
+    const all = <T extends HTMLElement>(s: string, from: ParentNode = root) => [...from.querySelectorAll<T>(s)];
+    const phone = root.querySelector<HTMLElement>("[data-phone]")!, told = root.querySelector<HTMLElement>("[data-told]")!, word = root.querySelector<HTMLElement>("[data-word]")!;
+    const kinds = all<HTMLButtonElement>("[data-kind]"), pages = all<HTMLElement>("[data-page]"), owners = all<HTMLElement>("[data-owner]");
+    const tried = () => root.dispatchEvent(new CustomEvent("tried", { bubbles: true }));
+    const nameOf = (el: Element) => el.querySelector("b")!.textContent!;
+
+    kinds.forEach((b) => b.addEventListener("click", () => {
+      const id = b.dataset.kind;
+      kinds.forEach((k) => k.setAttribute("aria-pressed", String(k === b)));
+      pages.forEach((p) => { p.hidden = p.dataset.page !== id; });
+      owners.forEach((o) => { o.hidden = o.dataset.owner !== id; });
+      const page = pages.find((p) => !p.hidden)!;
+      phone.style.setProperty("--bg", page.dataset.bg!); phone.style.setProperty("--fg", page.dataset.ink!);
+      word.textContent = page.querySelector(".title")!.textContent;
+      told.textContent = word.textContent === "Menu" ? "Add the new item, or switch one off." : "Add the new service.";
+      tried();
+    }));
+
+    const tile = root.closest<HTMLElement>("[data-tile]")!;
+    tilt(tile, phone, 5);
+    // On phones the first item lights up once by itself.
+    if (!canHover) tile.addEventListener("peek", () => {
+      const row = pages.find((p) => !p.hidden)!.querySelector("li")!;
+      row.classList.add("is-lit"); setTimeout(() => row.classList.remove("is-lit"), 900);
+    });
+
+    owners.forEach((owner, i) => {
+      const page = pages[i];
+      if (canHover) {
+        const pairs = all("[data-row]", owner).map((row) => [row, page.querySelector<HTMLElement>(`[data-item="${row.dataset.row}"]`)!]);
+        pairs.forEach((two) => two.forEach((el) => {
+          el.addEventListener("pointerenter", () => two.forEach((x) => x.classList.add("is-lit")));
+          el.addEventListener("pointerleave", () => two.forEach((x) => x.classList.remove("is-lit")));
+        }));
+        const draft = owner.querySelector(".draft")!;
+        draft.addEventListener("pointerenter", () => page.classList.add("is-ghost"));
+        draft.addEventListener("pointerleave", () => page.classList.remove("is-ghost"));
+      }
+      const add = owner.querySelector<HTMLButtonElement>("[data-add]")!, name = nameOf(owner.querySelector(".draft")!);
+      add.addEventListener("click", () => {
+        const on = page.classList.toggle("is-added");
+        add.classList.toggle("is-in", on); add.textContent = on ? "Remove" : "Add item";
+        told.textContent = on ? `${name} is on your page.` : `${name} is off your page.`;
+        tried();
+      });
+      all<HTMLButtonElement>("[data-sold]", owner).forEach((b) => b.addEventListener("click", () => {
+        const row = page.querySelector<HTMLElement>(`[data-item="${b.dataset.sold}"]`)!, out = row.classList.toggle("is-out");
+        b.setAttribute("aria-checked", String(!out));
+        told.textContent = `${nameOf(row)} is ${out ? "sold out today" : "available again"}.`;
+        tried();
+      }));
+    });
+  });
+</script>

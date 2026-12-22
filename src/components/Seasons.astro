@@ -4,6 +4,7 @@ import { seasons } from "../data/cards";
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const full = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const start = 3;
+const signs: Record<string, string> = { regular: "Coffee", summer: "Sun", halloween: "Ghost", christmas: "Star" };
 ---
 
 <section id="seasons" class="seasons" data-seasons>
@@ -25,12 +26,16 @@ const start = 3;
         ))}
       </div>
       <div class="deck" role="group" aria-label="Cards this shop can run">
+        {seasons.map((s, i) => <div class:list={["loose", i === start && "is-on"]} data-loose aria-hidden="true">{[0, 1, 2, 3].map(() => <i><Icon name={signs[s.id]} size="56%" strokeWidth={2} /></i>)}</div>)}
+        <div class="lean" data-lean>
         {seasons.map((s, i) => (
           <button type="button" data-deck={i} aria-label={`${s.name}, ${s.when}`}>
             <img src={`/app-preview/${s.art}.webp`} width="900" height="549" alt="" loading="lazy" draggable="false" />
             <span style={{ color: s.ink, "--sh": s.shade }}><b>{s.name}</b><em>Kapihan Nene</em></span>
+            <i class="glint"></i>
           </button>
         ))}
+        </div>
       </div>
     </div>
 
@@ -60,6 +65,16 @@ const start = 3;
   .prize { display: flex; align-items: center; gap: 12px; font-weight: 650; font-size: 1.25rem !important; }
   .deck { position: relative; aspect-ratio: 1.75; width: min(100%, 560px); justify-self: end; perspective: 1400px; }
   .deck button { position: absolute; inset: auto 0 0 auto; width: 84%; aspect-ratio: 1.64; overflow: hidden; border-radius: 20px; box-shadow: 0 30px 50px -24px #000c; transition: box-shadow .3s; }
+  .lean { position: absolute; inset: 0; }
+  /* The event's own stamps lie behind the cards and slip out when the pile is touched. */
+  .loose i { position: absolute; left: 44%; top: 38%; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 15px; background: var(--color-lime); color: var(--color-forest-deep); opacity: 0; transform: scale(.4); transition: transform .6s cubic-bezier(.3, 1.4, .5, 1), opacity .25s; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .deck:hover .loose.is-on i { opacity: 1; }
+    .deck:hover .loose.is-on i:nth-child(1) { transform: translate(-250px, -96px) rotate(-18deg); }
+    .deck:hover .loose.is-on i:nth-child(2) { transform: translate(-268px, 40px) rotate(12deg) scale(.82); transition-delay: .04s; }
+    .deck:hover .loose.is-on i:nth-child(3) { transform: translate(-60px, -186px) rotate(9deg) scale(.88); transition-delay: .08s; }
+    .deck:hover .loose.is-on i:nth-child(4) { transform: translate(150px, -178px) rotate(22deg); transition-delay: .12s; }
+  }
   .deck img { width: 100%; height: 100%; object-fit: cover; }
   .deck span { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 6%; text-align: left; background: linear-gradient(90deg, rgb(var(--sh) / .92) 20%, transparent 82%); }
   .deck b { max-width: 6.5em; font: 700 clamp(1.4rem, 2.7vw, 2.5rem)/.98 var(--font-display); letter-spacing: -.035em; }
@@ -95,6 +110,7 @@ const start = 3;
   import gsap from "gsap";
   import { whenNear } from "../scripts/later";
   import { seasons } from "../data/cards";
+  import { tilt } from "../scripts/touch";
 
   const root = document.querySelector<HTMLElement>("[data-seasons]")!;
   const input = root.querySelector<HTMLInputElement>("#month")!;
@@ -103,8 +119,12 @@ const start = 3;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let order = [3, 2, 1, 0], now = 3;
 
+  const pile = root.querySelector<HTMLElement>(".deck")!;
+  tilt(pile, pile.querySelector<HTMLElement>("[data-lean]")!, 8);
+
   function deal(animate: boolean) {
     order.forEach((id, place) => {
+      deck[id].classList.toggle("is-front", !place);
       const card = deck[id], vars = { xPercent: -place * 5.5, yPercent: -place * 7, rotate: place ? -place * 2.4 : 0, scale: 1 - place * 0.045, zIndex: 10 - place };
       if (!animate || reduced) return gsap.set(card, vars);
       if (!place && card.dataset.moved !== "0") {
@@ -125,6 +145,7 @@ const start = 3;
     if (id === now) return;
     now = id;
     order = [id, ...order.filter((o) => o !== id)];
+    root.querySelectorAll("[data-loose]").forEach((l, i) => l.classList.toggle("is-on", i === id));
     root.querySelectorAll("[data-art]").forEach((a, i) => a.classList.toggle("is-on", i === id));
     root.querySelectorAll<HTMLElement>("[data-event]").forEach((e, i) => {
       e.hidden = i !== id;

@@ -15,8 +15,8 @@ const text: Record<string, string> = { kapihan: "#3A2114", perlas: "#3A0418", gu
           <button type="button" data-mat={c.id} data-color={text[c.id]} aria-pressed={i === 5 ? "true" : "false"} aria-label={c.material}><img src={`/app-preview/thumb-${c.id}.webp`} width="180" height="110" alt="" loading="lazy" /></button>
         ))}
       </div>
-      <a href="/demo/" class="btn">Book a demo <Icon name="ArrowRight" size={18} strokeWidth={2.2} /></a>
-      <p class="fine">This preview stays on your screen. In a 30-minute call, we show you how the real one would work for your shop.</p>
+      <a href="#demo" class="btn">Book a demo <Icon name="ArrowRight" size={18} strokeWidth={2.2} /></a>
+      <p class="fine"><b>Your first 14 days are free.</b> This preview stays on your screen. In a 30-minute call, we show you how the real one would work for your shop.</p>
     </div>
     <div class="scene" data-scene>
       <div class="card" data-made>
@@ -48,7 +48,7 @@ const text: Record<string, string> = { kapihan: "#3A2114", perlas: "#3A0418", gu
   .card { position: relative; container-type: inline-size; aspect-ratio: 1.64; overflow: hidden; border-radius: 4%/6.5%; box-shadow: 0 60px 80px -46px #000c; transform: rotateX(8deg) rotateY(-14deg) rotateZ(2deg); will-change: transform; }
   .card img { width: 100%; height: 100%; object-fit: cover; }
   .card p { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 6.5%; }
-  .card b { max-width: 72%; font: 700 11cqw/.92 var(--font-display); letter-spacing: -.045em; overflow-wrap: anywhere; }
+  .card b { transform-origin: 0 0; max-width: 72%; font: 700 11cqw/.92 var(--font-display); letter-spacing: -.045em; overflow-wrap: anywhere; }
   .card p span { font-weight: 650; font-size: 4cqw; }
   .card.is-capiz b { width: fit-content; background: #FBF3E2; box-shadow: 0 0 0 2.4cqw #FBF3E2; border-radius: .5cqw; }
   .card.is-capiz p span { width: fit-content; background: #FBF3E2; box-shadow: 0 0 0 1.6cqw #FBF3E2; }
@@ -77,6 +77,8 @@ const text: Record<string, string> = { kapihan: "#3A2114", perlas: "#3A0418", gu
     const v = input.value.trim() || "Your shop";
     name.textContent = v;
     name.style.fontSize = `${v.length > 18 ? 7.4 : v.length > 11 ? 9 : 11}cqw`;
+    // Each letter is pressed into the card.
+    if (!reduced) name.animate([{ scale: 1.07 }, { scale: 0.985, offset: 0.5 }, { scale: 1 }], { duration: 260, easing: "ease-out" });
   });
   mats.forEach((b) => b.addEventListener("click", () => {
     mats.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));

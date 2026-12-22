@@ -1,0 +1,270 @@
+---
+import Icon from "./Icon.astro";
+import { eventUrl } from "../data/demo";
+
+interface Props { page?: boolean }
+const { page = false } = Astro.props;
+const Title = page ? "h1" : "h2";
+const slots = [{ id: "day", label: "Day", icon: "CalendarDays" }, { id: "time", label: "Time", icon: "Clock" }, { id: "you", label: "You", icon: "Check" }] as const;
+---
+
+<section id="demo" class="book sec" data-event={eventUrl}>
+  <div class="wrap grid">
+    <div class="copy">
+      <Title class="h2" data-split={!page}>Book your <span class="keep">30-minute</span> demo.</Title>
+      <p class="lead">Meet our team on a video call, from your phone or computer. We show you how a card would work for your shop and answer your questions.</p>
+
+      <div class="pass" data-pass>
+        <p class="who"><b data-pass-name>Your SuliTap demo</b><span data-pass-note>Collect 3 stamps to book</span></p>
+        <ol>
+          {slots.map((s) => (
+            <li data-slot={s.id}><span class="spot"><i><Icon name={s.icon} size={30} strokeWidth={2.2} /></i></span><b data-slot-text>{s.label}</b></li>
+          ))}
+        </ol>
+        <p class="free"><b>14 days free</b><span>when you start. No credit card needed.</span></p>
+      </div>
+    </div>
+
+    <div class="panel" data-panel>
+      <div data-step="when">
+        <h3 class="h3" id="demo-day" tabindex="-1">Pick a day</h3>
+        <div class="week" aria-hidden="true">{["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => <span>{d}</span>)}</div>
+        <div class="days" role="group" aria-labelledby="demo-day" data-days>{Array.from({ length: 18 }, () => <span></span>)}</div>
+        <div class="row">
+          <h3 class="h3" id="demo-time">Pick a time <small>Philippine time</small></h3>
+          <div class="parts" role="group" aria-label="Part of the day" data-parts>
+            {["Morning", "Afternoon", "Evening"].map((p, i) => <button type="button" data-part={i} aria-pressed={i === 0 ? "true" : "false"}>{p}</button>)}
+          </div>
+        </div>
+        <div class="times" role="group" aria-labelledby="demo-time" data-times></div>
+      </div>
+
+      <div data-step="who" hidden>
+        <div class="picked">
+          <h3 class="h3" tabindex="-1" data-picked></h3>
+          <button type="button" class="btn btn-sm btn-line" data-back><Icon name="ArrowLeft" size={17} /> Change time</button>
+        </div>
+        <p class="hint">Add your name and email, then press Schedule Event. If someone has just taken this time, choose another.</p>
+        <div class="frame" data-frame><p>Opening the form…</p></div>
+        <p class="hint">Bookings run on Calendly. <a data-direct target="_blank" rel="noopener">Form not showing? Open it here</a></p>
+      </div>
+
+      <div data-step="done" class="done" hidden>
+        <span class="big"><Icon name="Check" size={64} strokeWidth={2.6} /></span>
+        <h3 class="h2" tabindex="-1">You're booked.</h3>
+        <p class="lead"><b data-done-when></b><br />Check your email for the confirmation and the video call link.</p>
+        <button type="button" class="btn btn-line" data-again>Book another time</button>
+      </div>
+
+      <noscript><p><a class="btn" href={eventUrl}>Choose a time on Calendly</a></p></noscript>
+    </div>
+  </div>
+</section>
+
+<style>
+  .book { background: var(--color-paper); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(32px, 5vw, 88px); align-items: start; }
+  .copy .h2 { font-size: clamp(2.6rem, 4.9vw, 4.7rem); }
+  .keep { white-space: nowrap; }
+  .lead { margin-top: 18px; color: var(--color-ink-muted); }
+
+  .pass { margin-top: clamp(26px, 3vw, 44px); max-width: 520px; border-radius: 26px; background: var(--color-forest); color: #fff; box-shadow: 0 34px 50px -34px #043f2ecc; }
+  .who { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; padding: 24px 26px 0; }
+  .who b { font: 700 1.5rem/1.1 var(--font-display); letter-spacing: -.03em; overflow-wrap: anywhere; }
+  .who span { color: #CCEAD9; }
+  ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 20px 26px 24px; }
+  li { display: grid; justify-items: center; gap: 9px; text-align: center; line-height: 1.2; }
+  .spot { display: grid; width: 100%; max-width: 104px; aspect-ratio: 1; border-radius: 26%; box-shadow: inset 0 0 0 2px #ffffff52; }
+  .spot i { display: grid; place-items: center; border-radius: inherit; color: #ffffff80; }
+  .is-in .spot i { background: var(--color-lime); color: var(--color-forest-deep); transform: rotate(-6deg); }
+  .free { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding: 16px 26px 18px; border-top: 2px dashed #ffffff52; }
+  .free b { font: 700 1.7rem/1.15 var(--font-display); letter-spacing: -.035em; color: var(--color-lime); }
+
+  .panel { min-height: 640px; padding: clamp(20px, 2.6vw, 40px); border-radius: 28px; background: #fff; box-shadow: 0 0 0 1px var(--color-line), 0 40px 60px -50px #043f2e80; }
+  .week, .days { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .week { margin: 18px 0 6px; text-align: center; font-size: .92rem; font-weight: 600; color: var(--color-ink-dim); }
+  .days > :global(*) { display: grid; place-content: center; justify-items: center; height: 66px; border-radius: 18px; }
+  .days > :global(span) { box-shadow: inset 0 0 0 1.5px var(--color-line); color: #A3B1AB; }
+  .days :global(button) { background: var(--color-paper); transition: transform .35s var(--ease), background-color .2s; }
+  .days :global(b) { font: 700 1.5rem/1 var(--font-display); letter-spacing: -.03em; }
+  .days :global(small) { margin-top: 3px; font-size: .8rem; font-weight: 600; line-height: 1; }
+  .panel :global([data-day]:hover), .times :global(button:hover) { background: var(--color-line-mint); transform: translateY(-3px); }
+  .panel :global([data-day][aria-pressed="true"]) { background: var(--color-emerald); color: #fff; transform: rotate(-4deg); }
+
+  .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 30px 0 14px; }
+  .h3 small { font: 500 1rem var(--font-sans); letter-spacing: 0; color: var(--color-ink-dim); white-space: nowrap; }
+  .parts { display: flex; gap: 2px; padding: 4px; border-radius: 13px; background: #EEF3F0; }
+  .parts button { min-height: 44px; padding: 0 .85em; border-radius: 10px; font-size: .95rem; font-weight: 650; }
+  .parts [aria-pressed="true"] { background: #fff; box-shadow: 0 2px 8px #0a1f1822; }
+  .parts :disabled { color: #8A9791; cursor: default; }
+  .times { display: grid; grid-template-columns: repeat(4, 1fr); align-content: start; gap: 8px; min-height: 172px; }
+  .times :global(button) { min-height: 52px; border-radius: 14px; background: var(--color-paper); font-weight: 650; transition: transform .35s var(--ease), background-color .2s; }
+  .times :global(button:active) { background: var(--color-emerald); color: #fff; }
+
+  .picked { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .hint { margin-top: 10px; color: var(--color-ink-muted); }
+  .hint a { display: inline-block; padding-block: 10px; font-weight: 600; color: var(--color-emerald); text-decoration: underline; text-underline-offset: 3px; }
+  .frame { position: relative; min-height: 640px; margin-top: 16px; }
+  .frame p { position: absolute; inset: 0 0 auto; padding-top: 90px; text-align: center; color: var(--color-ink-dim); }
+  .frame :global(iframe) { position: relative; display: block; width: 100%; height: 700px; border: 0; border-radius: 18px; }
+
+  .done:not([hidden]) { display: grid; justify-items: center; align-content: center; min-height: 560px; text-align: center; }
+  .done .h2 { margin-top: 28px; font-size: clamp(2.6rem, 4.4vw, 4rem); }
+  .done .btn { margin-top: 28px; }
+  .big { display: grid; place-items: center; width: 132px; height: 132px; border-radius: 26%; background: var(--color-lime); color: var(--color-forest-deep); rotate: -8deg; }
+
+  @media (width < 900px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .pass { max-width: none; }
+    .who, .free { display: none; }
+    ol { padding: 14px 16px; }
+    .spot { max-width: 60px; }
+    li b { font-size: .95rem; white-space: nowrap; }
+    .spot :global(svg) { width: 24px; }
+    .panel { min-height: 0; margin-inline: -8px; border-radius: 24px; }
+  }
+  @media (width < 560px) {
+    .panel { padding: 20px 14px; }
+    .days, .week { gap: 6px; }
+    .days > :global(*) { height: 58px; border-radius: 15px; }
+    .days :global(b) { font-size: 1.3rem; }
+    .parts { width: 100%; }
+    .parts button { flex: 1; padding-inline: .3em; }
+    .times { grid-template-columns: repeat(3, 1fr); min-height: 232px; }
+  }
+</style>
+
+<script>
+  import { hours, every, daysOff } from "../data/demo";
+  import { land, hop, still } from "../scripts/touch";
+
+  const root = document.querySelector<HTMLElement>("#demo")!;
+  const $ = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const days = $("[data-days]"), times = $("[data-times]"), frame = $("[data-frame]"), panel = $("[data-panel]");
+  const parts = [...root.querySelectorAll<HTMLButtonElement>("[data-part]")];
+  const DAY = 864e5, two = (n: number) => String(n).padStart(2, "0");
+  // Dates are handled as Philippine dates, wherever the visitor is.
+  const today = Math.floor((Date.now() + 8 * 36e5) / DAY) * DAY;
+  const key = (t: number) => new Date(t).toISOString().slice(0, 10);
+  const say = (t: number, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-US", { timeZone: "UTC", ...o }).format(t);
+  const clock = (m: number) => `${Math.floor(m / 60) % 12 || 12}:${two(m % 60)} ${m < 720 ? "AM" : "PM"}`;
+  const partOf = (m: number) => (m < 720 ? 0 : m < 1020 ? 1 : 2);
+  const slotsOn = (t: number) => {
+    const open = hours[new Date(t).getUTCDay()], out: number[] = [];
+    if (open && !daysOff.includes(key(t))) for (let m = open[0]; m <= open[1]; m += every) out.push(m);
+    return out;
+  };
+  let day = 0, part = 0, when = "", form: HTMLIFrameElement | null = null;
+
+  const stamp = (id: string, text: string | null, label: string) => {
+    const li = $(`[data-slot=${id}]`), was = li.classList.contains("is-in");
+    li.classList.toggle("is-in", text !== null);
+    li.querySelector("[data-slot-text]")!.textContent = text ?? label;
+    if (text !== null || was) land(li.querySelector(".spot i"), text === null ? 1 : 1.8);
+  };
+  const show = (step: string, focus = true) => {
+    root.querySelectorAll<HTMLElement>("[data-step]").forEach((s) => { s.hidden = s.dataset.step !== step; });
+    if (!focus) return;
+    $(`[data-step=${step}] [tabindex="-1"]`).focus({ preventScroll: true });
+    const top = panel.getBoundingClientRect().top;
+    if (top < 76 || top > innerHeight * 0.5) {
+      const y = scrollY + top - 92;
+      window.__sulitapScrollTo ? window.__sulitapScrollTo(y) : scrollTo({ top: y, behavior: still ? "auto" : "smooth" });
+    }
+  };
+
+  const drawTimes = () => {
+    const all = slotsOn(day);
+    parts.forEach((b, i) => { b.disabled = !all.some((m) => partOf(m) === i); });
+    if (parts[part].disabled) part = 0;
+    parts.forEach((b, i) => b.setAttribute("aria-pressed", String(i === part)));
+    times.replaceChildren(...all.filter((m) => partOf(m) === part).map((m) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.dataset.time = String(m); b.textContent = clock(m);
+      return b;
+    }));
+  };
+  const pickDay = (t: number, byUser = true) => {
+    day = t;
+    days.querySelectorAll<HTMLElement>("[data-day]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.day) === t)));
+    drawTimes();
+    stamp("day", say(t, { weekday: "short", month: "short", day: "numeric" }), "Day");
+    if (byUser) hop(times.children, 18, 5);
+  };
+
+  // Three weeks, Monday to Saturday, starting tomorrow.
+  const drawDays = () => {
+    const first = today + DAY, wd = new Date(first).getUTCDay();
+    const monday = wd === 0 ? first + DAY : first - (wd - 1) * DAY;
+    days.replaceChildren(...Array.from({ length: 18 }, (_, i) => {
+      const t = monday + (Math.floor(i / 6) * 7 + (i % 6)) * DAY, open = t >= first && slotsOn(t).length > 0;
+      const el = document.createElement(open ? "button" : "span");
+      const n = document.createElement("b"), m = document.createElement("small");
+      n.textContent = String(new Date(t).getUTCDate()); m.textContent = say(t, { month: "short" });
+      el.append(n, m);
+      if (open) {
+        (el as HTMLButtonElement).type = "button"; el.dataset.day = String(t);
+        el.setAttribute("aria-label", say(t, { weekday: "long", month: "long", day: "numeric" }));
+      } else el.setAttribute("aria-hidden", "true");
+      return el;
+    }));
+    const next = days.querySelector<HTMLElement>("[data-day]");
+    if (next) pickDay(Number(next.dataset.day), false);
+  };
+
+  const openForm = (m: number) => {
+    const d = say(day, { weekday: "long", month: "long", day: "numeric" });
+    when = `${d} at ${clock(m)}`;
+    $("[data-picked]").textContent = when;
+    stamp("time", clock(m), "Time");
+    const url = new URL(`${root.dataset.event}/${key(day)}T${two(Math.floor(m / 60))}:${two(m % 60)}:00+08:00`);
+    url.searchParams.set("timezone", "Asia/Manila");
+    $<HTMLAnchorElement>("[data-direct]").href = url.href;
+    url.searchParams.set("embed_type", "Inline");
+    url.searchParams.set("embed_domain", location.hostname);
+    url.searchParams.set("hide_event_type_details", "1");
+    url.searchParams.set("primary_color", "047857");
+    form?.remove();
+    form = document.createElement("iframe");
+    form.title = `Your details for ${when}`;
+    form.src = url.href;
+    frame.append(form);
+    const mine = form;
+    setTimeout(() => { if (form === mine) show("who"); }, still ? 0 : 420);
+  };
+  const reset = () => {
+    form?.remove(); form = null;
+    stamp("time", null, "Time"); stamp("you", null, "You");
+    show("when");
+  };
+
+  days.addEventListener("click", (e) => { const b = (e.target as Element).closest<HTMLElement>("[data-day]"); if (b) pickDay(Number(b.dataset.day)); });
+  times.addEventListener("click", (e) => { const b = (e.target as Element).closest<HTMLElement>("[data-time]"); if (b) openForm(Number(b.dataset.time)); });
+  parts.forEach((b, i) => b.addEventListener("click", () => { part = i; drawTimes(); hop(times.children, 18, 5); }));
+  $("[data-back]").addEventListener("click", reset);
+  $("[data-again]").addEventListener("click", () => { $("[data-pass-note]").textContent = "Collect 3 stamps to book"; reset(); });
+
+  // Calendly tells the page how tall its form is, and when the booking went through.
+  addEventListener("message", (e) => {
+    if (!form || e.source !== form.contentWindow || e.origin !== "https://calendly.com") return;
+    if (e.data?.event === "calendly.page_height") {
+      const h = parseInt(e.data.payload?.height);
+      if (h > 200) form.style.height = `${Math.min(1600, Math.max(520, h))}px`;
+    }
+    if (e.data?.event === "calendly.event_scheduled") {
+      $("[data-done-when]").textContent = when;
+      $("[data-pass-note]").textContent = "Booked";
+      stamp("you", "Booked", "You");
+      show("done");
+      land($(".big"), 2);
+      window.__sulitapCelebrate?.($(".big"), true);
+      form.remove(); form = null;
+    }
+  });
+
+  // The name typed on the sample card above goes on the pass too. It is not sent anywhere.
+  const shop = document.querySelector<HTMLInputElement>("#shop-name"), title = $("[data-pass-name]");
+  shop?.addEventListener("input", () => { title.textContent = shop.value.trim() ? `Demo for ${shop.value.trim()}` : "Your SuliTap demo"; });
+
+  drawDays();
+</script>

@@ -13,9 +13,10 @@ import { cards } from "../data/cards";
   <canvas data-card-canvas aria-hidden="true"></canvas>
 
   <div class="hero-copy">
+    <p class="trial"><b>14 days free.</b> <span>No credit card to start.</span></p>
     <p>We design a card just for your shop, from the look to the stamps. Customers open it in their browser, with no app to install.</p>
     <div class="hero-actions">
-      <a class="btn" href="/demo/">Book a demo <Icon name="ArrowRight" size={18} strokeWidth={2.2} /></a>
+      <a class="btn" href="#demo">Book a demo <Icon name="ArrowRight" size={18} strokeWidth={2.2} /></a>
       <button type="button" class="btn btn-line" data-hero-flip><Icon name="Rotate3d" size={19} /> Flip the card</button>
     </div>
   </div>
@@ -89,6 +90,9 @@ import { cards } from "../data/cards";
   .hero-copy p { max-width: 21.5em; font-size: clamp(1.06rem, 1.25vw, 1.22rem); line-height: 1.45; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
   .hero-actions .btn:first-child { --b: var(--color-lime); --f: var(--color-forest-deep); }
+  .hero-copy .trial { margin-bottom: 12px; }
+  .trial b { display: block; font: 700 clamp(2.3rem, 3.5vw, 3.5rem)/1 var(--font-display); letter-spacing: -.045em; color: var(--color-lime); }
+  .trial span { font-weight: 600; }
   .hero-pick { justify-self: end; text-align: right; }
   .hero-pick p { display: grid; margin-bottom: 14px; }
   .hero-pick strong { font: 700 1.6rem/1.1 var(--font-display); letter-spacing: -.02em; }
@@ -117,12 +121,16 @@ import { cards } from "../data/cards";
   @keyframes rise { from { transform: translateY(115%); } }
   @keyframes arrive { from { opacity: .01; transform: translateY(24px); } }
 
-  @media (width >= 900px) and (height < 760px) { .hero-slot { margin-bottom: 66px; } }
+  @media (width >= 900px) and (height < 760px) { .hero-slot { margin-bottom: 104px; } }
+  @media (900px <= width < 1200px) { .hero-slot { margin-bottom: 190px; } }
   @media (width < 900px) {
     .hero::after { display: none; }
     .hero { grid-template: auto minmax(230px, 1fr) auto auto / minmax(0, 1fr); height: auto; min-height: 100svh; max-height: none; row-gap: 14px; padding-top: 92px; }
     h1 { white-space: normal; text-align: left; font-size: clamp(3rem, 15.5vw, 6.5rem); text-wrap: balance; }
     .hero-slot { grid-area: 2 / 1; width: 100%; }
+    .hero-copy .trial { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; max-width: none; margin-bottom: 8px; white-space: nowrap; }
+    .trial b { font-size: clamp(1.75rem, 8.2vw, 2.6rem); }
+    .trial span { font-size: clamp(.82rem, 3.9vw, 1.05rem); }
     .hero-pick { grid-area: 3 / 1; justify-self: stretch; text-align: left; }
     .hero-pick p { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
     .hero-pick strong { font-size: 1.3rem; }
