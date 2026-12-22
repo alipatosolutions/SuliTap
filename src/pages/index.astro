@@ -9,6 +9,7 @@ import StampMaker from "../components/StampMaker.astro";
 import Wallet from "../components/Wallet.astro";
 import AppTour from "../components/AppTour.astro";
 import Messages from "../components/Messages.astro";
+import Businesses from "../components/Businesses.astro";
 import Calculator from "../components/Calculator.astro";
 import Features from "../components/Features.astro";
 import Pricing from "../components/Pricing.astro";
@@ -20,20 +21,21 @@ import Footer from "../components/Footer.astro";
 
 <Layout>
   <Navbar />
-  <main id="main">
+  <main id="main" class="flow">
     <Hero />
     <CounterStory />
     <CardRail />
-    <Seasons />
+    <MakeCard />
     <StampMaker />
+    <Seasons />
+    <Messages />
     <Wallet />
     <AppTour />
-    <Messages />
-    <Calculator />
     <Features />
+    <Businesses />
+    <Calculator />
     <Pricing />
     <Faq />
-    <MakeCard />
     <BookDemo />
   </main>
   <Footer />

@@ -66,7 +66,7 @@ import { cards } from "../data/cards";
   }
   h1 {
     grid-column: 1 / -1; text-align: center; white-space: nowrap;
-    font: 700 min(7.95vw, 8.4rem, 19vh) / .92 var(--font-display); letter-spacing: -.05em;
+    font: 800 min(7.15vw, 7.8rem, 17vh) / 1 var(--font-display); letter-spacing: -.045em;
   }
   .hero-slot { grid-area: 2 / 1 / 4 / 3; position: relative; container-type: size; perspective: 1700px; width: min(52vw, 780px); margin: 0 auto; min-height: 0; }
   /* The same places and angles as the 3D scene, so it can take over unseen. One scene unit is --u. */
@@ -126,7 +126,7 @@ import { cards } from "../data/cards";
   @media (width < 900px) {
     .hero::after { display: none; }
     .hero { grid-template: auto minmax(230px, 1fr) auto auto / minmax(0, 1fr); height: auto; min-height: 100svh; max-height: none; row-gap: 14px; padding-top: 92px; }
-    h1 { white-space: normal; text-align: left; font-size: clamp(3rem, 15.5vw, 6.5rem); text-wrap: balance; }
+    h1 { white-space: normal; text-align: left; font-size: clamp(2.7rem, 13.4vw, 6rem); text-wrap: balance; }
     .hero-slot { grid-area: 2 / 1; width: 100%; }
     .hero-copy .trial { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; max-width: none; margin-bottom: 8px; white-space: nowrap; }
     .trial b { font-size: clamp(1.75rem, 8.2vw, 2.6rem); }

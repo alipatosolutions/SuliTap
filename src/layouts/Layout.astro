@@ -1,8 +1,9 @@
 ---
-import "@fontsource-variable/familjen-grotesk/wght.css";
+import "@fontsource-variable/bitter/wght.css";
 import "@fontsource-variable/hanken-grotesk/wght.css";
-import headingFont from "@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2?url";
+import headingFont from "@fontsource-variable/bitter/files/bitter-latin-wght-normal.woff2?url";
 import textFont from "@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url";
+import logoFont from "../assets/sulitap-wordmark.woff2?url";
 import "../styles/global.css";
 import Chatbot from "../components/Chatbot.astro";
 
@@ -34,6 +35,7 @@ const {
 
     <link rel="preload" as="font" type="font/woff2" href={headingFont} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={textFont} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={logoFont} crossorigin />
   </head>
   <body
     class="bg-canvas text-ink font-sans antialiased selection:bg-lime selection:text-ink "

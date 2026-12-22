@@ -15,39 +15,54 @@ const days = [
   { d: "Mon", v: 18, top: ["Ana", "Ben", "Carlo"] }, { d: "Tue", v: 22, top: ["Ana", "Dina", "Ben"] }, { d: "Wed", v: 20, top: ["Joel", "Ana", "Tess"] },
   { d: "Thu", v: 27, top: ["Ben", "Tess", "Ana"] }, { d: "Fri", v: 36, top: ["Ana", "Joel", "Dina"] }, { d: "Sat", v: 44, top: ["Ana", "Carlo", "Tess"] }, { d: "Sun", v: 31, top: ["Dina", "Ana", "Joel"] },
 ];
+const tabs = [
+  ["shop", "Menu", "Store"], ["msg", "Messages", "MessageCircle"], ["team", "Staff", "Users"], ["news", "Promos", "Megaphone"],
+  ["refer", "Invites", "Send"], ["days", "Reports", "ChartColumn"], ["own", "Customers", "FileSpreadsheet"],
+];
+const every = [
+  { title: "Your card", items: ["Designed around your brand", "Stamps made to match", "Your own events and seasonal cards", "You approve it before it goes live"] },
+  { title: "For your customers", items: ["No app to install", "All their cards in one place", "Your menu or services with prices", "Phone alerts, if they allow them", "Birthday treat"] },
+  { title: "At the counter", items: ["Works on any phone with a camera", "One scan for each stamp", "A PIN for each staff member", "Codes that change every 45 seconds", "Find a customer by mobile number"] },
+  { title: "For you", items: ["Visits for each day", "Your most loyal customers", "Customer list you can download", "Branch reports, on Growth", "Promo campaigns, on Growth"] },
+];
 const list = [["Ana Reyes", 24], ["Ben Cruz", 17], ["Carlo Tan", 12], ["Dina Lopez", 9]] as const;
 ---
 
 <section id="features" class="feat sec">
   <div class="wrap">
     <div class="head">
-      <h2 class="h2" data-split>One stamp card. A&nbsp;whole team behind it.</h2>
-      <p class="lead" data-reveal>Seven jobs SuliTap does for your shop. Try each one to stamp it.</p>
+      <h2 class="h2" data-split>Everything SuliTap does for&nbsp;you.</h2>
+      <p class="lead" data-reveal>Open a tab and try it. Each one you try gets a stamp.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Features">
+      {tabs.map(([id, label, icon], i) => (
+        <button type="button" role="tab" id={`ft-${id}`} data-tab={id} aria-controls={`fp-${id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>
+          <span class="face"><Icon name={icon} size={24} strokeWidth={1.8} /><Stamp kind="sulitap" class="done" /></span>{label}
+        </button>
+      ))}
     </div>
 
     <div class="board">
-      <article class="t t-shop" data-tile="shop">
-        <Stamp kind="sulitap" class="done" />
+      <article class="t t-shop is-open" data-tile="shop" role="tabpanel" id="fp-shop" aria-labelledby="ft-shop">
         <ShopMenu />
       </article>
 
-      <article class="t t-msg" data-tile="msg">
-        <Stamp kind="sulitap" class="done" />
+      <article class="t t-msg" data-tile="msg" role="tabpanel" id="fp-msg" aria-labelledby="ft-msg">
         <h3 class="h3">Messages that know when to go.</h3>
         <p>Welcome, one stamp to go, reward ready, stamps about to expire. Set them once.</p>
         <div class="demo">
           <div class="track" data-track aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i class:list={[i < 9 && "on"]}></i>)}</div>
-          <p class="bubble" data-bubble aria-live="polite"><b>Kapihan Nene</b><span>{messages[1].text}</span></p>
+          <p class="bubble" data-bubble aria-live="polite"><b data-shop-name>Kapihan Nene</b><span>{messages[1].text}</span></p>
           <div class="picks" role="group" aria-label="When the message is sent">
             {messages.map((m, i) => <button type="button" data-msg={i} data-at={m.at} data-text={m.text} aria-pressed={i === 1 ? "true" : "false"}>{m.label}</button>)}
           </div>
         </div>
       </article>
 
-      <article class="t t-team" data-tile="team">
-        <Stamp kind="sulitap" class="done" />
+      <article class="t t-team" data-tile="team" role="tabpanel" id="fp-team" aria-labelledby="ft-team">
         <h3 class="h3">Your whole team can stamp.</h3>
-        <p>Opens in any phone browser, nothing to install. Each person has their own PIN, so you know who gave each stamp.</p>
+        <p>Staff sign in with a four-digit PIN on any phone browser. Every stamp carries the name of the person who gave it.</p>
         <div class="demo">
           <p class="ask">Who is at the counter?</p>
           <div class="picks" role="group" aria-label="Staff member">{staff.map((s) => <button type="button" data-staff={s} aria-pressed="false">{s}</button>)}</div>
@@ -57,8 +72,7 @@ const list = [["Ana Reyes", 24], ["Ben Cruz", 17], ["Carlo Tan", 12], ["Dina Lop
         </div>
       </article>
 
-      <article class="t t-news" data-tile="news">
-        <Stamp kind="sulitap" class="done" />
+      <article class="t t-news" data-tile="news" role="tabpanel" id="fp-news" aria-labelledby="ft-news">
         <h3 class="h3">Tell your regulars what's new.</h3>
         <p>Message everyone, or only those who haven't visited in a month. <span class="tag">Growth plan</span></p>
         <div class="demo">
@@ -71,8 +85,7 @@ const list = [["Ana Reyes", 24], ["Ben Cruz", 17], ["Carlo Tan", 12], ["Dina Lop
         </div>
       </article>
 
-      <article class="t t-refer" data-tile="refer">
-        <Stamp kind="sulitap" class="done" />
+      <article class="t t-refer" data-tile="refer" role="tabpanel" id="fp-refer" aria-labelledby="ft-refer">
         <h3 class="h3">Regulars bring new regulars.</h3>
         <p>Customers invite friends with their own code. Happy regulars get asked for a Google review.</p>
         <div class="demo">
@@ -87,10 +100,9 @@ const list = [["Ana Reyes", 24], ["Ben Cruz", 17], ["Carlo Tan", 12], ["Dina Lop
         </div>
       </article>
 
-      <article class="t t-days" data-tile="days">
-        <Stamp kind="sulitap" class="done" />
+      <article class="t t-days" data-tile="days" role="tabpanel" id="fp-days" aria-labelledby="ft-days">
         <h3 class="h3">See your busy days and best regulars.</h3>
-        <p>Visits day by day, and who comes back most.</p>
+        <p>Press a day to see how many came, and who comes most.</p>
         <div class="demo">
           <div class="bars" role="group" aria-label="Visits by day, sample shop">
             {days.map((d, i) => <button type="button" data-day={d.d} data-v={d.v} data-top={d.top.join()} aria-pressed={i === 5 ? "true" : "false"} aria-label={`${d.d}, ${d.v} visits`}><i style={`--v:${d.v / 44}`}></i><span>{d.d}</span></button>)}
@@ -103,10 +115,9 @@ const list = [["Ana Reyes", 24], ["Ben Cruz", 17], ["Carlo Tan", 12], ["Dina Lop
         </div>
       </article>
 
-      <article class="t t-own" data-tile="own">
-        <Stamp kind="sulitap" class="done" />
+      <article class="t t-own" data-tile="own" role="tabpanel" id="fp-own" aria-labelledby="ft-own">
         <h3 class="h3">Your customers stay yours.</h3>
-        <p>We never sell their data or show them ads. Download your list any time.</p>
+        <p>The list belongs to your business. Save a copy whenever you need one.</p>
         <div class="demo">
           <div class="file" data-file aria-hidden="true">
             <div class="sheet">{list.map(([n, v]) => <span><i>{n.split(" ").map((w) => w[0]).join("")}</i>{n}<em>{v} visits</em></span>)}</div>
@@ -118,38 +129,54 @@ const list = [["Ana Reyes", 24], ["Ben Cruz", 17], ["Carlo Tan", 12], ["Dina Lop
     </div>
 
     <div class="strip">
-      <p><b>Also included:</b> a counter poster with your join QR, ready to print.</p>
+      <p>Names and numbers in these examples are samples.</p>
       <p class="full"><span class="trail" data-trail aria-hidden="true">{[0, 1, 2, 3, 4, 5, 6].map(() => <i></i>)}</span><span data-full aria-live="polite">0 of 7 stamped</span><a href="#pilot">Make your card <Icon name="ArrowRight" size={18} strokeWidth={2.2} /></a></p>
     </div>
-    <p class="fine">Names and numbers in these examples are samples.</p>
+
+    <div class="every">
+      <h3 class="h3">The full list</h3>
+      <div>
+        {every.map((g) => <div><h4>{g.title}</h4><ul>{g.items.map((x) => <li><Icon name="Check" size={18} strokeWidth={2.6} />{x}</li>)}</ul></div>)}
+      </div>
+      <p>Setup is included too. We prepare your counter QR poster, add your menu and train your staff.</p>
+    </div>
   </div>
 </section>
 
 <style>
   .feat { background: #fff; }
   .head { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 24px clamp(28px, 5vw, 90px); align-items: end; }
-  .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "shop shop shop" "msg msg team" "news refer team" "days days own"; gap: 2px; margin-top: clamp(32px, 4.4vw, 64px); border-radius: 32px; overflow: hidden; background: #fff; }
-  .t { --well: #D9F99D; position: relative; display: flex; flex-direction: column; padding: clamp(22px, 2.3vw, 36px); background: var(--color-forest-deep); color: #F0FDF4; }
-  .t-shop { grid-area: shop; background: var(--color-forest); }
-  .t-msg { grid-area: msg; }
-  .t-team { grid-area: team; background: var(--color-line-mint); color: var(--color-forest-deep); }
-  .t-news { grid-area: news; background: var(--color-forest); }
-  .t-refer { grid-area: refer; background: var(--color-emerald); }
-  .t-days { grid-area: days; background: var(--color-paper); color: var(--color-forest-deep); }
-  .t-own { grid-area: own; background: var(--color-forest); }
+  .tabs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-top: clamp(30px, 3.6vw, 54px); }
+  .tabs button { display: grid; justify-items: center; align-content: center; gap: 8px; min-height: 104px; padding: 12px 6px; border-radius: 18px; color: var(--color-forest); background: var(--color-paper); font-weight: 650; line-height: 1.15; transition: background-color .3s, color .3s, transform .35s var(--ease); }
+  .tabs button:hover { background: var(--color-line-mint); }
+  .tabs button:hover .face > :global(svg) { transform: rotate(-10deg) scale(1.14); }
+  .tabs button:active { transform: scale(.97); }
+  .tabs [aria-selected="true"], .tabs [aria-selected="true"]:hover { background: var(--color-forest-deep); color: #fff; }
+  .face { position: relative; display: grid; place-items: center; width: 44px; height: 44px; }
+  .face > :global(svg) { transition: transform .4s var(--ease), opacity .2s; }
+  .face :global(.done) { position: absolute; inset: 0; width: 44px; }
+  .face :global(.done .well) { display: none; }
+  .face :global(.done .mark) { background: var(--color-lime); transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); transform: scale(2.2) rotate(-20deg); }
+  .face :global(.done.is-on .mark) { transform: rotate(-6deg); }
+  .face:has(:global(.is-on)) > :global(svg) { opacity: 0; }
+  .board { margin-top: 12px; border-radius: 32px; overflow: hidden; }
+  @media (scripting: enabled) { .t:not(.is-open) { display: none; } }
+  .t.is-new { animation: turn .55s var(--ease); }
+  @keyframes turn { from { opacity: 0; transform: translateY(18px); } }
+  .t { --well: #D9F99D; position: relative; display: grid; grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1.25fr); gap: 0 clamp(32px, 6vw, 110px); min-height: 520px; padding: clamp(24px, 3.4vw, 54px); background: var(--color-forest-deep); color: #F0FDF4; }
+  .t-shop { display: block; background: var(--color-forest); }
+  .t-team { background: var(--color-line-mint); color: var(--color-forest-deep); }
+  .t-news { background: var(--color-forest); }
+  .t-refer { background: var(--color-emerald); }
+  .t-days { background: var(--color-paper); color: var(--color-forest-deep); }
+  .t-own { background: var(--color-forest); }
   .t :focus-visible { outline-color: currentColor; }
-  .t h3 { padding-right: 60px; }
-  .t h3 + p { margin-top: 10px; max-width: 34em; text-wrap: pretty; }
+  .t > h3 { font-size: clamp(2rem, 3.1vw, 2.9rem); line-height: 1.02; letter-spacing: -.035em; align-self: end; }
+  .t > h3 + p { margin-top: 16px; max-width: 30em; text-wrap: pretty; grid-area: 2 / 1; }
   .t-team, .t-days { --on: var(--color-forest); --on-ink: #fff; }
-  .t :global(.done) { position: absolute; top: clamp(20px, 2.1vw, 32px); right: clamp(20px, 2.1vw, 32px); width: 44px; }
-  .t :global(.done .well svg) { display: none; }
-  .t :global(.done .mark) { transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); transform: scale(2.4) rotate(-20deg); }
-  .t :global(.done.is-on .mark) { transform: none; }
-  /* Peek: a faint stamp waits in the corner until the tile has been tried. */
-  .t.is-peek :global(.done:not(.is-on) .mark) { visibility: visible; opacity: .34; transform: scale(1.18) rotate(-12deg); }
-  /* The phone fills the corner of the menu tile, so its stamp sits beside the heading. */
-  @media (width >= 1200px) { .t-shop > :global(.done) { right: calc(clamp(22px, 2.3vw, 36px) + 650px + 2 * clamp(24px, 3vw, 52px)); } }
-  .demo { margin-top: auto; padding-top: 28px; }
+  .demo { grid-area: 1 / 2 / 3 / 3; align-self: center; width: 100%; }
+  .t > h3 { grid-area: 1 / 1; }
+  .t-team .demo, .t-refer .demo, .t-own .demo { max-width: 460px; justify-self: center; }
 
   .picks { display: flex; flex-wrap: wrap; gap: 8px; }
   .picks button, .act { min-height: 46px; padding: 0 1em; border-radius: 12px; font-weight: 650; background: color-mix(in srgb, currentColor 13%, transparent); transition: background-color .25s, color .25s, transform .3s var(--ease); }
@@ -241,15 +268,42 @@ const list = [["Ana Reyes", 24], ["Ben Cruz", 17], ["Carlo Tan", 12], ["Dina Lop
   .trail i { width: 20px; height: 20px; border-radius: 6px; box-shadow: inset 0 0 0 1.5px #065F4666; transition: background-color .3s, scale .4s cubic-bezier(.3, 1.6, .5, 1); }
   .trail i.on { background: var(--color-emerald-bright); box-shadow: none; animation: pop .45s var(--ease); }
   @keyframes pop { 40% { scale: 1.45; } }
-  .fine { margin-top: 10px; color: var(--color-ink-muted); font-size: 1rem; }
+  .strip > p:first-child { color: var(--color-ink-muted); }
+  .every { margin-top: clamp(44px, 5vw, 76px); }
+  .every > div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px clamp(24px, 3vw, 48px); margin-top: 24px; }
+  .every h4 { padding-top: 14px; border-top: 3px solid var(--color-emerald); font-weight: 700; font-size: 1.1rem; }
+  .every ul { display: grid; gap: 9px; margin-top: 12px; }
+  .every li { display: flex; gap: 9px; line-height: 1.35; }
+  .every li :global(svg) { margin-top: 3px; color: var(--color-emerald); }
+  .every > p { margin-top: 30px; font-weight: 650; }
 
-  @media (width < 1100px) {
-    .board { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "shop shop" "msg msg" "news team" "refer team" "days days" "own own"; }
+  .t > h3 { text-wrap: balance; }
+  /* With the whole width to itself, each demo can be bigger. */
+  @media (width >= 900px) {
+    .people { grid-template-columns: repeat(6, minmax(0, 76px)); gap: 14px; margin-bottom: 28px; }
+    .people i { font-size: 1.15rem; }
+    .t-news .note { font-size: 1.2rem; }
+    .pair { height: 262px; margin-bottom: 24px; }
+    .pair figure { width: 200px; }
+    .pair:not([data-at="0"]) figure + figure { transform: translateX(226px); }
+    .is-peek .pair figure + figure, .is-peek .pair:not([data-at="0"]) figure + figure { transform: translate(220px, 3px) rotate(-6deg); }
+    .invite { left: 80px; top: 40px; }
+    .bars button { grid-template-rows: 300px auto; }
+  }
+  @media (width < 900px) {
+    .t { display: flex; flex-direction: column; min-height: 0; padding: 24px 20px; }
+    .t > h3 { align-self: start; }
+    .demo { padding-top: 26px; }
+    .every > div { grid-template-columns: 1fr 1fr; }
+    .tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .tabs button { min-height: 92px; font-size: .95rem; }
   }
   @media (width < 700px) {
     .head { grid-template-columns: minmax(0, 1fr); }
-    .board { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; border-radius: 26px; }
-    .t { grid-area: auto; }
+    .board { border-radius: 26px; }
+    .tabs { gap: 6px; }
+    .tabs button { font-size: .875rem; }
+    .tabs button:last-child { grid-column: span 2; }
     .t-days .demo { grid-template-columns: minmax(0, 1fr); }
     .bars { gap: 0; margin-inline: -9px; }
     .bars button { grid-template-rows: 130px auto; }
@@ -258,6 +312,7 @@ const list = [["Ana Reyes", 24], ["Ben Cruz", 17], ["Carlo Tan", 12], ["Dina Lop
     .t-team .picks { grid-template-columns: repeat(3, 1fr); }
     .bubble { min-height: 100px; }
   }
+  @media (width < 480px) { .every > div { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
 <script>
@@ -269,12 +324,27 @@ const list = [["Ana Reyes", 24], ["Ben Cruz", 17], ["Carlo Tan", 12], ["Dina Lop
   const restart = (el: HTMLElement) => { el.classList.remove("is-new"); void el.offsetWidth; el.classList.add("is-new"); };
   const press = (all: HTMLElement[], one?: HTMLElement) => all.forEach((b) => b.setAttribute("aria-pressed", String(b === one)));
 
-  // Trying a tile stamps it.
+  // Tabs: arrows move between them, as people using a keyboard expect.
+  const tabs = $$<HTMLButtonElement>("[data-tab]");
+  const open = (b: HTMLButtonElement) => {
+    tabs.forEach((x) => { x.setAttribute("aria-selected", String(x === b)); x.tabIndex = x === b ? 0 : -1; });
+    $$("[data-tile]").forEach((p) => { const on = p.dataset.tile === b.dataset.tab; p.classList.toggle("is-open", on); p.classList.toggle("is-new", on); });
+  };
+  tabs.forEach((b, i) => {
+    b.addEventListener("click", () => open(b));
+    b.addEventListener("keydown", (e) => {
+      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault(); const next = tabs[(to + tabs.length) % tabs.length]; open(next); next.focus();
+    });
+  });
+
+  // Trying a feature stamps its tab.
   const trail = $$("[data-trail] i");
   function done(name: string) {
-    const stamp = $(`[data-tile="${name}"] .done`);
+    const stamp = $(`[data-tab="${name}"] .done`);
     if (stamp.classList.contains("is-on")) return;
-    stamp.classList.add("is-on"); inkOn(stamp, 62);
+    stamp.classList.add("is-on"); inkOn(stamp, 50);
     const n = $$(".done.is-on").length;
     trail[n - 1].classList.add("on");
     if (n === 7) setTimeout(() => window.__sulitapCelebrate?.(stamp, true), 260);

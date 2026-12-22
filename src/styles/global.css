@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Familjen Grotesk Variable", "Heading fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bitter Variable", "Heading fallback", ui-serif, Georgia, serif;
+  --font-logo: "SuliTap wordmark", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
 
   --color-canvas: #FFFFFF;
@@ -40,8 +41,8 @@ button { cursor: pointer; }
 @layer components {
   .wrap { width: 100%; max-width: 1480px; margin-inline: auto; padding-inline: var(--gutter); }
   .sec { padding-block: var(--section); }
-  .h2 { font: 700 clamp(2.6rem, 5.9vw, 5.5rem) / .96 var(--font-display); letter-spacing: -.04em; text-wrap: balance; }
-  .h3 { font: 700 clamp(1.5rem, 2.1vw, 2rem) / 1.08 var(--font-display); letter-spacing: -.025em; }
+  .h2 { font: 800 clamp(2.35rem, 5.2vw, 4.9rem) / 1 var(--font-display); letter-spacing: -.04em; text-wrap: balance; }
+  .h3 { font: 750 clamp(1.4rem, 1.95vw, 1.85rem) / 1.12 var(--font-display); letter-spacing: -.025em; }
   .lead { font-size: clamp(1.06rem, 1.3vw, 1.25rem); line-height: 1.5; max-width: 34em; text-wrap: pretty; }
 
   .btn {
@@ -73,6 +74,17 @@ button { cursor: pointer; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
+/* On the home page each section is laid over the one before it, like cards on a counter. */
+.flow { overflow-x: clip; --lap: clamp(26px, 3.2vw, 52px); --section: clamp(76px, 8vw, 128px); }
+.flow > * { position: relative; }
+.flow > section { border-radius: var(--lap) var(--lap) 0 0; margin-top: calc(var(--lap) * -1); }
+.flow.flow > section { padding-bottom: calc(var(--section) + var(--lap)); }
+.flow.flow > #top { padding-bottom: calc(clamp(18px, 3vh, 34px) + var(--lap)); }
+/* These end in a picture or a pinned scene that runs under the next section. */
+.flow.flow > :is(#cards, #return-visits, #how-it-works) { padding-bottom: 0; }
+.flow.flow > #seasons { padding-bottom: 0; }
+.flow.flow > #demo { padding-bottom: var(--section); }
+
 /* Playful parts, driven by scripts/touch.ts. */
 .tilt { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .7s var(--ease); }
 .tilt.is-tilted { transition-duration: .22s; }
@@ -88,7 +100,9 @@ body:has(#site-nav:not(.nav-scrolled)) [data-chat-fab] { opacity: 0; visibility:
 /* On phones it would cover the times, so it steps aside while the booking is on screen. */
 @media (width < 900px) { body:has(#demo.is-near) [data-chat-fab] { opacity: 0; visibility: hidden; translate: 0 30px; transition: opacity .3s, translate .4s, visibility 0s .3s; } }
 
-/* Close in width to Familjen Grotesk, so headings fit before the web font arrives. */
+/* The logo keeps its own lettering. The file only holds the letters of the name. */
+@font-face { font-family: "SuliTap wordmark"; src: url(../assets/sulitap-wordmark.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+/* Close in width to Bitter, so headings fit before the web font arrives. */
 @font-face { font-family: "Heading fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Arial"); font-weight: 400 700; size-adjust: 90%; }
 
 .skip { position: fixed; left: 12px; top: 12px; z-index: 100; padding: 12px 18px; border-radius: 12px; background: #fff; color: var(--color-ink); font-weight: 650; translate: 0 -200%; }

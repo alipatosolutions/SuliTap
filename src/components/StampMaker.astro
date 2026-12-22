@@ -8,14 +8,14 @@ const shape = shapes.find((s) => s.id === first.shape)!;
 <section id="make-a-stamp" class="maker">
   <div class="wrap">
     <div class="head">
-      <h2 class="h2" data-split>Make your own event. Pick your own stamp.</h2>
+      <h2 class="h2" data-split>Then make your own event and stamp.</h2>
       <p class="lead" data-reveal>Owners on both plans create events themselves. Choose an icon, a shape and a reward. Try it here.</p>
     </div>
 
     <div class="grid" data-maker>
       <div class="view">
         <div class="card" data-card style={{ "--bg": ink.bg, "--ink": ink.ink, "--mark": ink.mark, "--on": ink.on }}>
-          <p class="top"><b data-out-name>{first.name}</b><span>Your shop</span></p>
+          <p class="top"><b data-out-name>{first.name}</b><span data-shop-name>Your shop</span></p>
           <div class="slots" data-slots style={{ "--n": 5 }}>
             {Array.from({ length: 10 }, (_, i) => (
               <button type="button" data-slot={i} hidden={i >= first.goal} aria-label={`Stamp ${i + 1}`} class:list={[i < 2 && "is-on"]}>

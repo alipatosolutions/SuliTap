@@ -13,7 +13,7 @@ const signs: Record<string, string> = { regular: "Coffee", summer: "Sun", hallow
   </div>
 
   <div class="wrap inner">
-    <h2 class="h2" data-split>One shop. A card for every season.</h2>
+    <h2 class="h2" data-split>A fresh reason to visit, every season.</h2>
 
     <div class="mid">
       <div class="event" aria-live="polite">
@@ -31,7 +31,7 @@ const signs: Record<string, string> = { regular: "Coffee", summer: "Sun", hallow
         {seasons.map((s, i) => (
           <button type="button" data-deck={i} aria-label={`${s.name}, ${s.when}`}>
             <img src={`/app-preview/${s.art}.webp`} width="900" height="549" alt="" loading="lazy" draggable="false" />
-            <span style={{ color: s.ink, "--sh": s.shade }}><b>{s.name}</b><em>Kapihan Nene</em></span>
+            <span style={{ color: s.ink, "--sh": s.shade }}><b>{s.name}</b><em data-shop-name>Kapihan Nene</em></span>
             <i class="glint"></i>
           </button>
         ))}
@@ -57,7 +57,7 @@ const signs: Record<string, string> = { regular: "Coffee", summer: "Sun", hallow
   .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; mix-blend-mode: luminosity; opacity: 0; scale: 1.1; transition: opacity .9s, scale 1.8s var(--ease); }
   .art img.is-on { opacity: 1; scale: 1; }
   .art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(var(--shade) / .93) 8%, rgb(var(--shade) / .62) 52%, rgb(var(--shade) / .2)), linear-gradient(0deg, rgb(var(--shade) / .9), transparent 46%); }
-  .inner { display: grid; align-content: space-between; gap: clamp(30px, 5vh, 64px); min-height: max(100svh, 760px); padding-block: clamp(84px, 11vh, 130px) clamp(36px, 6vh, 64px); }
+  .inner { display: grid; align-content: space-between; gap: clamp(30px, 5vh, 64px); min-height: max(100svh, 760px); padding-block: clamp(84px, 11vh, 130px) calc(clamp(36px, 6vh, 64px) + var(--lap, 0px)); }
   .h2 { max-width: 9.5em; }
   .mid { display: grid; grid-template-columns: 1fr minmax(0, 1.15fr); gap: 40px; align-items: center; }
   h3 { font: 700 clamp(1.8rem, 2.9vw, 2.9rem)/1.02 var(--font-display); letter-spacing: -.035em; }

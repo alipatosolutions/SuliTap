@@ -15,8 +15,8 @@ const text: Record<string, string> = { kapihan: "#3A2114", perlas: "#3A0418", gu
           <button type="button" data-mat={c.id} data-color={text[c.id]} aria-pressed={i === 5 ? "true" : "false"} aria-label={c.material}><img src={`/app-preview/thumb-${c.id}.webp`} width="180" height="110" alt="" loading="lazy" /></button>
         ))}
       </div>
-      <a href="#demo" class="btn">Book a demo <Icon name="ArrowRight" size={18} strokeWidth={2.2} /></a>
-      <p class="fine"><b>Your first 14 days are free.</b> This preview stays on your screen. In a 30-minute call, we show you how the real one would work for your shop.</p>
+      <a href="#make-a-stamp" class="btn">See it on an event <Icon name="ArrowDown" size={18} strokeWidth={2.2} /></a>
+      <p class="fine">Your name also shows on the samples further down. It stays on your screen, and nothing is saved.</p>
     </div>
     <div class="scene" data-scene>
       <div class="card" data-made>
@@ -65,6 +65,7 @@ const text: Record<string, string> = { kapihan: "#3A2114", perlas: "#3A0418", gu
 
 <script>
   import gsap from "gsap";
+  import { setShopName } from "../scripts/shopname";
   const root = document.querySelector<HTMLElement>("#pilot")!;
   const card = root.querySelector<HTMLElement>("[data-made]")!;
   const name = root.querySelector<HTMLElement>("[data-made-name]")!, label = root.querySelector<HTMLElement>("[data-made-text]")!;
@@ -75,7 +76,7 @@ const text: Record<string, string> = { kapihan: "#3A2114", perlas: "#3A0418", gu
 
   input.addEventListener("input", () => {
     const v = input.value.trim() || "Your shop";
-    name.textContent = v;
+    name.textContent = v; setShopName(input.value.trim());
     name.style.fontSize = `${v.length > 18 ? 7.4 : v.length > 11 ? 9 : 11}cqw`;
     // Each letter is pressed into the card.
     if (!reduced) name.animate([{ scale: 1.07 }, { scale: 0.985, offset: 0.5 }, { scale: 1 }], { duration: 260, easing: "ease-out" });

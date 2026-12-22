@@ -16,7 +16,7 @@ const wide = (n: string) => ["overview", "items", "design"].includes(n);
 <section id="app-screens" class="tour sec">
   <div class="wrap grid">
     <div class="side">
-      <h2 class="h2" data-split>Three screens. One stamp.</h2>
+      <h2 class="h2" data-split>Simple for them, your staff and you.</h2>
       <div id="tour-roles" class="seg" data-flip-group role="group" aria-label="Whose screen">
         <span data-flip-indicator></span>
         {roles.map((r, i) => <button type="button" data-role={r.id} data-flip-active={i === 0 ? "true" : "false"} aria-pressed={i === 0 ? "true" : "false"}>{r.label}</button>)}
