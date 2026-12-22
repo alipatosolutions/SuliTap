@@ -5,7 +5,7 @@ import { eventUrl } from "../data/demo";
 interface Props { page?: boolean }
 const { page = false } = Astro.props;
 const Title = page ? "h1" : "h2";
-const slots = [{ id: "day", label: "Day", icon: "CalendarDays" }, { id: "time", label: "Time", icon: "Clock" }, { id: "you", label: "You", icon: "Check" }] as const;
+const slots = [{ id: "day", label: "Day", icon: "CalendarDays" }, { id: "time", label: "Time", icon: "Clock" }, { id: "you", label: "Your name", icon: "Check" }] as const;
 ---
 
 <section id="demo" class="book sec" data-event={eventUrl}>
@@ -15,7 +15,7 @@ const slots = [{ id: "day", label: "Day", icon: "CalendarDays" }, { id: "time", 
       <p class="lead">Meet our team on a video call, from your phone or computer. We show you how a card would work for your shop and answer your questions.</p>
 
       <div class="pass" data-pass>
-        <p class="who"><b data-pass-name>Your SuliTap demo</b><span data-pass-note>Collect 3 stamps to book</span></p>
+        <p class="who"><b data-pass-name>Your SuliTap demo</b><span>Pick, press Next, done</span></p>
         <ol>
           {slots.map((s) => (
             <li data-slot={s.id}><span class="spot"><i><Icon name={s.icon} size={30} strokeWidth={2.2} /></i></span><b data-slot-text>{s.label}</b></li>
@@ -26,44 +26,32 @@ const slots = [{ id: "day", label: "Day", icon: "CalendarDays" }, { id: "time", 
     </div>
 
     <div class="panel" data-panel>
-      <div data-step="when">
-        <h3 class="h3" id="demo-day" tabindex="-1">Pick a day</h3>
-        <div class="week" aria-hidden="true">{["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => <span>{d}</span>)}</div>
-        <div class="days" role="group" aria-labelledby="demo-day" data-days>{Array.from({ length: 18 }, () => <span></span>)}</div>
-        <div class="row">
-          <h3 class="h3" id="demo-time">Pick a time <small>Philippine time</small></h3>
-          <div class="parts" role="group" aria-label="Part of the day" data-parts>
-            {["Morning", "Afternoon", "Evening"].map((p, i) => <button type="button" data-part={i} aria-pressed={i === 0 ? "true" : "false"}>{p}</button>)}
+      <h3 class="h3">Select a date and time</h3>
+      <div class="cal">
+        <div class="month">
+          <div class="nav">
+            <button type="button" data-step="-1" aria-label="Previous month"><Icon name="ChevronLeft" size={24} strokeWidth={2.4} /></button>
+            <b data-month aria-live="polite"></b>
+            <button type="button" data-step="1" aria-label="Next month"><Icon name="ChevronRight" size={24} strokeWidth={2.4} /></button>
           </div>
+          <div class="week" aria-hidden="true">{["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => <span>{d}</span>)}</div>
+          <div class="days" role="group" aria-label="Day" data-days></div>
+          <p class="zone"><Icon name="Globe" size={19} /> <span>Philippine time <b data-now></b></span></p>
         </div>
-        <div class="times" role="group" aria-labelledby="demo-time" data-times></div>
-      </div>
-
-      <div data-step="who" hidden>
-        <div class="picked">
-          <h3 class="h3" tabindex="-1" data-picked></h3>
-          <button type="button" class="btn btn-sm btn-line" data-back><Icon name="ArrowLeft" size={17} /> Change time</button>
+        <div class="side">
+          <p class="on" data-on aria-live="polite"></p>
+          <div class="times" role="group" aria-label="Time" data-times data-lenis-prevent tabindex="-1"></div>
         </div>
-        <p class="hint">Add your name and email, then press Schedule Event. If someone has just taken this time, choose another.</p>
-        <div class="frame" data-frame><p>Opening the form…</p></div>
-        <p class="hint">Bookings run on Calendly. <a data-direct target="_blank" rel="noopener">Form not showing? Open it here</a></p>
       </div>
-
-      <div data-step="done" class="done" hidden>
-        <span class="big"><Icon name="Check" size={64} strokeWidth={2.6} /></span>
-        <h3 class="h2" tabindex="-1">You're booked.</h3>
-        <p class="lead"><b data-done-when></b><br />Check your email for the confirmation and the video call link.</p>
-        <button type="button" class="btn btn-line" data-again>Book another time</button>
-      </div>
-
-      <noscript><p><a class="btn" href={eventUrl}>Choose a time on Calendly</a></p></noscript>
+      <noscript><p class="nojs"><a class="btn" href={eventUrl}>Choose a time on Calendly</a></p></noscript>
+      <p class="hint">Next opens Calendly with your time filled in. Add your name and email there to finish.</p>
     </div>
   </div>
 </section>
 
 <style>
   .book { background: var(--color-paper); }
-  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(32px, 5vw, 88px); align-items: start; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.42fr); gap: clamp(28px, 4vw, 72px); align-items: start; }
   .copy .h2 { font-size: clamp(2.6rem, 4.9vw, 4.7rem); }
   .keep { white-space: nowrap; }
   .lead { margin-top: 18px; color: var(--color-ink-muted); }
@@ -80,38 +68,43 @@ const slots = [{ id: "day", label: "Day", icon: "CalendarDays" }, { id: "time", 
   .free { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding: 16px 26px 18px; border-top: 2px dashed #ffffff52; }
   .free b { font: 700 1.7rem/1.15 var(--font-display); letter-spacing: -.035em; color: var(--color-lime); }
 
-  .panel { min-height: 640px; padding: clamp(20px, 2.6vw, 40px); border-radius: 28px; background: #fff; box-shadow: 0 0 0 1px var(--color-line), 0 40px 60px -50px #043f2e80; }
-  .week, .days { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
-  .week { margin: 18px 0 6px; text-align: center; font-size: .92rem; font-weight: 600; color: var(--color-ink-dim); }
-  .days > :global(*) { display: grid; place-content: center; justify-items: center; height: 66px; border-radius: 18px; }
-  .days > :global(span) { box-shadow: inset 0 0 0 1.5px var(--color-line); color: #A3B1AB; }
-  .days :global(button) { background: var(--color-paper); transition: transform .35s var(--ease), background-color .2s; }
-  .days :global(b) { font: 700 1.5rem/1 var(--font-display); letter-spacing: -.03em; }
-  .days :global(small) { margin-top: 3px; font-size: .8rem; font-weight: 600; line-height: 1; }
-  .panel :global([data-day]:hover), .times :global(button:hover) { background: var(--color-line-mint); transform: translateY(-3px); }
-  .panel :global([data-day][aria-pressed="true"]) { background: var(--color-emerald); color: #fff; transform: rotate(-4deg); }
-
-  .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 30px 0 14px; }
-  .h3 small { font: 500 1rem var(--font-sans); letter-spacing: 0; color: var(--color-ink-dim); white-space: nowrap; }
-  .parts { display: flex; gap: 2px; padding: 4px; border-radius: 13px; background: #EEF3F0; }
-  .parts button { min-height: 44px; padding: 0 .85em; border-radius: 10px; font-size: .95rem; font-weight: 650; }
-  .parts [aria-pressed="true"] { background: #fff; box-shadow: 0 2px 8px #0a1f1822; }
-  .parts :disabled { color: #8A9791; cursor: default; }
-  .times { display: grid; grid-template-columns: repeat(4, 1fr); align-content: start; gap: 8px; min-height: 172px; }
-  .times :global(button) { min-height: 52px; border-radius: 14px; background: var(--color-paper); font-weight: 650; transition: transform .35s var(--ease), background-color .2s; }
-  .times :global(button:active) { background: var(--color-emerald); color: #fff; }
-
-  .picked { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-  .hint { margin-top: 10px; color: var(--color-ink-muted); }
-  .hint a { display: inline-block; padding-block: 10px; font-weight: 600; color: var(--color-emerald); text-decoration: underline; text-underline-offset: 3px; }
-  .frame { position: relative; min-height: 640px; margin-top: 16px; }
-  .frame p { position: absolute; inset: 0 0 auto; padding-top: 90px; text-align: center; color: var(--color-ink-dim); }
-  .frame :global(iframe) { position: relative; display: block; width: 100%; height: 700px; border: 0; border-radius: 18px; }
-
-  .done:not([hidden]) { display: grid; justify-items: center; align-content: center; min-height: 560px; text-align: center; }
-  .done .h2 { margin-top: 28px; font-size: clamp(2.6rem, 4.4vw, 4rem); }
-  .done .btn { margin-top: 28px; }
-  .big { display: grid; place-items: center; width: 132px; height: 132px; border-radius: 26%; background: var(--color-lime); color: var(--color-forest-deep); rotate: -8deg; }
+  .panel { container-type: inline-size; padding: clamp(20px, 2.4vw, 38px); border-radius: 28px; background: #fff; box-shadow: 0 0 0 1px var(--color-line), 0 40px 60px -50px #043f2e80; }
+  .cal { display: grid; gap: 30px; margin-top: 20px; }
+  .nav { display: flex; align-items: center; justify-content: space-between; }
+  .nav b { font: 700 1.32rem/1.1 var(--font-display); letter-spacing: -.025em; }
+  .nav button { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; background: var(--color-paper); color: var(--color-emerald-dark); transition: background-color .2s, transform .35s var(--ease); }
+  .nav button:hover:enabled { background: var(--color-line-mint); }
+  .nav button:active:enabled { transform: scale(.9); }
+  .nav button:disabled { opacity: .35; cursor: default; }
+  .week, .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+  .week { margin: 14px 0 6px; text-align: center; font-size: .88rem; font-weight: 600; color: var(--color-ink-dim); }
+  .days > :global(*) { position: relative; display: grid; place-items: center; height: 48px; border-radius: 26%/30%; font-weight: 500; color: #7C8B84; }
+  .days :global(button) { background: var(--color-line-mint); color: var(--color-emerald-dark); font-weight: 700; font-size: 1.06rem; transition: transform .35s var(--ease), background-color .2s, color .2s; }
+  .days :global(button:hover) { background: #A9DCC2; transform: translateY(-2px); }
+  .days :global([aria-pressed="true"]), .days :global([aria-pressed="true"]:hover) { background: var(--color-emerald-dark); color: #fff; transform: rotate(-5deg); }
+  .days :global([data-today])::after { content: ""; position: absolute; bottom: 5px; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+  .zone { display: flex; align-items: center; gap: 9px; margin-top: 18px; color: var(--color-ink-muted); }
+  .zone b { font-weight: 600; }
+  .on { font: 700 1.32rem/1.1 var(--font-display); letter-spacing: -.025em; }
+  .times { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px; outline: 0; }
+  .times :global([data-time]) { height: 54px; border-radius: 15px; box-shadow: inset 0 0 0 1.5px var(--color-emerald); color: var(--color-emerald-dark); font-weight: 700; font-size: 1.05rem; transition: background-color .2s, color .2s; }
+  .times :global([data-time]:hover) { background: var(--color-line-mint); box-shadow: inset 0 0 0 2.5px var(--color-emerald); }
+  /* The chosen time splits in two: the time, and Next. */
+  .times :global(.pick) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; grid-column: 1 / -1; }
+  /* A time left alone on its row fills it. */
+  .times :global([data-time]:nth-child(odd):has(+ .pick)) { grid-column: 1 / -1; }
+  .times :global(.pick > *) { display: flex; align-items: center; justify-content: center; gap: 7px; height: 54px; border-radius: 15px; font-weight: 700; font-size: 1.05rem; }
+  .times :global(.pick span) { background: var(--color-line-mint); color: var(--color-forest-deep); }
+  .times :global(.pick a) { background: var(--color-emerald-dark); color: #fff; transition: background-color .2s; }
+  .times :global(.pick a:hover) { background: var(--color-forest-deep); }
+  .hint { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--color-line); color: var(--color-ink-muted); }
+  .nojs { margin-top: 18px; }
+  @container (width >= 540px) {
+    .cal { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(24px, 5cqw, 44px); }
+    .side { position: relative; }
+    .on { display: flex; align-items: center; min-height: 48px; }
+    .times { position: absolute; inset: 62px -8px 0 0; grid-template-columns: minmax(0, 1fr); align-content: start; margin: 0; padding: 0 8px 4px 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #A9DCC2 transparent; }
+  }
 
   @media (width < 900px) {
     .grid { grid-template-columns: minmax(0, 1fr); }
@@ -121,150 +114,104 @@ const slots = [{ id: "day", label: "Day", icon: "CalendarDays" }, { id: "time", 
     .spot { max-width: 60px; }
     li b { font-size: .95rem; white-space: nowrap; }
     .spot :global(svg) { width: 24px; }
-    .panel { min-height: 0; margin-inline: -8px; border-radius: 24px; }
-  }
-  @media (width < 560px) {
-    .panel { padding: 20px 14px; }
-    .days, .week { gap: 6px; }
-    .days > :global(*) { height: 58px; border-radius: 15px; }
-    .days :global(b) { font-size: 1.3rem; }
-    .parts { width: 100%; }
-    .parts button { flex: 1; padding-inline: .3em; }
-    .times { grid-template-columns: repeat(3, 1fr); min-height: 232px; }
+    .panel { margin-inline: -8px; border-radius: 24px; }
   }
 </style>
 
 <script>
-  import { hours, every, daysOff } from "../data/demo";
-  import { land, hop, still } from "../scripts/touch";
+  import { hours, every, daysOff, notice, daysAhead } from "../data/demo";
+  import { land, hop } from "../scripts/touch";
 
   const root = document.querySelector<HTMLElement>("#demo")!;
   const $ = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
-  const days = $("[data-days]"), times = $("[data-times]"), frame = $("[data-frame]"), panel = $("[data-panel]");
-  const parts = [...root.querySelectorAll<HTMLButtonElement>("[data-part]")];
+  const days = $("[data-days]"), times = $("[data-times]"), steps = [...root.querySelectorAll<HTMLButtonElement>("[data-step]")];
   const DAY = 864e5, two = (n: number) => String(n).padStart(2, "0");
   // Dates are handled as Philippine dates, wherever the visitor is.
-  const today = Math.floor((Date.now() + 8 * 36e5) / DAY) * DAY;
+  const now = Date.now() + 8 * 36e5, today = Math.floor(now / DAY) * DAY, last = today + daysAhead * DAY;
   const key = (t: number) => new Date(t).toISOString().slice(0, 10);
   const say = (t: number, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-US", { timeZone: "UTC", ...o }).format(t);
   const clock = (m: number) => `${Math.floor(m / 60) % 12 || 12}:${two(m % 60)} ${m < 720 ? "AM" : "PM"}`;
-  const partOf = (m: number) => (m < 720 ? 0 : m < 1020 ? 1 : 2);
+  const first = (t: number, by = 0) => { const d = new Date(t); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + by, 1); };
   const slotsOn = (t: number) => {
     const open = hours[new Date(t).getUTCDay()], out: number[] = [];
-    if (open && !daysOff.includes(key(t))) for (let m = open[0]; m <= open[1]; m += every) out.push(m);
+    if (open && t >= today && t <= last && !daysOff.includes(key(t))) for (let m = open[0]; m <= open[1]; m += every) if (t + m * 6e4 >= now + notice * 6e4) out.push(m);
     return out;
   };
-  let day = 0, part = 0, when = "", form: HTMLIFrameElement | null = null;
+  let day = 0, month = 0;
 
   const stamp = (id: string, text: string | null, label: string) => {
-    const li = $(`[data-slot=${id}]`), was = li.classList.contains("is-in");
+    const li = $(`[data-slot=${id}]`);
     li.classList.toggle("is-in", text !== null);
     li.querySelector("[data-slot-text]")!.textContent = text ?? label;
-    if (text !== null || was) land(li.querySelector(".spot i"), text === null ? 1 : 1.8);
+    if (text !== null) land(li.querySelector(".spot i"), 1.8);
   };
-  const show = (step: string, focus = true) => {
-    root.querySelectorAll<HTMLElement>("[data-step]").forEach((s) => { s.hidden = s.dataset.step !== step; });
-    if (!focus) return;
-    $(`[data-step=${step}] [tabindex="-1"]`).focus({ preventScroll: true });
-    const top = panel.getBoundingClientRect().top;
-    if (top < 76 || top > innerHeight * 0.5) {
-      const y = scrollY + top - 92;
-      window.__sulitapScrollTo ? window.__sulitapScrollTo(y) : scrollTo({ top: y, behavior: still ? "auto" : "smooth" });
-    }
-  };
-
-  const drawTimes = () => {
-    const all = slotsOn(day);
-    parts.forEach((b, i) => { b.disabled = !all.some((m) => partOf(m) === i); });
-    if (parts[part].disabled) part = 0;
-    parts.forEach((b, i) => b.setAttribute("aria-pressed", String(i === part)));
-    times.replaceChildren(...all.filter((m) => partOf(m) === part).map((m) => {
-      const b = document.createElement("button");
-      b.type = "button"; b.dataset.time = String(m); b.textContent = clock(m);
-      return b;
-    }));
+  const timeButton = (m: number) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.dataset.time = String(m); b.textContent = clock(m);
+    return b;
   };
   const pickDay = (t: number, byUser = true) => {
     day = t;
     days.querySelectorAll<HTMLElement>("[data-day]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.day) === t)));
-    drawTimes();
+    $("[data-on]").textContent = say(t, { weekday: "long", month: "long", day: "numeric" });
+    times.replaceChildren(...slotsOn(t).map(timeButton));
+    times.scrollTop = 0;
+    stamp("time", null, "Time");
+    if (!byUser) return;
     stamp("day", say(t, { weekday: "short", month: "short", day: "numeric" }), "Day");
-    if (byUser) hop(times.children, 18, 5);
+    hop([...times.children].slice(0, 8), 22, 6);
   };
-
-  // Three weeks, Monday to Saturday, starting tomorrow.
-  const drawDays = () => {
-    const first = today + DAY, wd = new Date(first).getUTCDay();
-    const monday = wd === 0 ? first + DAY : first - (wd - 1) * DAY;
-    days.replaceChildren(...Array.from({ length: 18 }, (_, i) => {
-      const t = monday + (Math.floor(i / 6) * 7 + (i % 6)) * DAY, open = t >= first && slotsOn(t).length > 0;
-      const el = document.createElement(open ? "button" : "span");
-      const n = document.createElement("b"), m = document.createElement("small");
-      n.textContent = String(new Date(t).getUTCDate()); m.textContent = say(t, { month: "short" });
-      el.append(n, m);
-      if (open) {
-        (el as HTMLButtonElement).type = "button"; el.dataset.day = String(t);
-        el.setAttribute("aria-label", say(t, { weekday: "long", month: "long", day: "numeric" }));
-      } else el.setAttribute("aria-hidden", "true");
-      return el;
-    }));
-    const next = days.querySelector<HTMLElement>("[data-day]");
-    if (next) pickDay(Number(next.dataset.day), false);
-  };
-
-  const openForm = (m: number) => {
-    const d = say(day, { weekday: "long", month: "long", day: "numeric" });
-    when = `${d} at ${clock(m)}`;
-    $("[data-picked]").textContent = when;
-    stamp("time", clock(m), "Time");
+  const pickTime = (b: HTMLElement) => {
+    const m = Number(b.dataset.time), old = times.querySelector<HTMLElement>(".pick");
+    if (old) old.replaceWith(timeButton(Number(old.dataset.at)));
     const url = new URL(`${root.dataset.event}/${key(day)}T${two(Math.floor(m / 60))}:${two(m % 60)}:00+08:00`);
+    url.searchParams.set("month", key(day).slice(0, 7));
+    url.searchParams.set("date", key(day));
     url.searchParams.set("timezone", "Asia/Manila");
-    $<HTMLAnchorElement>("[data-direct]").href = url.href;
-    url.searchParams.set("embed_type", "Inline");
-    url.searchParams.set("embed_domain", location.hostname);
-    url.searchParams.set("hide_event_type_details", "1");
     url.searchParams.set("primary_color", "047857");
-    form?.remove();
-    form = document.createElement("iframe");
-    form.title = `Your details for ${when}`;
-    form.src = url.href;
-    frame.append(form);
-    const mine = form;
-    setTimeout(() => { if (form === mine) show("who"); }, still ? 0 : 420);
+    const pick = document.createElement("div"), at = document.createElement("span"), next = document.createElement("a");
+    pick.className = "pick"; pick.dataset.at = String(m); at.textContent = clock(m); next.href = url.href; next.textContent = "Next";
+    next.setAttribute("aria-label", `Next: book ${say(day, { weekday: "long", month: "long", day: "numeric" })} at ${clock(m)} on Calendly`);
+    pick.append(at, next);
+    b.replaceWith(pick);
+    next.focus({ preventScroll: true });
+    land(next, 1.12);
+    stamp("day", say(day, { weekday: "short", month: "short", day: "numeric" }), "Day");
+    stamp("time", clock(m), "Time");
   };
-  const reset = () => {
-    form?.remove(); form = null;
-    stamp("time", null, "Time"); stamp("you", null, "You");
-    show("when");
+  const drawMonth = (by = 0) => {
+    month = first(month, by);
+    const count = new Date(first(month, 1) - DAY).getUTCDate();
+    $("[data-month]").textContent = say(month, { month: "long", year: "numeric" });
+    steps.forEach((s) => { const d = Number(s.dataset.step); s.disabled = d < 0 ? month <= first(today) : first(month, 1) > last; });
+    const blanks = Array.from({ length: new Date(month).getUTCDay() }, () => document.createElement("i"));
+    const cells = Array.from({ length: count }, (_, i) => {
+      const t = month + i * DAY, open = slotsOn(t).length > 0, el = document.createElement(open ? "button" : "span");
+      el.textContent = String(i + 1);
+      if (t === today) el.dataset.today = "";
+      if (open) { (el as HTMLButtonElement).type = "button"; el.dataset.day = String(t); el.setAttribute("aria-label", say(t, { weekday: "long", month: "long", day: "numeric" })); el.setAttribute("aria-pressed", String(t === day)); }
+      return el;
+    });
+    // Always six rows, so nothing below moves when the month changes.
+    const rest = Array.from({ length: 42 - blanks.length - count }, () => document.createElement("i"));
+    days.replaceChildren(...blanks, ...cells, ...rest);
+    if (by) hop(days.querySelectorAll("[data-day]"), 9, 5);
   };
 
   days.addEventListener("click", (e) => { const b = (e.target as Element).closest<HTMLElement>("[data-day]"); if (b) pickDay(Number(b.dataset.day)); });
-  times.addEventListener("click", (e) => { const b = (e.target as Element).closest<HTMLElement>("[data-time]"); if (b) openForm(Number(b.dataset.time)); });
-  parts.forEach((b, i) => b.addEventListener("click", () => { part = i; drawTimes(); hop(times.children, 18, 5); }));
-  $("[data-back]").addEventListener("click", reset);
-  $("[data-again]").addEventListener("click", () => { $("[data-pass-note]").textContent = "Collect 3 stamps to book"; reset(); });
+  times.addEventListener("click", (e) => { const b = (e.target as Element).closest<HTMLElement>("[data-time]"); if (b) pickTime(b); });
+  steps.forEach((s) => s.addEventListener("click", () => drawMonth(Number(s.dataset.step))));
+  new IntersectionObserver(([e]) => root.classList.toggle("is-near", e.isIntersecting)).observe($("[data-panel]"));
 
-  // Calendly tells the page how tall its form is, and when the booking went through.
-  addEventListener("message", (e) => {
-    if (!form || e.source !== form.contentWindow || e.origin !== "https://calendly.com") return;
-    if (e.data?.event === "calendly.page_height") {
-      const h = parseInt(e.data.payload?.height);
-      if (h > 200) form.style.height = `${Math.min(1600, Math.max(520, h))}px`;
-    }
-    if (e.data?.event === "calendly.event_scheduled") {
-      $("[data-done-when]").textContent = when;
-      $("[data-pass-note]").textContent = "Booked";
-      stamp("you", "Booked", "You");
-      show("done");
-      land($(".big"), 2);
-      window.__sulitapCelebrate?.($(".big"), true);
-      form.remove(); form = null;
-    }
-  });
+  // Opens on the first free day, with its times showing.
+  let start = today;
+  while (start < last && !slotsOn(start).length) start += DAY;
+  month = first(start);
+  drawMonth();
+  pickDay(start, false);
+  $("[data-now]").textContent = `(${clock(Math.floor((now % DAY) / 6e4))})`;
 
   // The name typed on the sample card above goes on the pass too. It is not sent anywhere.
   const shop = document.querySelector<HTMLInputElement>("#shop-name"), title = $("[data-pass-name]");
   shop?.addEventListener("input", () => { title.textContent = shop.value.trim() ? `Demo for ${shop.value.trim()}` : "Your SuliTap demo"; });
-
-  drawDays();
 </script>

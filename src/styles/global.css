@@ -85,6 +85,8 @@ button { cursor: pointer; }
 /* The hero has its own controls in this corner, so the chat button waits until after it. */
 [data-chat-fab] { transition: opacity .35s, translate .5s var(--ease), visibility 0s; }
 body:has(#site-nav:not(.nav-scrolled)) [data-chat-fab] { opacity: 0; visibility: hidden; translate: 0 30px; transition: opacity .3s, translate .4s, visibility 0s .3s; }
+/* On phones it would cover the times, so it steps aside while the booking is on screen. */
+@media (width < 900px) { body:has(#demo.is-near) [data-chat-fab] { opacity: 0; visibility: hidden; translate: 0 30px; transition: opacity .3s, translate .4s, visibility 0s .3s; } }
 
 /* Close in width to Familjen Grotesk, so headings fit before the web font arrives. */
 @font-face { font-family: "Heading fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Arial"); font-weight: 400 700; size-adjust: 90%; }
