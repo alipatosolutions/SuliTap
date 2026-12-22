@@ -1,0 +1,78 @@
+---
+import Page from "../layouts/Page.astro";
+import PageTop from "../components/PageTop.astro";
+import Icon from "../components/Icon.astro";
+import { months } from "../data/calendar";
+import { shapes, inks } from "../data/stamps";
+const pts = (id: string) => shapes.find((s) => s.id === id)!.points;
+const ink = (id: string) => inks.find((i) => i.id === id)!;
+---
+
+<Page title="Promo calendar" description="Twelve stamp card ideas for Philippine shops, from Valentine's and fiesta to rainy days, payday and Christmas mornings.">
+  <PageTop slim title="There's always a reason for a new stamp." text="Pick a month. See an event your shop could run, then make its stamp." />
+  <section class="year" data-year>
+    <div class="wrap grid">
+      <div class="stamps" role="group" aria-label="Month">
+        {months.map((m, i) => (
+          <button type="button" data-month={i} aria-pressed={i === 0 ? "true" : "false"}>
+            <span class="s"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points={pts(m.shape)} /></svg><Icon name={m.icon} size="38%" strokeWidth={1.8} /></span>
+            {m.month}
+          </button>
+        ))}
+      </div>
+      <div class="show" aria-live="polite">
+        {months.map((m, i) => { const c = ink(m.ink); return (
+          <article data-event={i} hidden={i !== 0}>
+            <div class="card" style={{ "--bg": c.bg, "--ink": c.ink, "--mark": c.mark, "--on": c.on }}>
+              <p><b>{m.name}</b><span class="yr">Your shop</span></p>
+              <div class="row" style={{ "--n": m.goal === 6 ? 3 : m.goal === 8 ? 4 : 5 }}>{Array.from({ length: m.goal }, (_, n) => <i class:list={[n < 2 && "on"]}><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points={pts(m.shape)} /></svg><Icon name={m.icon} size="46%" strokeWidth={1.8} /></i>)}</div>
+              <p class="r">{m.reward}</p>
+            </div>
+            <h2 class="h3">{m.rule}.</h2>
+            <p>{m.why}</p>
+            <a class="btn" href={`/?event=${i + 1}#make-a-stamp`}>Make this stamp <Icon name="ArrowRight" size={18} strokeWidth={2.2} /></a>
+          </article>
+        ); })}
+      </div>
+    </div>
+    <p class="wrap note">Ideas to start from. Ask DTI if your promo needs a permit before you advertise it.</p>
+  </section>
+</Page>
+
+<style>
+  .year { padding-block: clamp(40px, 5vw, 80px) var(--section); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 90px); align-items: start; }
+  .stamps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 10px; }
+  .stamps button { display: grid; justify-items: center; gap: 8px; padding: 12px 4px; border-radius: 20px; font-weight: 650; transition: background-color .25s; }
+  .s { position: relative; display: grid; place-items: center; width: min(100%, 104px); aspect-ratio: 1; color: var(--color-emerald); transition: transform .45s cubic-bezier(.3, 1.6, .5, 1), color .2s; }
+  .s > svg:first-child, .row i > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .s polygon { fill: var(--color-line-mint); transition: fill .2s; }
+  .s > :global(svg) { position: relative; }
+  .stamps button:hover .s { transform: rotate(-8deg) scale(1.06); }
+  [aria-pressed="true"] .s { color: #fff; transform: rotate(-6deg); }
+  [aria-pressed="true"] polygon { fill: var(--color-emerald-dark); }
+  .show { position: sticky; top: 108px; }
+  .card { display: flex; flex-direction: column; justify-content: space-between; container-type: inline-size; aspect-ratio: 1.42; padding: 7%; border-radius: 26px; background: var(--bg); color: var(--ink); box-shadow: 0 44px 60px -40px #043f2ee0; }
+  .card p { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; font-weight: 600; }
+  .card b { font: 700 clamp(1.5rem, 7.4cqw, 2.7rem)/1 var(--font-display); letter-spacing: -.04em; }
+  .yr { white-space: nowrap; }
+  .row { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 3cqw; width: calc(var(--n) * 14.5cqw); }
+  .row i { position: relative; display: grid; place-items: center; aspect-ratio: 1; opacity: .5; }
+  .row i > :global(svg) { position: relative; }
+  .row polygon { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+  .row .on { opacity: 1; color: var(--on); } .row .on polygon { fill: var(--mark); stroke: none; }
+  .show .h3 { margin-top: 30px; }
+  .show article > p { margin-top: 8px; font-size: 1.1rem; color: var(--color-ink-muted); }
+  .show .btn { margin-top: 22px; }
+  .note { margin-top: 48px; color: var(--color-ink-dim); }
+  @media (width < 900px) { .grid { grid-template-columns: minmax(0, 1fr); } .show { position: static; order: -1; } .s { width: min(100%, 72px); } .stamps { gap: 8px 4px; } .stamps button { font-size: .92rem; } }
+</style>
+
+<script>
+  import { land, inkOn, hop } from "../scripts/touch";
+  const root = document.querySelector<HTMLElement>("[data-year]")!;
+  const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-month]")], events = [...root.querySelectorAll<HTMLElement>("[data-event]")];
+  const show = (i: number) => { tabs.forEach((t, n) => t.setAttribute("aria-pressed", String(n === i))); events.forEach((e, n) => { e.hidden = n !== i; }); };
+  tabs.forEach((t, i) => t.addEventListener("click", () => { show(i); land(t.querySelector(".s"), 1.6); inkOn(t.querySelector(".s")!); hop(events[i].querySelectorAll(".row i"), 35, 7); }));
+  show(new Date().getMonth());
+</script>

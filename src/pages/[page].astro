@@ -1,0 +1,14 @@
+---
+/* Stories and legal pages. site.ts decides which of them reach the public build. */
+import Page from "../layouts/Page.astro";
+import Stories from "../components/Stories.astro";
+import LegalPage from "../components/LegalPage.astro";
+import { draftPages } from "../data/site";
+import { legal } from "../data/legal";
+export const getStaticPaths = () => draftPages.map((p) => ({ params: { page: p.slug }, props: { label: p.label } }));
+const { page } = Astro.params, { label } = Astro.props;
+const stories = page === "stories";
+---
+<Page title={label} description={stories ? "How shop owners use their SuliTap cards." : legal[page].text} book={stories}>
+  {stories ? <Stories /> : <LegalPage slug={page} />}
+</Page>

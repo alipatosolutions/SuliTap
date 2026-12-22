@@ -13,7 +13,7 @@ const items = [
   <div class="wrap grid">
     <div class="copy">
       <h2 class="h2" data-split>A reason to come back, sent for you.</h2>
-      <p class="lead" data-reveal>Switch on the messages you want. They appear on the customer's card, and as a phone alert if they turned alerts on.</p>
+      <p class="lead" data-reveal>Switch on the messages you want. They arrive as phone alerts for customers who allow them, and always show on the card. Alerts add no text message cost.</p>
       <div class="switches" role="group" aria-label="Messages to send">
         {items.map((m) => (
           <button type="button" role="switch" aria-checked={m.on ? "true" : "false"} data-switch={m.id}><i></i>{m.label}</button>

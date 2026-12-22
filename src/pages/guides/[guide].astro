@@ -1,0 +1,135 @@
+---
+import Page from "../../layouts/Page.astro";
+import PageTop from "../../components/PageTop.astro";
+import Icon from "../../components/Icon.astro";
+import { guides, type Guide } from "../../data/guides";
+export const getStaticPaths = () => guides.map((g, i) => ({ params: { guide: g.slug }, props: { g, next: guides[(i + 1) % guides.length] } }));
+const { g, next } = Astro.props as { g: Guide; next: Guide };
+const scripts = [
+  ["To join", "Pa-scan lang po ng QR para sa stamp card. Libre po, at walang ida-download."],
+  ["First stamp", "Ayan po, may unang stamp na kayo!"],
+  ["On the next visit", "Pa-open po ng card niyo, stamp po natin."],
+  ["Almost there", "Isa na lang po, may libre na kayo."],
+  ["Reward ready", "Kumpleto na po ang card niyo. Gusto niyo na po bang kunin ang reward ngayon?"],
+];
+const review = "Hi! Salamat sa pagbisita. If you have a minute, we'd love to read your honest review on Google. It helps other people find our shop. Salamat po!";
+const clock = (h: number) => `${h % 12 || 12} ${h < 12 ? "AM" : "PM"}`;
+---
+
+<Page title={g.title} description={g.answer}>
+  <PageTop slim title={g.title} text={g.answer} />
+
+  <section class="tool" data-tool={g.tool}>
+    <div class="wrap">
+      <h2 class="h2">{g.toolTitle}</h2>
+      {g.tool === "stamps" && (
+        <div class="two">
+          <div>
+            <label for="g-visits">Visits a month <output data-a>4</output></label><input id="g-visits" type="range" min="1" max="16" value="4" />
+            <label for="g-stamps">Stamps on the card <output data-b>8</output></label><input id="g-stamps" type="range" min="4" max="12" value="8" />
+          </div>
+          <div class="res" aria-live="polite"><strong data-main>2 months</strong><p data-sub>That feels close enough to keep going.</p></div>
+        </div>
+      )}
+      {g.tool === "reward" && (
+        <div class="two">
+          <div>
+            <label for="g-price">They pay each visit <output data-a>₱140</output></label><input id="g-price" type="range" min="20" max="1000" step="10" value="140" />
+            <label for="g-count">Stamps for a reward <output data-b>10</output></label><input id="g-count" type="range" min="4" max="12" value="10" />
+            <label for="g-cost">The reward costs you <output data-c>₱35</output></label><input id="g-cost" type="range" min="5" max="500" step="5" value="35" />
+          </div>
+          <div class="res" aria-live="polite"><strong data-main>2.5%</strong><p data-sub>₱35 out of ₱1,400 in sales.</p></div>
+        </div>
+      )}
+      {g.tool === "slow" && (
+        <div class="two">
+          <div class="hours" role="group" aria-label="Hours of the day">{Array.from({ length: 12 }, (_, i) => i + 9).map((h) => <button type="button" data-hour={h} aria-pressed={h >= 14 && h < 17 ? "true" : "false"}>{clock(h)}</button>)}</div>
+          <div class="res" aria-live="polite"><strong data-main class="msg">Double stamps from 2 PM to 5 PM today.</strong><p data-sub>Pick the first and the last slow hour. The message writes itself.</p></div>
+        </div>
+      )}
+      {(g.tool === "scripts" || g.tool === "review") && (
+        <div class="lines">
+          {(g.tool === "scripts" ? scripts : [["After a good visit", review]]).map(([l, t]) => <button type="button" data-line={t}><span>{l}</span><b lang="fil">{t}</b><em><Icon name="Copy" size={18} /> <i data-state>Copy</i></em></button>)}
+        </div>
+      )}
+      {g.tool === "rules" && (
+        <div class="two">
+          <ul class="ex"><li>One stamp per drink, up to 3 per visit.</li><li>10 stamps earn 1 free brewed coffee.</li><li>Stamps expire after 12 months without a visit.</li><li>One card per person.</li><li>Not exchangeable for cash.</li></ul>
+          <div><p class="lead">Answer five questions and copy your own version, in English or Taglish.</p><a class="btn" href="/rules/">Open the rules maker <Icon name="ArrowRight" size={18} strokeWidth={2.2} /></a></div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <article class="sec body">
+    <div class="wrap">{g.parts.map((p) => <section><h2 class="h3">{p.h}</h2><div>{p.p.map((x) => <p>{x}</p>)}</div></section>)}</div>
+  </article>
+
+  <a class="next" href={`/guides/${next.slug}/`}><span class="wrap"><span>Next guide</span><b>{next.title}</b><Icon name="ArrowRight" size={40} strokeWidth={2} /></span></a>
+</Page>
+
+<style>
+  .tool { padding-block: clamp(48px, 6vw, 96px); background: var(--color-line-mint); color: var(--color-forest-deep); }
+  .h2 { font-size: clamp(2.1rem, 3.8vw, 3.7rem); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 90px); align-items: center; margin-top: clamp(26px, 3.4vw, 50px); }
+  label { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-weight: 650; font-size: 1.1rem; }
+  output { font: 700 1.6rem/1 var(--font-display); letter-spacing: -.03em; }
+  input { width: 100%; height: 44px; margin-bottom: 18px; accent-color: var(--color-emerald-dark); cursor: pointer; }
+  .res { padding: clamp(26px, 3.2vw, 50px); border-radius: 28px; background: var(--color-forest); color: #DDF3E7; font-size: 1.1rem; }
+  .res strong { display: block; margin-bottom: 14px; font: 700 clamp(3.2rem, 7vw, 6.6rem)/.92 var(--font-display); letter-spacing: -.055em; color: var(--color-lime); }
+  .res .msg { font-size: clamp(1.9rem, 3.3vw, 3.1rem); line-height: 1.02; letter-spacing: -.04em; }
+  .hours { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .hours button { min-height: 62px; border-radius: 14px; background: #fff; font-weight: 650; transition: background-color .2s, color .2s; }
+  .hours [aria-pressed="true"] { background: var(--color-emerald-dark); color: #fff; }
+  .lines { display: grid; gap: 10px; margin-top: clamp(26px, 3.4vw, 50px); }
+  .lines button { display: grid; grid-template-columns: 9.5em 1fr auto; gap: 8px 26px; align-items: center; width: 100%; padding: 20px 24px; border-radius: 20px; background: #fff; text-align: left; transition: transform .4s var(--ease); }
+  .lines button:hover { transform: translateX(6px); }
+  .lines span { font-weight: 650; color: var(--color-emerald); }
+  .lines b { font: 700 clamp(1.2rem, 1.8vw, 1.6rem)/1.22 var(--font-display); letter-spacing: -.02em; }
+  .lines em { display: flex; align-items: center; gap: 7px; min-width: 88px; font-style: normal; font-weight: 650; } .lines i { font-style: normal; }
+  .ex li { padding: 13px 0; border-bottom: 1.5px dashed #065f4659; font-size: 1.15rem; font-weight: 600; }
+  .two .btn { margin-top: 22px; } .lead { color: inherit; }
+  .body section { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px clamp(28px, 5vw, 90px); padding-block: clamp(24px, 3vw, 44px); border-top: 2px solid var(--color-line-mint); }
+  .body p { max-width: 38em; font-size: 1.17rem; line-height: 1.62; color: var(--color-ink-muted); }
+  .next { display: block; background: var(--color-lime); color: var(--color-forest-deep); }
+  .next .wrap { display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; align-items: center; padding-block: clamp(40px, 4.6vw, 72px); font-weight: 650; }
+  .next b { grid-row: 2; font: 700 clamp(1.9rem, 4vw, 3.8rem)/1 var(--font-display); letter-spacing: -.045em; }
+  .next :global(svg) { grid-row: 2; transition: transform .4s var(--ease); } .next:hover :global(svg) { transform: translateX(10px); }
+  .next:focus-visible { outline-offset: -6px; outline-color: var(--color-forest-deep); }
+  @media (width < 900px) { .two, .body section { grid-template-columns: minmax(0, 1fr); } .lines button { grid-template-columns: 1fr auto; } .lines b { grid-column: 1/-1; grid-row: 2; } }
+</style>
+
+<script>
+  import { land } from "../../scripts/touch";
+  const root = document.querySelector<HTMLElement>("[data-tool]")!, kind = root.dataset.tool!;
+  const put = (k: string, v: string) => { const el = root.querySelector<HTMLElement>(`[data-${k}]`)!; if (el.textContent !== v) { el.textContent = v; if (k === "main") land(el, 1.08); } };
+  const num = (id: string) => Number(root.querySelector<HTMLInputElement>(`#g-${id}`)!.value), peso = (n: number) => `₱${n.toLocaleString("en-PH")}`;
+  const stamps = () => {
+    const v = num("visits"), s = num("stamps"), m = s / v, weeks = Math.max(1, Math.round(m * 4.3)), months = Math.round(m * 2) / 2;
+    put("a", String(v)); put("b", String(s));
+    put("main", m < 1.5 ? `${weeks} ${weeks === 1 ? "week" : "weeks"}` : `${months} months`);
+    put("sub", m < 0.75 ? "Quick to fill. Make sure the reward is one you can give this often." : m <= 3 ? "That feels close enough to keep going." : "That is a long wait. Try fewer stamps or a smaller reward.");
+  };
+  const reward = () => {
+    const p = num("price"), n = num("count"), c = num("cost"), pc = Math.round((c / (p * n)) * 1000) / 10;
+    put("a", peso(p)); put("b", String(n)); put("c", peso(c)); put("main", `${pc}%`);
+    put("sub", `${peso(c)} out of ${peso(p * n)} in sales.${pc > 10 ? " That is a lot. Check that it leaves you enough." : ""}`);
+  };
+  if (kind === "stamps" || kind === "reward") { const run = kind === "stamps" ? stamps : reward; root.addEventListener("input", run); run(); }
+  if (kind === "slow") {
+    const all = [...root.querySelectorAll<HTMLButtonElement>("[data-hour]")], clock = (h: number) => `${h % 12 || 12} ${h < 12 ? "AM" : "PM"}`;
+    let first: number | null = null;
+    all.forEach((b) => b.addEventListener("click", () => {
+      const h = Number(b.dataset.hour), from = first === null ? h : Math.min(first, h), to = first === null ? h : Math.max(first, h);
+      first = first === null ? h : null;
+      all.forEach((x) => x.setAttribute("aria-pressed", String(Number(x.dataset.hour) >= from && Number(x.dataset.hour) <= to)));
+      put("main", `Double stamps from ${clock(from)} to ${clock(to + 1)} today.`);
+      put("sub", first !== null ? "Now press the last slow hour." : to - from > 3 ? "That is a long window. Two or three hours feels more special." : "Short and clear. Send it an hour or two before.");
+    }));
+  }
+  root.querySelectorAll<HTMLButtonElement>("[data-line]").forEach((b) => b.addEventListener("click", async () => {
+    const s = b.querySelector<HTMLElement>("[data-state]")!;
+    try { await navigator.clipboard.writeText(b.dataset.line!); s.textContent = "Copied"; land(s, 1.4); } catch { s.textContent = "Can't copy"; }
+    setTimeout(() => { s.textContent = "Copy"; }, 1600);
+  }));
+</script>

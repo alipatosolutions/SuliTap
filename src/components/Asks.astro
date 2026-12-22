@@ -1,0 +1,15 @@
+---
+interface Props { title: string; items: { q: string; a: string }[] }
+const { title, items } = Astro.props;
+---
+<section class="asks sec">
+  <div class="wrap grid">
+    <h2 class="h2" data-split>{title}</h2>
+    <div>{items.map((f, i) => <details open={i === 0}><summary>{f.q}<i></i></summary><p>{f.a}</p></details>)}</div>
+  </div>
+</section>
+<style>
+  .grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 6vw, 110px); align-items: start; }
+  .h2 { font-size: clamp(2.4rem, 4.4vw, 4.2rem); }
+  @media (width < 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>

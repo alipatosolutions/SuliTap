@@ -9,11 +9,13 @@ import Chatbot from "../components/Chatbot.astro";
 interface Props {
   title?: string;
   description?: string;
+  demoHref?: string;
 }
 
 const {
   title = "SuliTap: Digital Stamp Cards for Philippine Shops",
   description = "Digital stamp cards for Philippine cafés, salons, gyms, car washes, water refilling stations and more. Every shop gets its own card design, set up by our team. From ₱299 a month.",
+  demoHref = "#demo",
 } = Astro.props;
 ---
 
@@ -38,7 +40,7 @@ const {
   >
     <a href="#main" class="skip">Skip to content</a>
     <slot />
-    <Chatbot />
+    <Chatbot demoHref={demoHref} />
     <script>
       import "../scripts/motion";
     </script>

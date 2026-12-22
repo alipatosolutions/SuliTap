@@ -1,0 +1,17 @@
+---
+import Layout from "./Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import BookDemo from "../components/BookDemo.astro";
+import Footer from "../components/Footer.astro";
+interface Props { title: string; description: string; book?: boolean }
+const { title, description, book = true } = Astro.props;
+---
+
+<Layout title={`${title} | SuliTap`} description={description} demoHref={book ? "#demo" : "/demo/"}>
+  <Navbar demoHref={book ? "#demo" : "/demo/"} />
+  <main id="main">
+    <slot />
+    {book && <BookDemo />}
+  </main>
+  <Footer />
+</Layout>

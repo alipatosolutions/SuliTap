@@ -1,0 +1,86 @@
+---
+import Page from "../layouts/Page.astro";
+import PageTop from "../components/PageTop.astro";
+import Icon from "../components/Icon.astro";
+const asks = [
+  { id: "earn", q: "What earns a stamp?", a: [["drink", "A drink"], ["visit", "A visit"], ["service", "A service"], ["load", "A load"], ["meal", "A meal"]], on: "drink" },
+  { id: "max", q: "How many stamps in one visit?", a: [["1", "1"], ["2", "Up to 2"], ["3", "Up to 3"]], on: "3" },
+  { id: "goal", q: "How many fill the card?", a: [["5", "5"], ["6", "6"], ["8", "8"], ["10", "10"]], on: "10" },
+  { id: "end", q: "When do stamps expire?", a: [["3", "3 months"], ["6", "6 months"], ["12", "12 months"], ["0", "Never"]], on: "12" },
+];
+---
+
+<Page title="Shop rules maker" description="Write clear stamp card rules for your shop in English or Taglish. Answer five questions and copy the result.">
+  <PageTop slim title="Clear rules. Fewer arguments at the counter." text="Answer five questions. Your stamp card rules write themselves, in English or Taglish." />
+  <section class="maker" data-rules>
+    <div class="wrap grid">
+      <div class="qs">
+        {asks.map((x) => <fieldset data-q={x.id} data-now={x.on}><legend>{x.q}</legend><div>{x.a.map(([v, l]) => <button type="button" data-v={v} aria-pressed={v === x.on ? "true" : "false"}>{l}</button>)}</div></fieldset>)}
+        <div><label for="rule-prize">What is the reward?</label><input id="rule-prize" type="text" maxlength="40" value="free brewed coffee" autocomplete="off" /></div>
+      </div>
+      <div class="out">
+        <div class="top"><h2>Card rules</h2><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="tl" aria-pressed="false">Taglish</button></div></div>
+        <ul data-out aria-live="polite">
+          <li>One stamp per drink, up to 3 per visit.</li><li>10 stamps earn 1 free brewed coffee.</li><li>Stamps expire after 12 months without a visit.</li><li>One card per person.</li><li>Not exchangeable for cash.</li>
+        </ul>
+        <button type="button" class="btn" data-copy><Icon name="Copy" size={18} /> <span data-copy-text>Copy the rules</span></button>
+      </div>
+    </div>
+    <p class="wrap note">What you type stays on this page. This is a starting point, not legal advice. <a href="/guides/stamp-card-rules/">Read why each rule matters</a></p>
+  </section>
+</Page>
+
+<style>
+  .maker { padding-block: clamp(44px, 5.4vw, 88px) var(--section); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 90px); align-items: start; }
+  .qs { display: grid; gap: 28px; }
+  legend, label { display: block; font: 700 clamp(1.3rem, 1.8vw, 1.65rem)/1.15 var(--font-display); letter-spacing: -.03em; }
+  fieldset > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  fieldset button { min-width: 56px; min-height: 48px; padding: 0 1.05em; border-radius: 13px; background: var(--color-paper); box-shadow: inset 0 0 0 1.5px var(--color-line-mint); font-weight: 650; transition: background-color .2s, color .2s; }
+  fieldset [aria-pressed="true"] { background: var(--color-emerald-dark); color: #fff; }
+  input { width: 100%; height: 56px; margin-top: 12px; padding: 0 18px; border: 0; border-radius: 14px; background: var(--color-paper); box-shadow: inset 0 0 0 1.5px var(--color-line-mint); font-size: 1.1rem; font-weight: 600; }
+  .out { position: sticky; top: 108px; padding: clamp(24px, 3vw, 46px); border-radius: 28px; background: var(--color-forest); color: #fff; box-shadow: 0 50px 60px -46px #043f2e; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+  .top h2 { font: 700 clamp(1.8rem, 2.8vw, 2.6rem)/1 var(--font-display); letter-spacing: -.04em; }
+  .lang { display: flex; padding: 4px; border-radius: 13px; background: #ffffff1f; }
+  .lang button { min-height: 44px; padding: 0 .95em; border-radius: 10px; font-weight: 650; }
+  .lang [aria-pressed="true"] { background: #fff; color: var(--color-forest-deep); }
+  ul { min-height: 250px; margin: 24px 0; }
+  .out :global(li) { padding: 12px 0; border-top: 1.5px dashed #ffffff4d; font-size: 1.16rem; line-height: 1.35; font-weight: 550; }
+  .out .btn { --b: var(--color-lime); --f: var(--color-forest-deep); }
+  .out :focus-visible { outline-color: #fff; }
+  .note { margin-top: 44px; color: var(--color-ink-dim); } .note a { display: inline-block; padding-block: 10px; font-weight: 600; color: var(--color-emerald); text-decoration: underline; text-underline-offset: 3px; }
+  @media (width < 900px) { .grid { grid-template-columns: minmax(0, 1fr); } .out { position: static; } ul { min-height: 0; } }
+</style>
+
+<script>
+  import { land } from "../scripts/touch";
+  const root = document.querySelector<HTMLElement>("[data-rules]")!, list = root.querySelector<HTMLElement>("[data-out]")!, prize = root.querySelector<HTMLInputElement>("#rule-prize")!;
+  const now = (id: string) => root.querySelector<HTMLElement>(`[data-q=${id}]`)!.dataset.now!;
+  let lang = "en";
+  const rules = () => {
+    const e = now("earn"), max = now("max"), goal = now("goal"), end = now("end"), what = prize.value.trim() || "free item";
+    if (lang === "en") return [
+      e === "visit" ? "One stamp per visit." : `One stamp per ${e}${max === "1" ? ", one per visit" : `, up to ${max} per visit`}.`,
+      `${goal} stamps earn 1 ${what}.`, end === "0" ? "Stamps do not expire." : `Stamps expire after ${end} months without a visit.`, "One card per person.", "Not exchangeable for cash."];
+    return [
+      e === "visit" ? "Isang stamp kada visit." : `Isang stamp kada ${e}, ${max === "1" ? "isa lang" : `hanggang ${max}`} kada visit.`,
+      `${goal} stamps, may 1 ${what} ka.`, end === "0" ? "Hindi nag-e-expire ang stamps." : `Mag-e-expire ang stamps kapag ${end} months walang visit.`, "Isang card kada tao.", "Hindi puwedeng ipalit sa cash."];
+  };
+  const render = () => {
+    // One stamp per visit leaves nothing to limit.
+    root.querySelector<HTMLElement>("[data-q=max]")!.hidden = now("earn") === "visit";
+    const next = rules();
+    [...list.children].forEach((li, i) => { if (li.textContent !== next[i]) { li.textContent = next[i]; land(li, 1.04); } });
+    list.lang = lang === "tl" ? "fil" : "en";
+  };
+  const choose = (b: HTMLElement, group: Element) => group.querySelectorAll("button").forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+  root.querySelectorAll<HTMLElement>("[data-q]").forEach((f) => f.querySelectorAll<HTMLButtonElement>("button").forEach((b) => b.addEventListener("click", () => { f.dataset.now = b.dataset.v; choose(b, f); render(); })));
+  root.querySelectorAll<HTMLButtonElement>("[data-lang]").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang!; choose(b, b.parentElement!); render(); }));
+  prize.addEventListener("input", render);
+  const label = root.querySelector<HTMLElement>("[data-copy-text]")!;
+  root.querySelector("[data-copy]")!.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(rules().join("\n")); label.textContent = "Copied"; } catch { label.textContent = "Select the text to copy it"; }
+    setTimeout(() => { label.textContent = "Copy the rules"; }, 1800);
+  });
+</script>

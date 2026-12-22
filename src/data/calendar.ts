@@ -1,0 +1,15 @@
+/** Event ideas for each month. Icon, shape, goal and ink must exist in stamps.ts, so the stamp maker can open them. */
+export const months = [
+  { month: "January", name: "New Year, New Card", rule: "One stamp each visit", goal: 5, reward: "Free upgrade", icon: "Star", shape: "seal", ink: "green", why: "People are quiet with money after the holidays. A short card gives them a small win." },
+  { month: "February", name: "Two for Valentine's", rule: "Bring someone, and you both get a stamp", goal: 6, reward: "Free treat for two", icon: "Heart", shape: "flower", ink: "berry", why: "It fills a table, and the second person starts a card too." },
+  { month: "March", name: "Graduation Treat", rule: "One stamp for each group visit", goal: 5, reward: "Free treat for four", icon: "Star", shape: "ticket", ink: "navy", why: "Families celebrate together. Give them a reason to do it at your place." },
+  { month: "April", name: "Summer Coolers", rule: "One stamp per cold drink", goal: 8, reward: "Free large cooler", icon: "CupSoda", shape: "circle", ink: "navy", why: "The hottest month, and the easiest time to sell something cold." },
+  { month: "May", name: "Fiesta Month", rule: "Double stamps on your town's fiesta", goal: 10, reward: "Free sharing plate", icon: "Pizza", shape: "flower", ink: "coffee", why: "Visitors come home for the fiesta. Your regulars will bring them." },
+  { month: "June", name: "Rainy Days", rule: "An extra stamp whenever it rains", goal: 8, reward: "Free warm drink", icon: "Coffee", shape: "hexagon", ink: "green", why: "Rain empties the street. A stamp is a good reason to stop by anyway." },
+  { month: "July", name: "Midyear Thank You", rule: "One stamp each visit", goal: 6, reward: "Free add-on", icon: "Heart", shape: "square", ink: "cream", why: "No big holiday this month, so your card can be the event." },
+  { month: "August", name: "Buwan ng Wika", rule: "Order in Filipino to get a stamp", goal: 5, reward: "Free kakanin", icon: "Croissant", shape: "seal", ink: "coffee", why: "Fun at the counter, and people love to post about it." },
+  { month: "September", name: "Hello, Ber Months", rule: "One stamp each visit", goal: 10, reward: "Free holiday drink", icon: "Coffee", shape: "circle", ink: "green", why: "Christmas starts early here. Ten visits take them to the holidays." },
+  { month: "October", name: "Halloween Nights", rule: "Any order after 5 PM", goal: 5, reward: "Free ube latte", icon: "Flower2", shape: "hexagon", ink: "coffee", why: "Brings people in during the slower evening hours." },
+  { month: "November", name: "Payday Weekends", rule: "An extra stamp on the 15th and the 30th", goal: 8, reward: "Free upsize", icon: "CupSoda", shape: "ticket", ink: "navy", why: "Be the first place they think of when the pay comes in." },
+  { month: "December", name: "Christmas Mornings", rule: "Any morning visit", goal: 5, reward: "Free bibingka", icon: "Star", shape: "seal", ink: "berry", why: "After Simbang Gabi, people are awake, together and hungry." },
+];

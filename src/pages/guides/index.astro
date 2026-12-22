@@ -1,0 +1,40 @@
+---
+import Page from "../../layouts/Page.astro";
+import PageTop from "../../components/PageTop.astro";
+import Icon from "../../components/Icon.astro";
+import { guides } from "../../data/guides";
+---
+
+<Page title="Guides for shop owners" description="Short guides for shop owners in the Philippines: how many stamps to ask for, what rewards cost, slow afternoons, counter scripts, Google reviews and card rules.">
+  <PageTop slim title="Short guides for busy owners." text="Three minutes each, with something to try in every one. Written for shops in the Philippines." />
+  <section class="list">
+    <div class="wrap">
+      {guides.map((g) => (
+        <a href={`/guides/${g.slug}/`}><span class="ic"><Icon name={g.icon} size={36} strokeWidth={1.7} /></span><span class="t"><b>{g.title}</b>{g.short}</span><Icon name="ArrowRight" size={26} strokeWidth={2} class="go" /></a>
+      ))}
+    </div>
+  </section>
+  <section class="more">
+    <div class="wrap">
+      <a href="/calendar/"><b>Promo calendar</b>An event idea for every month of the year.</a>
+      <a href="/rules/"><b>Shop rules maker</b>Answer five questions and copy your card rules.</a>
+      <a href="/help/"><b>Help and setup</b>From the first call to the first stamp.</a>
+    </div>
+  </section>
+</Page>
+
+<style>
+  .list { padding-block: clamp(24px, 3vw, 48px) var(--section); }
+  .list a { display: grid; grid-template-columns: auto 1fr auto; gap: clamp(18px, 3vw, 44px); align-items: center; padding: clamp(18px, 2vw, 28px) 0; border-bottom: 2px solid var(--color-line-mint); }
+  .ic { display: grid; place-items: center; width: clamp(64px, 6.6vw, 92px); aspect-ratio: 1; border-radius: 26%; background: var(--color-line-mint); color: var(--color-emerald-dark); transition: transform .45s cubic-bezier(.3, 1.6, .5, 1), background-color .25s, color .25s; }
+  .t { color: var(--color-ink-muted); font-size: 1.1rem; }
+  .t b { display: block; margin-bottom: 4px; font: 700 clamp(1.5rem, 3vw, 2.8rem)/1.04 var(--font-display); letter-spacing: -.04em; color: var(--color-ink); }
+  .list :global(.go) { color: var(--color-emerald); transition: transform .4s var(--ease); }
+  @media (hover: hover) { .list a:hover .ic { transform: rotate(-9deg) scale(1.08); background: var(--color-emerald-dark); color: #fff; } .list a:hover :global(.go) { transform: translateX(8px); } }
+  .more { background: var(--color-forest-deep); color: #CCEAD9; padding-block: clamp(48px, 5.6vw, 88px); }
+  .more .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px clamp(28px, 4vw, 64px); }
+  .more b { display: block; margin-bottom: 4px; font: 700 clamp(1.5rem, 2.1vw, 2rem)/1.1 var(--font-display); letter-spacing: -.03em; color: #fff; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 5px; transition: text-decoration-color .25s; }
+  .more a:hover b { text-decoration-color: var(--color-lime); }
+  .more :focus-visible { outline-color: #fff; }
+  @media (width < 760px) { .more .wrap { grid-template-columns: minmax(0, 1fr); } .list a { grid-template-columns: auto 1fr; } .list :global(.go) { display: none; } }
+</style>

@@ -128,6 +128,7 @@ const shape = shapes.find((s) => s.id === first.shape)!;
 <script>
   import gsap from "gsap";
   import { inks, presets } from "../data/stamps";
+  import { months } from "../data/calendar";
   import { carry, inkOn } from "../scripts/touch";
 
   const root = document.querySelector<HTMLElement>("[data-maker]")!;
@@ -216,11 +217,13 @@ const shape = shapes.find((s) => s.id === first.shape)!;
   all("[data-goal]").forEach((b) => b.addEventListener("click", () => { ownDesign(); setGoal(Number(b.dataset.goal)); }));
   all("[data-ink]").forEach((b) => b.addEventListener("click", () => { ownDesign(); setInk(Number(b.dataset.ink)); }));
   [nameIn, rewardIn].forEach((i) => i.addEventListener("input", () => { ownDesign(); setText(); }));
-  all("[data-preset]").forEach((b) => b.addEventListener("click", () => {
-    const p = presets[Number(b.dataset.preset)];
-    press("preset", b.dataset.preset!);
+  const load = (p: { name: string; reward: string; goal: number; ink: string; shape: string; icon: string }) => {
     nameIn.value = p.name; rewardIn.value = p.reward; have = 2;
     setText(); setGoal(p.goal); setInk(inks.findIndex((c) => c.id === p.ink)); setShape(p.shape); setIcon(p.icon);
-  }));
+  };
+  all("[data-preset]").forEach((b) => b.addEventListener("click", () => { press("preset", b.dataset.preset!); load(presets[Number(b.dataset.preset)]); }));
   render();
+  // The promo calendar opens this maker with one of its events, as in /?event=12#make-a-stamp.
+  const event = months[Number(new URLSearchParams(location.search).get("event")) - 1];
+  if (event) { ownDesign(); load(event); }
 </script>

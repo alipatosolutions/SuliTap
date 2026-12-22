@@ -1,0 +1,140 @@
+---
+import Page from "../../layouts/Page.astro";
+import PageTop from "../../components/PageTop.astro";
+import StampPlay from "../../components/StampPlay.astro";
+import Asks from "../../components/Asks.astro";
+import Icon from "../../components/Icon.astro";
+import { shopTypes, type ShopType } from "../../data/shopTypes";
+import { cards } from "../../data/cards";
+import { menus } from "../../data/menus";
+export const getStaticPaths = () => shopTypes.map((s) => ({ params: { shop: s.slug }, props: { s } }));
+const { s } = Astro.props as { s: ShopType };
+const card = cards.find((c) => c.id === s.id)!, menu = menus.find((m) => m.shop === s.id)!;
+---
+
+<Page title={`${card.type} stamp cards`} description={s.seo}>
+  <PageTop title={s.title} text={s.text}>
+    <a slot="actions" class="btn" href="#demo">Design my card <Icon name="ArrowRight" size={18} strokeWidth={2.2} /></a>
+    <div class="hold" data-tilt><img src={`/app-preview/card-${s.id}.webp`} width="1148" height="700" alt={`${card.name} stamp card, ${card.material.toLowerCase()}`} /><i class="glint"></i></div>
+  </PageTop>
+
+  <section class="press">
+    <div class="wrap two">
+      <div>
+        <h2 class="h2" data-split>{s.press}</h2>
+        <p class="lead">Press the next stamp and see what your customer sees.</p>
+      </div>
+      <StampPlay id={s.id} />
+    </div>
+  </section>
+
+  <section class="sec day">
+    <div class="wrap">
+      <h2 class="h2" data-split>{s.dayTitle}</h2>
+      <ol>{s.day.map((d) => <li data-reveal><b>{d.when}</b><div><h3 class="h3">{d.what}</h3><p>{d.text}</p></div></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="sec gifts">
+    <div class="wrap">
+      <h2 class="h2" data-split>Rewards worth coming back for</h2>
+      <div class="row">
+        {s.rewards.map((r) => (
+          <article data-gift>
+            <p class="dots" aria-hidden="true">{Array.from({ length: r.stamps }, () => <i></i>)}</p>
+            <h3 class="h3">{r.prize}</h3><p>{r.why}</p><p class="n">{r.stamps} stamps</p>
+          </article>
+        ))}
+      </div>
+      <div class="event" data-reveal>
+        <span><Icon name={s.event.icon} size={44} strokeWidth={1.8} /></span>
+        <div><h3 class="h3">{s.event.name}</h3><p>{s.event.rule}. {s.event.stamps} stamps, {s.event.reward.toLowerCase()}.</p></div>
+        <a href="/calendar/">More event ideas <Icon name="ArrowRight" size={18} strokeWidth={2.2} /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec shelf">
+    <div class="wrap two">
+      <div class="menu" data-reveal>
+        <div class="bar"><img src={`/app-preview/thumb-${s.id}.webp`} width="180" height="110" alt="" loading="lazy" /><p><b>{card.name}</b>{menu.word}</p></div>
+        {menu.sections.map((x) => <><h3>{x.name}</h3><ul>{x.items.map((i) => <li><p><b>{i.name}</b>{i.note}</p><span>{i.price}</span></li>)}</ul></>)}
+      </div>
+      <div>
+        <h2 class="h2" data-split>{s.menuTitle}</h2>
+        <p class="lead">Every SuliTap shop gets its own page. Change a price on your phone and customers see it.</p>
+        <div class="note" data-reveal><img src={`/app-preview/thumb-${s.id}.webp`} width="90" height="55" alt="" loading="lazy" /><p><b>{card.name}</b><span>{s.alert}</span></p></div>
+        <p class="hint">Sent as a phone alert to customers who allow it, and always shown on their card.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="say">
+    <div class="wrap"><h2>What your cashier says</h2><blockquote lang="fil">{s.say}</blockquote></div>
+  </section>
+
+  <section class="sec cost">
+    <div class="wrap two">
+      <h2 class="h2" data-split>14 days free. Then from ₱299 a month.</h2>
+      <div><p class="lead">We design the card, add your {menu.word.toLowerCase()}, prepare your counter QR and train your staff. No setup fee, and no credit card to start.</p><a class="btn" href="/#pricing">See both plans</a></div>
+    </div>
+  </section>
+
+  <Asks title="Good questions" items={s.asks} />
+</Page>
+
+<style>
+  .hold { position: relative; border-radius: 4%/6.5%; }
+  .hold img { width: 100%; height: auto; border-radius: 4%/6.5%; box-shadow: 0 50px 70px -40px #000c; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 110px); align-items: center; }
+  .h2 { font-size: clamp(2.5rem, 4.8vw, 4.6rem); }
+  .lead { margin-top: 18px; color: inherit; }
+  .press { padding-block: clamp(64px, 8vw, 128px); background: var(--color-line-mint); color: var(--color-forest-deep); }
+  .day ol { margin-top: clamp(30px, 4vw, 60px); }
+  .day li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 8px 32px; padding: clamp(22px, 2.6vw, 36px) 0; border-top: 2px solid var(--color-line-mint); }
+  .day li > b { font: 700 clamp(1.7rem, 3vw, 2.8rem)/1 var(--font-display); letter-spacing: -.04em; color: var(--color-emerald); }
+  .day p { margin-top: 6px; max-width: 34em; font-size: 1.1rem; color: var(--color-ink-muted); }
+  .gifts { background: var(--color-forest-deep); color: #F0FDF4; }
+  .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 64px); margin-top: clamp(34px, 4.4vw, 64px); }
+  .row article { display: flex; flex-direction: column; gap: 8px; }
+  .dots { display: grid; grid-template-columns: repeat(5, 30px); align-content: end; gap: 7px; min-height: 67px; margin-bottom: 12px; }
+  .dots i { aspect-ratio: 1; border-radius: 26%; background: var(--color-lime); }
+  .row p:not(.dots) { color: #CCEAD9; }
+  .n { font-weight: 650; }
+  .event { display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; margin-top: clamp(40px, 5vw, 76px); padding: clamp(20px, 2.4vw, 34px); border-radius: 26px; background: var(--color-lime); color: var(--color-forest-deep); }
+  .event > span { display: grid; place-items: center; width: 88px; aspect-ratio: 1; border-radius: 26%; background: var(--color-forest); color: #fff; transform: rotate(-6deg); }
+  .event a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+  .event :focus-visible { outline-color: var(--color-forest-deep); }
+  .menu { max-width: 440px; width: 100%; justify-self: center; padding: 20px 22px 24px; border-radius: 34px; background: #fff; box-shadow: 0 0 0 8px var(--color-forest-deep), 0 50px 60px -40px #043f2ecc; }
+  .bar { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; }
+  .bar img { width: 74px; height: auto; border-radius: 8px; }
+  .bar b, .menu li b { display: block; }
+  .bar b { font: 700 1.3rem/1.15 var(--font-display); letter-spacing: -.02em; }
+  .menu h3 { margin-top: 12px; font-weight: 700; color: var(--color-emerald); }
+  .menu li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--color-line); font-size: .96rem; line-height: 1.35; color: var(--color-ink-muted); }
+  .menu li b, .menu li span { color: var(--color-ink); font-weight: 650; }
+  .shelf { background: var(--color-paper); }
+  .note { display: flex; align-items: center; gap: 14px; margin-top: 34px; max-width: 460px; padding: 16px 18px; border-radius: 20px; background: #fff; box-shadow: 0 24px 40px -28px #043f2ecc, 0 0 0 1px var(--color-line); }
+  .note img { width: 58px; height: auto; border-radius: 7px; }
+  .note b, .note span { display: block; line-height: 1.35; }
+  .hint { margin-top: 14px; max-width: 30em; color: var(--color-ink-muted); }
+  .say { padding-block: clamp(64px, 8vw, 128px); background: var(--color-emerald-dark); color: #fff; }
+  .say h2 { font-weight: 650; font-size: 1.15rem; color: #DDF3E7; }
+  blockquote { margin-top: 14px; max-width: 18em; font: 700 clamp(2rem, 4.8vw, 4.4rem)/1.04 var(--font-display); letter-spacing: -.04em; text-wrap: balance; }
+  .cost { padding-bottom: 0; }
+  .cost .btn { margin-top: 26px; }
+  @media (width < 900px) {
+    .two, .row { grid-template-columns: minmax(0, 1fr); }
+    .day li { grid-template-columns: minmax(0, 1fr); }
+    .shelf .two > :last-child { order: -1; }
+    .event { grid-template-columns: auto 1fr; } .event a { grid-column: 1/-1; }
+    .event > span { width: 68px; }
+    .dots { min-height: 0; }
+  }
+</style>
+
+<script>
+  import { tilt, peek, hop } from "../../scripts/touch";
+  document.querySelectorAll<HTMLElement>("[data-tilt]").forEach((el) => tilt(el.closest<HTMLElement>("header")!, el, 12));
+  document.querySelectorAll<HTMLElement>("[data-gift]").forEach((g) => peek(g, () => hop(g.querySelectorAll(".dots i"), 45, 8)));
+</script>

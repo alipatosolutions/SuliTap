@@ -1,0 +1,84 @@
+---
+import Page from "../layouts/Page.astro";
+import PageTop from "../components/PageTop.astro";
+import Icon from "../components/Icon.astro";
+import { cards, seasons } from "../data/cards";
+import { shopPages } from "../data/site";
+const kinds: Record<string, string> = { kapihan: "food", perlas: "food", panaderia: "food", gupit: "service", linis: "service", ganda: "service" };
+const order = ["kapihan", "perlas", "gupit", "ganda", "panaderia", "linis"];
+const wall = [
+  ...order.map((id) => { const c = cards.find((x) => x.id === id)!; return { id, kind: kinds[id], name: c.name, about: `${c.type}, ${c.material.toLowerCase()}`, art: `card-${id}`, back: `back-${id}`, ink: "", stamps: c.goal, reward: c.reward, href: `/for/${shopPages.find((p) => p.id === id)!.slug}/` }; }),
+  ...seasons.slice(1).map((s) => ({ id: s.id, kind: "season", name: s.name, about: `Kapihan Nene, ${s.when}`, art: s.art, back: "", ink: s.ink, stamps: s.stamps, reward: s.reward, href: "/calendar/" })),
+];
+---
+
+<Page title="Card gallery" description="Digital stamp cards designed for cafés, milk tea shops, barbershops, bakeries, laundry shops and nail studios. Yours is designed around your own shop.">
+  <PageTop slim title="Find a card that feels like your shop." text="Every SuliTap card is designed for one business. Yours starts with your own logo, colors and story." />
+
+  <section class="wall">
+    <div class="wrap">
+      <div class="picks" role="group" aria-label="Kind of card">
+        {[["all", "All cards"], ["food", "Food and drinks"], ["service", "Services"], ["season", "Seasonal"]].map(([k, l], i) => <button type="button" data-kind={k} aria-pressed={i === 0 ? "true" : "false"}>{l}</button>)}
+      </div>
+      <p class="sr-only" aria-live="polite" data-count></p>
+      <div class="grid" data-grid>
+        {wall.map((c, i) => (
+          <article data-card={c.kind} class:list={[i === 0 && "big"]}>
+            <button type="button" class="flip" aria-pressed="false" aria-label={`Flip the ${c.name} card`}>
+              <span class="turn">
+                <span class="face"><img src={`/app-preview/${c.art}.webp`} width="1148" height="700" alt="" loading={i < 3 ? "eager" : "lazy"} />{c.kind === "season" && <span class="over" style={{ color: c.ink }}><b>{c.name}</b>Kapihan Nene</span>}</span>
+                <span class="face rear">{c.back ? <img src={`/app-preview/${c.back}.webp`} width="1148" height="700" alt="" loading="lazy" /> : <span class="prize"><b>{c.reward}</b>{c.stamps} stamps</span>}</span>
+              </span>
+            </button>
+            <div class="info"><div><h2 class="h3">{c.name}</h2><p>{c.about}</p><p>{c.stamps} stamps, {c.reward.toLowerCase()}</p></div><a href={c.href}>{c.kind === "season" ? "See event ideas" : "See this shop"} <Icon name="ArrowRight" size={17} strokeWidth={2.2} /></a></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="own">
+    <div class="wrap in"><h2 class="h2" data-split>Don't see your kind of shop? We draw yours from scratch.</h2><a class="btn" href="#demo">Design one with us <Icon name="ArrowRight" size={18} strokeWidth={2.2} /></a></div>
+  </section>
+</Page>
+
+<style>
+  .wall { padding-block: clamp(34px, 4vw, 60px) var(--section); }
+  .picks { display: flex; flex-wrap: wrap; gap: 8px; }
+  .picks button { min-height: 48px; padding: 0 1.15em; border-radius: 13px; background: var(--color-paper); box-shadow: inset 0 0 0 1.5px var(--color-line-mint); font-weight: 650; transition: background-color .25s, color .25s; }
+  .picks [aria-pressed="true"] { background: var(--color-emerald-dark); color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(36px, 4vw, 60px) clamp(20px, 2.6vw, 40px); margin-top: clamp(28px, 3.4vw, 48px); align-items: start; }
+  .big { grid-column: span 2; grid-row: span 2; }
+  .flip { display: block; width: 100%; perspective: 1400px; border-radius: 4%/6.5%; }
+  .turn { position: relative; display: block; aspect-ratio: 1.64; transform-style: preserve-3d; transition: transform .8s var(--ease); }
+  .face { position: absolute; inset: 0; overflow: hidden; border-radius: 4%/6.5%; backface-visibility: hidden; box-shadow: 0 30px 40px -28px #043f2ecc; container-type: inline-size; }
+  .face img { width: 100%; height: 100%; object-fit: cover; }
+  .rear, [aria-pressed="true"] > .turn { transform: rotateY(180deg); }
+  @media (hover: hover) { .flip:hover > .turn { transform: rotateY(-13deg) rotateX(5deg); } .flip[aria-pressed="true"]:hover > .turn { transform: rotateY(167deg) rotateX(5deg); } }
+  .over { position: absolute; left: 6%; top: 8%; max-width: 56%; text-align: left; font-size: 4.4cqw; font-weight: 650; line-height: 1.3; }
+  .over b, .prize b { display: block; font: 700 10cqw/.95 var(--font-display); letter-spacing: -.045em; margin-bottom: 3cqw; }
+  .prize { display: grid; place-content: center; height: 100%; padding: 8%; background: var(--color-forest); color: #fff; font-weight: 650; }
+  .prize b { color: var(--color-lime); }
+  .info { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; margin-top: 20px; }
+  .info p { color: var(--color-ink-muted); line-height: 1.45; }
+  .info a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-weight: 650; color: var(--color-emerald); text-decoration: underline; text-underline-offset: 4px; }
+  .own { padding-block: clamp(64px, 7vw, 110px); background: var(--color-lime); color: var(--color-forest-deep); }
+  .own .in { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 28px; }
+  .own .h2 { max-width: 13em; font-size: clamp(2.4rem, 4.8vw, 4.6rem); }
+  @media (width < 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .big { grid-row: auto; } }
+  @media (width < 560px) { .grid { grid-template-columns: minmax(0, 1fr); } .big { grid-column: auto; } }
+</style>
+
+<script>
+  import { still } from "../scripts/touch";
+  const all = [...document.querySelectorAll<HTMLElement>("[data-card]")], picks = [...document.querySelectorAll<HTMLButtonElement>(".picks [data-kind]")];
+  document.querySelectorAll<HTMLButtonElement>(".flip").forEach((b) => b.addEventListener("click", () => b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"))));
+  picks.forEach((p) => p.addEventListener("click", () => {
+    picks.forEach((o) => o.setAttribute("aria-pressed", String(o === p)));
+    const shown = all.filter((c) => { c.hidden = p.dataset.kind !== "all" && c.dataset.card !== p.dataset.kind; c.classList.remove("big"); return !c.hidden; });
+    shown[0].classList.add("big");
+    document.querySelector("[data-count]")!.textContent = `${shown.length} cards`;
+    // The cards are dealt again.
+    if (!still) shown.forEach((c, i) => c.animate([{ transform: "translateY(50px) rotate(5deg) scale(.9)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 520, delay: i * 45, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" }));
+  }));
+</script>

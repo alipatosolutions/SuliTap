@@ -1,0 +1,34 @@
+---
+interface Props { title: string; text: string; slim?: boolean }
+const { title, text, slim = false } = Astro.props;
+const side = Astro.slots.has("default");
+---
+
+<header id="top" class:list={["ptop", side && "has-side", slim && "slim"]}>
+  <div class="wrap in">
+    <div class="say">
+      <h1>{title}</h1>
+      <p>{text}</p>
+      <slot name="actions" />
+    </div>
+    {side && <div class="side"><slot /></div>}
+  </div>
+</header>
+
+<style>
+  .ptop { background: var(--t-bg); color: #fff; padding: calc(76px + clamp(44px, 6vw, 96px)) 0 clamp(52px, 6.4vw, 104px); overflow: clip; }
+  h1 { font: 700 clamp(2.9rem, 6.6vw, 6.4rem)/.94 var(--font-display); letter-spacing: -.05em; text-wrap: balance; max-width: 11em; }
+  .say > p { margin-top: 22px; max-width: 32em; font-size: clamp(1.1rem, 1.4vw, 1.32rem); line-height: 1.5; color: #DDF3E7; text-wrap: pretty; }
+  .has-side .in { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(36px, 5vw, 90px); align-items: center; }
+  .has-side h1 { font-size: clamp(2.8rem, 5.2vw, 5.2rem); }
+  .slim { padding-bottom: clamp(40px, 4.5vw, 68px); }
+  .ptop :global(.btn) { --b: var(--color-lime); --f: var(--color-forest-deep); margin-top: 28px; }
+  .ptop :focus-visible { outline-color: #fff; }
+  @media (prefers-reduced-motion: no-preference) {
+    .say > * { animation: up .8s var(--ease) backwards; }
+    .say > :nth-child(2) { animation-delay: .08s; } .say > :nth-child(n+3) { animation-delay: .16s; }
+    .side { animation: up 1s .12s var(--ease) backwards; }
+  }
+  @keyframes up { from { transform: translateY(30px); opacity: .01; } }
+  @media (width < 900px) { .has-side .in { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,46 @@
+---
+import PageTop from "./PageTop.astro";
+import { legal } from "../data/legal";
+import { draftPages } from "../data/site";
+interface Props { slug: string }
+const { slug } = Astro.props, d = legal[slug];
+const id = (h: string) => h.toLowerCase().replace(/[^a-z]+/g, "-");
+---
+<PageTop slim title={d.title} text={d.text} />
+<div class="legal">
+  <div class="wrap grid">
+    <aside>
+      <nav aria-label="Legal pages" class="tabs">{draftPages.filter((p) => p.slug !== "stories").map((p) => <a href={`/${p.slug}/`} aria-current={p.slug === slug ? "page" : undefined}>{p.label}</a>)}</nav>
+      <nav aria-label="On this page" class="toc">{d.parts.map((p) => <a href={`#${id(p.h)}`}>{p.h}</a>)}</nav>
+    </aside>
+    <div class="text">
+      <p class="date">Last updated {d.updated}</p>
+      <div class="short"><h2 class="h3">Sa madaling salita</h2><p lang="fil">{d.short}</p></div>
+      {d.parts.map((p) => (
+        <section id={id(p.h)}>
+          <h2 class="h3">{p.h}</h2><p class="one">{p.one}</p>{p.p.map((x) => <p>{x}</p>)}
+          {p.table && <dl>{p.table.map(([a, b, c]) => <div><dt>{a}</dt><dd>{b}.</dd><dd>{c}.</dd></div>)}</dl>}
+        </section>
+      ))}
+    </div>
+  </div>
+</div>
+<style>
+  .legal { padding-block: clamp(40px, 5vw, 80px) var(--section); }
+  .grid { display: grid; grid-template-columns: 270px minmax(0, 46rem); gap: clamp(36px, 7vw, 130px); align-items: start; }
+  aside { position: sticky; top: 104px; }
+  aside a { display: flex; align-items: center; min-height: 44px; }
+  .tabs a { padding: 0 16px; border-radius: 12px; font-weight: 650; } .tabs a:hover { background: var(--color-paper); }
+  .tabs [aria-current] { background: var(--color-line-mint); color: var(--color-forest-deep); }
+  .toc { margin-top: 18px; padding: 12px 16px 0; border-top: 1px solid var(--color-line); } .toc a { min-height: 32px; font-size: .97rem; color: var(--color-ink-muted); } .toc a:hover { color: var(--color-emerald); text-decoration: underline; }
+  .date { color: var(--color-ink-dim); }
+  .short { margin-top: 18px; padding: clamp(22px, 2.6vw, 34px); border-radius: 24px; background: var(--color-line-mint); color: var(--color-forest-deep); }
+  .short p { margin-top: 8px; font-size: 1.12rem; }
+  section { padding-top: 44px; scroll-margin-top: 66px; }
+  section p { margin-top: 10px; font-size: 1.08rem; line-height: 1.65; color: var(--color-ink-muted); }
+  section .one { font-weight: 650; color: var(--color-ink); }
+  dl { margin-top: 18px; border-top: 1px solid var(--color-line); } dl div { display: grid; grid-template-columns: 9.5em 1fr 10.5em; gap: 4px 22px; padding: 14px 0; border-bottom: 1px solid var(--color-line); line-height: 1.5; }
+  dt { font-weight: 650; } dd { color: var(--color-ink-muted); }
+  @media (pointer: coarse) { .toc a { min-height: 44px; } }
+  @media (width < 900px) { .grid { grid-template-columns: minmax(0, 1fr); } aside { position: static; } .toc { display: none; } .tabs { display: flex; flex-wrap: wrap; gap: 4px; } dl div { grid-template-columns: minmax(0, 1fr); } }
+</style>

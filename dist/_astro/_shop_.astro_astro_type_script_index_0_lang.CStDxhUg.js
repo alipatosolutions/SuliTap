@@ -1,0 +1,1 @@
+import{l as e,r as t,s as n}from"./touch.CoxN1pcV.js";document.querySelectorAll(`[data-tilt]`).forEach(t=>e(t.closest(`header`),t,12)),document.querySelectorAll(`[data-gift]`).forEach(e=>n(e,()=>t(e.querySelectorAll(`.dots i`),45,8)));

@@ -2,31 +2,46 @@
 import Icon from "./Icon.astro";
 import SuliTapLogo from "./SuliTapLogo.astro";
 import TrialSticker from "./TrialSticker.astro";
+import { shopPages } from "../data/site";
+
+interface Props { demoHref?: string }
+const { demoHref = "#demo" } = Astro.props;
+const here = Astro.url.pathname.replace(/\/?$/, "/"), home = here === "/" ? "" : "/";
+const at = (href: string) => (href === here || (href === "/guides/" && here.startsWith(href)) ? "page" : undefined);
 
 const links = [
-  { href: "#how-it-works", label: "How it works" },
-  { href: "#cards", label: "Cards" },
-  { href: "#seasons", label: "Seasons" },
-  { href: "#app-screens", label: "The app" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#faq", label: "FAQ" },
+  { href: `${home}#how-it-works`, label: "How it works" },
+  { href: "/cards/", label: "Cards" },
+  { href: "/guides/", label: "Guides" },
+  { href: `${home}#pricing`, label: "Pricing" },
+  { href: `${home}#faq`, label: "FAQ" },
 ];
 ---
 
 <nav id="site-nav" aria-label="Main">
   <div class="bar">
-    <a href="#" class="brand"><SuliTapLogo size={32} color="currentColor" /> SuliTap</a>
+    <a href={home || "#"} class="brand"><SuliTapLogo size={32} color="currentColor" /> SuliTap</a>
     <div id="nav-pill-group" class="links" data-flip-group>
       <span data-flip-indicator="underline" aria-hidden="true"></span>
-      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      {links.map((l, i) => <>
+        <a href={l.href} aria-current={at(l.href)}>{l.label}</a>
+        {i === 1 && (
+          <details class="shops" name="site-menu">
+            <summary class:list={[here.startsWith("/for/") && "is-here"]}>For your shop <Icon name="ChevronDown" size={17} strokeWidth={2.4} /></summary>
+            <div class="drop">{shopPages.map((s) => <a href={`/for/${s.slug}/`} aria-current={at(`/for/${s.slug}/`)}><img src={`/app-preview/thumb-${s.id}.webp`} width="90" height="55" alt="" loading="lazy" />{s.label}</a>)}</div>
+          </details>
+        )}
+      </>)}
     </div>
-    <a href="#demo" class="btn btn-sm cta">Book a demo<TrialSticker /></a>
+    <a href={demoHref} class="btn btn-sm cta">Book a demo<TrialSticker /></a>
     <button id="mobile-menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><i></i><i></i></button>
   </div>
   <div id="mobile-menu" data-lenis-prevent inert>
     <div>
       {links.map((l) => <a href={l.href}>{l.label}<Icon name="ArrowRight" size={22} /></a>)}
-      <a href="#demo" class="btn">Book a demo, 14 days free</a>
+      <p>For your shop</p>
+      <div class="mini">{shopPages.map((s) => <a href={`/for/${s.slug}/`}><img src={`/app-preview/thumb-${s.id}.webp`} width="90" height="55" alt="" loading="lazy" />{s.label}</a>)}</div>
+      <a href={demoHref} class="btn">Book a demo, 14 days free</a>
     </div>
   </div>
 </nav>
@@ -39,6 +54,20 @@ const links = [
   .brand:hover :global(svg) { rotate: 180deg; }
   .links { position: relative; display: flex; gap: 4px; font-weight: 600; font-size: 1rem; }
   .links a { padding: 10px 13px; }
+  .links > [aria-current="page"], .is-here { text-decoration: underline; text-decoration-thickness: 2.5px; text-underline-offset: 8px; }
+  .shops { position: relative; }
+  summary { display: flex; align-items: center; gap: 5px; padding: 10px 13px; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary :global(svg) { transition: transform .35s var(--ease); }
+  [open] > summary :global(svg) { transform: rotate(180deg); }
+  .drop { position: absolute; left: -120px; top: calc(100% + 12px); display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: 440px; padding: 12px; border-radius: 20px; background: #fff; color: var(--color-ink); box-shadow: 0 24px 50px -18px #043f2e80, 0 0 0 1px var(--color-line); }
+  .drop a, .mini a { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 10px; border-radius: 12px; transition: background-color .2s; }
+  .drop img, .mini img { width: 56px; height: auto; border-radius: 6px; transition: transform .35s var(--ease); }
+  .drop a:hover { background: var(--color-paper); }
+  .drop a:hover img { transform: rotate(-5deg) scale(1.08); }
+  .drop [aria-current="page"] { background: var(--color-line-mint); }
+  @media (prefers-reduced-motion: no-preference) { [open] > .drop { animation: drop .35s var(--ease); } }
+  @keyframes drop { from { transform: translateY(-10px); opacity: 0; } }
   .links [data-flip-indicator] { position: absolute; left: 0; bottom: 3px; height: 2.5px; background: currentColor; opacity: 0; }
   .cta { position: relative; --b: var(--color-lime); --f: var(--color-forest-deep); }
   nav.is-moving { background: var(--t-bg); }
@@ -59,7 +88,9 @@ const links = [
     #mobile-menu-toggle { display: block; }
     #mobile-menu { display: block; position: absolute; inset: 76px 0 auto; height: calc(100dvh - 76px); background: #fff; color: var(--color-ink); clip-path: inset(0 0 100%); visibility: hidden; overflow-y: auto; overscroll-behavior: contain; transition: clip-path .6s var(--ease), visibility 0s .6s; }
     #mobile-menu > div { display: grid; padding: 12px var(--gutter) 32px; }
-    #mobile-menu a:not(.btn) { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid var(--color-line); font: 700 1.75rem/1.1 var(--font-display); letter-spacing: -.03em; }
+    #mobile-menu p { margin-top: 24px; font-weight: 650; color: var(--color-ink-dim); }
+    .mini { display: grid; grid-template-columns: 1fr 1fr; margin-inline: -10px; }
+    #mobile-menu > div > a:not(.btn) { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid var(--color-line); font: 700 1.75rem/1.1 var(--font-display); letter-spacing: -.03em; }
     #mobile-menu .btn { margin-top: 24px; }
     nav.is-open { background: #fff; color: var(--color-ink); }
     nav.is-open .cta { visibility: hidden; }
@@ -78,6 +109,9 @@ const links = [
     document.documentElement.style.overflow = open ? "hidden" : "";
   };
   // Solid once the hero has passed under the bar.
+  const shops = nav.querySelector<HTMLDetailsElement>(".shops")!;
+  addEventListener("click", (e) => { if (!shops.contains(e.target as Node)) shops.open = false; });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && shops.open) { shops.open = false; shops.querySelector("summary")!.focus(); } });
   const hero = document.getElementById("top");
   if (hero) new IntersectionObserver(([e]) => nav.classList.toggle("nav-scrolled", !e.isIntersecting), { rootMargin: "-76px 0px 0px" }).observe(hero);
   addEventListener("scroll", () => nav.classList.toggle("is-moving", scrollY > 8), { passive: true });

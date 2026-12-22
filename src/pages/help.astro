@@ -1,0 +1,126 @@
+---
+import Page from "../layouts/Page.astro";
+import PageTop from "../components/PageTop.astro";
+import Icon from "../components/Icon.astro";
+const week = [
+  ["We talk", "A 30-minute video call. Tell us about your shop, your brand and your regulars."],
+  ["We design your card", "You see it first and ask for changes. It goes live when you are happy with it."],
+  ["We add your menu", "Send your items or services with prices, even as a photo."],
+  ["Your counter QR is ready", "Put it where people pay. Customers scan it to join."],
+  ["We train your staff", "Everyone gets their own PIN and practices giving a stamp."],
+  ["First customer, first stamp", "Then tell your regulars. They will want one too."],
+];
+const groups = [
+  { id: "counter", name: "At the counter", items: [
+    ["How do I give a stamp?", "The customer opens their card and flips it to show the code. Staff scan it, and the stamp lands. The code changes every 45 seconds and works once."],
+    ["I gave a stamp by mistake. Can I undo it?", "Yes. An Undo button shows right after each stamp. Press it before the countdown ends."],
+    ["A customer forgot their phone.", "Look them up by mobile number. This works for customers who already joined your shop."],
+    ["How does a customer claim a reward?", "When the card is full it shows that the reward is ready. Staff confirm it at the counter when they hand it over."],
+    ["We scanned the same code twice.", "A double tap counts once, so there is nothing to fix."],
+  ] },
+  { id: "team", name: "Your team", items: [
+    ["Does each person need an account?", "Each person gets their own 4-digit PIN. It shows who gave every stamp."],
+    ["Can staff share one PIN?", "Please don't. Separate PINs protect your staff as much as they protect you."],
+    ["Someone is leaving the shop.", "Tell our team at hello@sulitap.ph and we will help you remove their access."],
+  ] },
+  { id: "customers", name: "Your customers", items: [
+    ["Do customers need to download an app?", "No. The card opens in Chrome or Safari."],
+    ["Can customers see other shops?", "They only see the shops they joined. Your customer list stays separate from every other shop's."],
+    ["Can I download my customer list?", "Yes. It is your list, and you can take it with you."],
+  ] },
+  { id: "cards", name: "Cards and events", items: [
+    ["How do I start a seasonal event?", "Choose a name, an icon and a shape, set the number of stamps and the reward, then turn it on."],
+    ["How many stamp cards can run at once?", "Starter runs 2 and Growth runs 5."],
+    ["How do I mark something as sold out?", "Open your menu, find the item and switch it off. Customers see the change on your shop page."],
+  ] },
+  { id: "trouble", name: "When something goes wrong", items: [
+    ["The camera won't open.", "Allow camera access for the page in your browser settings, then reload. You can still find the customer by mobile number."],
+    ["The code won't scan.", "Ask the customer to turn up their brightness and wait for a fresh code. Wiping the camera helps more often than you would think."],
+    ["A customer is not getting alerts.", "Check that alerts are allowed for the card. On iPhone, the card must be on the Home Screen and opened from there. Nothing is sent from 9 PM to 8 AM."],
+    ["I need a person.", "Write to hello@sulitap.ph and tell us your shop's name and what you see on the screen."],
+  ] },
+];
+---
+
+<Page title="Help and setup" description="How SuliTap is set up, how to give and undo a stamp, manage your team, turn on phone alerts, and fix common problems.">
+  <PageTop slim title="From first call to first stamp." text="How we set up your shop, and quick answers for the days after." />
+
+  <section class="sec steps">
+    <div class="wrap">
+      <h2 class="h2" data-split>How we get you started</h2>
+      <ol>{week.map(([h, p], i) => <li data-reveal><i class:list={[i === week.length - 1 && "gift"]}><Icon name={i === week.length - 1 ? "PartyPopper" : "Check"} size={30} strokeWidth={2.4} /></i><b>{h}</b><p>{p}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section id="alerts" class="alerts">
+    <div class="wrap two">
+      <div>
+        <h2 class="h2" data-split>Your message, on their phone.</h2>
+        <p class="lead">Stamps, rewards and shop news arrive as phone alerts, with no text message cost. Customers choose if they want them. Messages always show on their card too.</p>
+      </div>
+      <div class="phones" data-phones>
+        <div class="seg2" role="group" aria-label="Kind of phone"><button type="button" data-phone="android" aria-pressed="true">Android</button><button type="button" data-phone="iphone" aria-pressed="false">iPhone</button></div>
+        <ol data-steps="android"><li>Open the card in Chrome.</li><li>Press <b>Allow alerts</b> on the card.</li><li>Press <b>Allow</b> when the phone asks.</li></ol>
+        <ol data-steps="iphone"><li>Open the card in Safari.</li><li>Press Share, then <b>Add to Home Screen</b>.</li><li>Open the card from the Home Screen.</li><li>Press <b>Allow alerts</b>, then <b>Allow</b>.</li></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec find">
+    <div class="wrap">
+      <h2 class="h2" data-split>Quick answers</h2>
+      <div class="search" data-search hidden><Icon name="Search" size={24} strokeWidth={2.1} /><input id="help-q" type="search" aria-label="Search the answers" placeholder="Try undo, iPhone or PIN" autocomplete="off" /></div>
+      <p class="none" role="status" data-none></p>
+      {groups.map((g) => <div class="grp asks" id={g.id} data-group><h3 class="h3">{g.name}</h3><div>{g.items.map(([q, a]) => <details data-item><summary>{q}<i></i></summary><p>{a}</p></details>)}</div></div>)}
+    </div>
+  </section>
+</Page>
+
+<style>
+  .h2 { font-size: clamp(2.5rem, 4.8vw, 4.6rem); }
+  .steps ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(32px, 4vw, 60px) clamp(28px, 4vw, 64px); margin-top: clamp(32px, 4.4vw, 64px); }
+  .steps i { display: grid; place-items: center; width: 74px; aspect-ratio: 1; margin-bottom: 18px; border-radius: 26%; background: var(--color-emerald-dark); color: #fff; }
+  .steps .gift { background: var(--color-lime); color: var(--color-forest-deep); transform: rotate(-7deg); }
+  .steps b { font: 700 1.55rem/1.12 var(--font-display); letter-spacing: -.03em; }
+  .steps p { margin-top: 6px; max-width: 26em; color: var(--color-ink-muted); }
+  .alerts { padding-block: var(--section); background: var(--color-forest-deep); color: #F0FDF4; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 110px); align-items: center; }
+  .lead { margin-top: 18px; color: #CCEAD9; }
+  .phones { padding: clamp(22px, 2.8vw, 42px); border-radius: 28px; background: #fff; color: var(--color-ink); }
+  .seg2 { display: grid; grid-template-columns: 1fr 1fr; padding: 5px; border-radius: 15px; background: var(--color-line-mint); }
+  .seg2 button { min-height: 46px; border-radius: 11px; font-weight: 650; } .seg2 [aria-pressed="true"] { background: var(--color-emerald-dark); color: #fff; }
+  .phones ol { margin-top: 20px; counter-reset: s; }
+  .phones li { counter-increment: s; display: block; position: relative; padding: 14px 0 14px 44px; font-size: 1.12rem; border-bottom: 1px solid var(--color-line); }
+  .phones li:last-child { border: 0; }
+  .phones li::before { content: counter(s); position: absolute; left: 0; font: 700 1.4rem/1.2 var(--font-display); color: var(--color-emerald); }
+  .search { display: flex; align-items: center; gap: 14px; max-width: 720px; margin-top: 30px; padding-left: 22px; border-radius: 18px; background: var(--color-paper); box-shadow: inset 0 0 0 2px var(--color-line-mint); }
+  .search[hidden] { display: none; }
+  .search:focus-within { box-shadow: inset 0 0 0 2px var(--color-emerald); }
+  .search input { flex: 1; min-width: 0; height: 64px; border: 0; background: none; font-size: 1.15rem; outline: 0; }
+  .none:not(:empty) { margin-top: 26px; font-size: 1.12rem; }
+  .grp { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 14px clamp(28px, 6vw, 110px); margin-top: clamp(40px, 5vw, 76px); scroll-margin-top: 110px; }
+  .grp[hidden] { display: none; }
+  @media (width < 900px) { .steps ol { grid-template-columns: 1fr 1fr; } .two, .grp { grid-template-columns: minmax(0, 1fr); } }
+  @media (width < 560px) { .steps ol { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<script>
+  import { land } from "../scripts/touch";
+  const phones = document.querySelector<HTMLElement>("[data-phones]")!, tabs = [...phones.querySelectorAll<HTMLButtonElement>("[data-phone]")], lists = [...phones.querySelectorAll<HTMLElement>("[data-steps]")];
+  const show = (id: string) => { tabs.forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.phone === id))); lists.forEach((l) => { l.hidden = l.dataset.steps !== id; }); };
+  tabs.forEach((t) => t.addEventListener("click", () => { show(t.dataset.phone!); lists.forEach((l) => land(l, 1.03)); }));
+  show(/iPhone|iPad/.test(navigator.userAgent) ? "iphone" : "android");
+
+  const box = document.querySelector<HTMLElement>("[data-search]")!, none = document.querySelector<HTMLElement>("[data-none]")!;
+  box.hidden = false;
+  box.querySelector("input")!.addEventListener("input", (e) => {
+    const words = (e.target as HTMLInputElement).value.toLowerCase().split(/\s+/).filter(Boolean);
+    let found = 0;
+    document.querySelectorAll<HTMLElement>("[data-group]").forEach((g) => {
+      let here = 0;
+      g.querySelectorAll<HTMLElement>("[data-item]").forEach((d) => { const ok = words.every((w) => d.textContent!.toLowerCase().includes(w)); d.hidden = !ok; if (ok) here++; });
+      g.hidden = !here; found += here;
+    });
+    none.textContent = found ? "" : "No answer for that yet. Write to hello@sulitap.ph and we will help.";
+  });
+</script>

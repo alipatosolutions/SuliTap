@@ -1,0 +1,115 @@
+---
+import Page from "../layouts/Page.astro";
+import PageTop from "../components/PageTop.astro";
+import Icon from "../components/Icon.astro";
+const quiz = [
+  { id: "people", q: "How many regulars do you have?", a: [["few", "Under 20"], ["some", "20 to 100"], ["many", "Over 100"]] },
+  { id: "design", q: "Who should design the card?", a: [["me", "I'll do it myself"], ["you", "Please do it for me"]] },
+  { id: "shops", q: "How many branches?", a: [["one", "One"], ["three", "Two or three"], ["more", "More than three"]] },
+  { id: "wallet", q: "Do customers need it in Apple or Google Wallet?", a: [["yes", "Yes, a must"], ["no", "Their browser is fine"]] },
+];
+const rows: [string, string, string, string][] = [
+  ["Who designs it", "You or a print shop", "You", "Our team, with you"],
+  ["If the card is lost", "The stamps are gone", "Depends on the app", "Staff find the customer by mobile number"],
+  ["Copied stamps", "Possible", "Depends on the app", "Code changes every 45 seconds and works once"],
+  ["Phone alerts", "No", "Depends on the app", "Yes, for customers who allow them"],
+  ["Seasonal cards", "Print a new set", "Depends on the app", "Yes, on both plans"],
+  ["Menu or services page", "No", "Depends on the app", "Yes"],
+  ["Pay with GCash or Maya", "Depends on the printer", "Depends on the app", "Yes"],
+  ["Apple or Google Wallet card", "No", "Some have it", "Not yet"],
+  ["Free plan with no end date", "No", "Some have it", "No. 14 days free, then from ₱299 a month"],
+];
+---
+
+<Page title="Is SuliTap right for your shop?" description="Compare paper stamp cards, make-it-yourself apps and SuliTap, and answer four questions to see which one fits your shop.">
+  <PageTop slim title="Is SuliTap right for your shop? An honest answer." text="Four quick questions. Sometimes the answer is paper, and that's fine." />
+  <section class="quiz" data-quiz>
+    <div class="wrap grid">
+      <div class="qs">
+        {quiz.map((x) => <fieldset data-q={x.id}><legend>{x.q}</legend><div>{x.a.map(([v, l]) => <button type="button" data-v={v} aria-pressed="false">{l}</button>)}</div></fieldset>)}
+      </div>
+      <div class="ans" aria-live="polite">
+        <div class="dots" aria-hidden="true">{quiz.map(() => <i><Icon name="Check" size={24} strokeWidth={2.6} /></i>)}</div>
+        <h2 data-title>Answer four questions.</h2>
+        <p data-text>Your answer builds up here.</p>
+        <a class="btn" href="#demo" data-go hidden>Book a demo</a>
+        <button type="button" class="btn btn-line" data-reset hidden>Start again</button>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="h2" data-split>Side by side</h2>
+      <div class="scroll" tabindex="0" role="region" aria-label="Comparison table">
+        <table>
+          <thead><tr><td></td><th scope="col">Paper card</th><th scope="col">Make-it-yourself app</th><th scope="col">SuliTap</th></tr></thead>
+          <tbody>{rows.map((r) => <tr><th scope="row">{r[0]}</th><td data-l="Paper card">{r[1]}</td><td data-l="Make-it-yourself app">{r[2]}</td><td data-l="SuliTap">{r[3]}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="note">Apps differ from each other and change often. Check the one you are considering.</p>
+    </div>
+  </section>
+</Page>
+
+<style>
+  .quiz { padding-block: clamp(44px, 5.4vw, 88px); background: var(--color-line-mint); color: var(--color-forest-deep); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 90px); align-items: stretch; }
+  .qs { display: grid; gap: 30px; }
+  legend { font: 700 clamp(1.4rem, 2vw, 1.9rem)/1.12 var(--font-display); letter-spacing: -.03em; }
+  fieldset > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  fieldset button { min-height: 50px; padding: 0 1.15em; border-radius: 14px; background: #fff; font-weight: 650; transition: background-color .2s, color .2s, transform .35s var(--ease); }
+  fieldset button:hover { transform: translateY(-2px); }
+  fieldset [aria-pressed="true"] { background: var(--color-emerald-dark); color: #fff; }
+  .ans { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 420px; padding: clamp(26px, 3.4vw, 52px); border-radius: 28px; background: var(--color-forest); color: #fff; }
+  .dots { display: flex; gap: 10px; margin-bottom: 30px; }
+  .dots i { display: grid; place-items: center; width: 54px; aspect-ratio: 1; border-radius: 26%; box-shadow: inset 0 0 0 2px #ffffff52; color: transparent; }
+  .dots .on { background: var(--color-lime); color: var(--color-forest-deep); box-shadow: none; }
+  .ans h2 { font: 700 clamp(2rem, 3.7vw, 3.5rem)/1 var(--font-display); letter-spacing: -.045em; text-wrap: balance; }
+  .ans p { margin-top: 16px; font-size: 1.12rem; color: #DDF3E7; }
+  .ans .btn { margin-top: 26px; } .ans a.btn { --b: var(--color-lime); --f: var(--color-forest-deep); } .ans .btn + .btn { margin-top: 10px; }
+  .ans :focus-visible { outline-color: #fff; }
+  .scroll { margin-top: clamp(28px, 3.6vw, 52px); }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; text-align: left; }
+  th, td { padding: 17px 20px; vertical-align: top; border-bottom: 1px solid var(--color-line); line-height: 1.4; }
+  thead th { font: 700 1.35rem/1.1 var(--font-display); letter-spacing: -.02em; }
+  tbody th { padding-left: 0; font-weight: 650; width: 25%; } tbody td { width: 23%; color: var(--color-ink-muted); }
+  tr > :last-child { width: 29%; padding-inline: 26px; background: var(--color-paper); color: var(--color-forest-deep); font-weight: 650; }
+  thead th:last-child { background: var(--color-forest); color: #fff; border-radius: 22px 22px 0 0; } tbody tr:last-child td:last-child { border-radius: 0 0 22px 22px; }
+  .note { margin-top: 20px; color: var(--color-ink-dim); }
+  @media (width < 900px) { .grid { grid-template-columns: minmax(0, 1fr); } .ans { min-height: 0; } }
+  @media (width < 700px) {
+    thead { position: absolute; clip-path: inset(50%); }
+    table, tbody, tr, th, td { display: block; width: auto !important; }
+    tr { padding-block: 18px; border-bottom: 1px solid var(--color-line); }
+    tbody th { padding: 0 0 8px; border: 0; font: 700 1.3rem/1.15 var(--font-display); letter-spacing: -.02em; }
+    td { display: grid; grid-template-columns: 7.4em 1fr; gap: 12px; padding: 9px 14px !important; border: 0; border-radius: 12px !important; }
+    td::before { content: attr(data-l); color: var(--color-ink-dim); font-weight: 500; }
+  }
+</style>
+
+<script>
+  import { land } from "../scripts/touch";
+  const root = document.querySelector<HTMLElement>("[data-quiz]")!, $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const fields = [...root.querySelectorAll<HTMLElement>("[data-q]")], dots = [...root.querySelectorAll(".dots i")];
+  const picked: Record<string, string> = {};
+  const answer = (): [string, string, boolean] => {
+    if (picked.wallet === "yes") return ["Another app fits you better today.", "SuliTap cards open in the phone's browser. They are not in Apple or Google Wallet yet.", false];
+    if (picked.shops === "more") return ["Let's talk first.", "Growth covers up to 3 branches. Book a call and tell us how your branches work.", true];
+    if (picked.people === "few") return ["Paper is fine for now.", "With a small group you already know everyone. Come back when you start forgetting faces.", false];
+    if (picked.design === "me") return ["A make-it-yourself app could work.", "If you enjoy designing, you may like that better. With SuliTap we design the card, and you make your own events and stamps.", true];
+    return picked.shops === "three" ? ["Yes. Growth fits you.", "₱799 a month for up to 3 branches, with a report for each. The first 14 days are free.", true] : ["Yes. Starter fits you.", "₱299 a month for one shop. We design the card and set it up with you. The first 14 days are free.", true];
+  };
+  const render = () => {
+    const n = Object.keys(picked).length, done = n === fields.length;
+    dots.forEach((d, i) => { const was = d.classList.contains("on"); d.classList.toggle("on", i < n); if (!was && i < n) land(d); });
+    const [t, x, go] = done ? answer() : n ? [`${fields.length - n} to go.`, "Keep going.", false] as const : ["Answer four questions.", "Your answer builds up here.", false] as const;
+    $("[data-title]").textContent = t; $("[data-text]").textContent = x;
+    $("[data-go]").hidden = !go; $("[data-reset]").hidden = !done;
+  };
+  fields.forEach((f) => f.querySelectorAll<HTMLButtonElement>("button").forEach((b) => b.addEventListener("click", () => {
+    picked[f.dataset.q!] = b.dataset.v!;
+    f.querySelectorAll("button").forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+    render();
+  })));
+  $("[data-reset]").addEventListener("click", () => { Object.keys(picked).forEach((k) => delete picked[k]); root.querySelectorAll("[data-v]").forEach((b) => b.setAttribute("aria-pressed", "false")); render(); fields[0].querySelector("button")!.focus(); });
+</script>

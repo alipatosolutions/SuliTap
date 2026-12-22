@@ -1,0 +1,57 @@
+---
+/* A shop's stamps to press until the reward is ready. */
+import Icon from "./Icon.astro";
+import Stamp from "./Stamp.astro";
+import { cards } from "../data/cards";
+interface Props { id: string }
+const c = cards.find((x) => x.id === Astro.props.id)!;
+---
+
+<div class="play" data-play data-goal={c.goal} data-have={c.have} data-reward={c.reward}>
+  <div class="spots" style={{ "--n": c.goal === 10 || c.goal === 5 ? 5 : c.goal === 8 ? 4 : 3 }}>
+    {Array.from({ length: c.goal }, (_, n) => (
+      <button type="button" data-press aria-label={`Stamp ${n + 1} of ${c.goal}`}><Stamp kind={c.id} gift={n === c.goal - 1} on={n < c.have} /></button>
+    ))}
+  </div>
+  <p class="state"><span aria-live="polite"><b data-left>{c.goal - c.have} more to go</b> <span data-note>Then: {c.reward.toLowerCase()}</span></span>
+    <button type="button" class="btn btn-sm btn-line" data-again><Icon name="RotateCcw" size={17} /> Start again</button></p>
+</div>
+
+<style>
+  .spots { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 20px); max-width: calc(var(--n) * 122px); }
+  .spots button { border-radius: 24%; transition: transform .3s var(--ease); }
+  .spots button.is-next { animation: beckon 2.2s ease-in-out infinite; }
+  .spots button:active { transform: scale(.9); }
+  @keyframes beckon { 50% { transform: translateY(-6px); } }
+  .state { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 26px; max-width: 610px; }
+  .state b { display: block; font: 700 1.7rem/1.15 var(--font-display); letter-spacing: -.025em; }
+</style>
+
+<script>
+  import { land, inkOn, carry } from "../scripts/touch";
+  document.querySelectorAll<HTMLElement>("[data-play]").forEach((root) => {
+    const spots = [...root.querySelectorAll<HTMLButtonElement>("[data-press]")], goal = Number(root.dataset.goal), reward = root.dataset.reward!;
+    let have = Number(root.dataset.have);
+    const render = () => {
+      spots.forEach((b, i) => { b.firstElementChild!.classList.toggle("is-on", i < have); b.classList.toggle("is-next", i === have); b.tabIndex = i === have ? 0 : -1; });
+      root.querySelector("[data-left]")!.textContent = have < goal ? `${goal - have} more to go` : "Reward ready";
+      root.querySelector("[data-note]")!.textContent = have < goal ? `Then: ${reward.toLowerCase()}` : reward;
+    };
+    const hand = carry(root.querySelector<HTMLElement>(".spots")!, () => {
+      if (have >= goal) return null;
+      const face = spots[0].firstElementChild!.cloneNode(true) as HTMLElement;
+      face.classList.add("is-on");
+      return face;
+    }, 56);
+    spots.forEach((b) => b.addEventListener("click", () => {
+      if (have >= goal) return;
+      const spot = spots[have++], held = document.activeElement === b;
+      hand.press(spot); render();
+      if (held) (spots[have] ?? root.querySelector<HTMLElement>("[data-again]")!).focus({ preventScroll: true });
+      land(spot.querySelector(".mark"), 3); inkOn(spot);
+      if (have === goal) window.__sulitapCelebrate?.(spot);
+    }));
+    root.querySelector("[data-again]")!.addEventListener("click", () => { have = 0; render(); });
+    render();
+  });
+</script>

@@ -3,7 +3,7 @@ import Icon from "./Icon.astro";
 import SuliTapLogo from "./SuliTapLogo.astro";
 
 const suggestions = ["How does it work?", "Pricing", "Free trial", "Card setup", "Payment methods"];
-const demoLink = "#demo";
+const demoLink: string = Astro.props.demoHref;
 ---
 
 <button

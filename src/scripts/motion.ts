@@ -191,7 +191,7 @@ function initNavbarSpy() {
 
   // Scroll-spy active section pill using GSAP ScrollTrigger + Flip
   if (navGroup && navIndicator && navLinks.length) {
-    navLinks.forEach((link, index) => {
+    navLinks.forEach((link) => {
       const id = link.getAttribute("href");
       if (!id) return;
       const section = document.querySelector<HTMLElement>(id);
@@ -200,8 +200,11 @@ function initNavbarSpy() {
       ScrollTrigger.create({
         trigger: section,
         start: "top 42%",
-        onEnter: () => setActiveLink(link),
-        onLeaveBack: () => setActiveLink(navLinks[index - 1]),
+        end: "bottom 42%",
+        onToggle: (self) => {
+          if (self.isActive) setActiveLink(link);
+          else if (link.hasAttribute("aria-current")) setActiveLink();
+        },
       });
     });
   }

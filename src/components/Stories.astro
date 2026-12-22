@@ -1,0 +1,41 @@
+---
+import PageTop from "./PageTop.astro";
+import Icon from "./Icon.astro";
+import { stories } from "../data/stories";
+import { shopPages } from "../data/site";
+const link = (id: string) => `/for/${shopPages.find((p) => p.id === id)!.slug}/`;
+---
+<PageTop slim title="Shops their regulars come back to." text="Owners on their cards, their customers, and the first stamp of the day." />
+{stories.map((s, i) => (
+  <article class:list={["story", `s${i}`]}>
+    <div class="wrap grid">
+      <a href={link(s.id)} class="art" data-lean><img src={`/app-preview/card-${s.id}.webp`} width="1148" height="700" alt={`${s.shop} stamp card`} loading={i ? "lazy" : "eager"} /><i class="glint"></i></a>
+      <div>
+        <blockquote>{s.quote}</blockquote>
+        <p class="who"><b>{s.who}</b>{s.role}, {s.shop}, {s.place}</p>
+      </div>
+      <div class="told">{s.told.map((p) => <p>{p}</p>)}</div>
+      <ul>{s.did.map((d) => <li><Icon name="Check" size={22} strokeWidth={2.6} />{d}</li>)}</ul>
+    </div>
+  </article>
+))}
+<style>
+  .story { padding-block: clamp(64px, 8vw, 132px); }
+  .s1 { background: var(--color-line-mint); color: var(--color-forest-deep); } .s2 { background: var(--color-forest-deep); color: #F0FDF4; } .s3 { background: var(--color-lime); color: var(--color-forest-deep); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px) clamp(32px, 6vw, 110px); align-items: center; }
+  .s1 .art, .s3 .art { order: 2; }
+  .s1 .told, .s3 .told, .s1 ul, .s3 ul { order: 3; }
+  .art { position: relative; display: block; border-radius: 4%/6.5%; }
+  .art img { width: 100%; height: auto; border-radius: 4%/6.5%; box-shadow: 0 44px 60px -36px #022c22cc; }
+  blockquote { font: 700 clamp(2rem, 3.9vw, 3.8rem)/1.02 var(--font-display); letter-spacing: -.045em; text-wrap: balance; }
+  .who { margin-top: 24px; } .who b { display: block; font-size: 1.2rem; }
+  .told { display: grid; gap: 14px; align-self: start; font-size: 1.12rem; line-height: 1.6; }
+  ul { align-self: start; }
+  li { display: flex; align-items: center; gap: 14px; padding: 15px 0; border-top: 1.5px solid color-mix(in srgb, currentColor 22%, transparent); font-weight: 650; font-size: 1.1rem; }
+  .s2 :focus-visible { outline-color: #fff; }
+  @media (width < 900px) { .grid { grid-template-columns: minmax(0, 1fr); } .art { order: 0 !important; } }
+</style>
+<script>
+  import { tilt } from "../scripts/touch";
+  document.querySelectorAll<HTMLElement>("[data-lean]").forEach((a) => tilt(a, a, 9));
+</script>

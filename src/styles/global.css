@@ -93,3 +93,16 @@ body:has(#site-nav:not(.nav-scrolled)) [data-chat-fab] { opacity: 0; visibility:
 .skip:focus { translate: 0 0; }
 [tabindex="-1"]:focus { outline: 0; }
 @media (scripting: none) { .seg [aria-pressed="true"] { background: #fff; } }
+
+/* Questions that open, used on the inner pages. */
+.asks details { border-bottom: 1px solid var(--color-line); }
+.asks details:first-child { border-top: 1px solid var(--color-line); }
+.asks summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px; padding: 18px 0; cursor: pointer; list-style: none; font: 700 clamp(1.18rem, 1.6vw, 1.45rem)/1.2 var(--font-display); letter-spacing: -.02em; }
+.asks summary::-webkit-details-marker { display: none; }
+.asks summary:hover { color: var(--color-emerald); }
+.asks summary i { position: relative; flex: none; width: 20px; height: 20px; transition: transform .5s var(--ease); }
+.asks summary i::before, .asks summary i::after { content: ""; position: absolute; left: 0; top: 9px; width: 20px; height: 2.5px; background: currentColor; }
+.asks summary i::after { transform: rotate(90deg); transition: transform .5s var(--ease); }
+.asks [open] summary i { transform: rotate(180deg); }
+.asks [open] summary i::after { transform: none; }
+.asks details p { max-width: 42em; padding-bottom: 24px; color: var(--color-ink-muted); }
