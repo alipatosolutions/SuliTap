@@ -30,6 +30,9 @@
   --t-ink: #FFFFFF;
 }
 
+/* Room at both sides: about 110px on a laptop, up to 120px, and unchanged on phones. */
+@media (width >= 1000px) { :root { --gutter: clamp(38px, calc(38px + (100vw - 1000px) * .164), 120px); } }
+
 html { color-scheme: light; scroll-padding-top: 76px; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
@@ -39,7 +42,7 @@ button { cursor: pointer; }
 [hidden] { display: none !important; }
 
 @layer components {
-  .wrap { width: 100%; max-width: 1480px; margin-inline: auto; padding-inline: var(--gutter); }
+  .wrap { width: 100%; max-width: 1560px; margin-inline: auto; padding-inline: var(--gutter); }
   .sec { padding-block: var(--section); }
   .h2 { font: 800 clamp(2.35rem, 5.2vw, 4.9rem) / 1 var(--font-display); letter-spacing: -.04em; text-wrap: balance; }
   .h3 { font: 750 clamp(1.4rem, 1.95vw, 1.85rem) / 1.12 var(--font-display); letter-spacing: -.025em; }

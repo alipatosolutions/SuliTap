@@ -66,7 +66,7 @@ import { cards } from "../data/cards";
   }
   h1 {
     grid-column: 1 / -1; text-align: center; white-space: nowrap;
-    font: 800 min(7.15vw, 7.8rem, 17vh) / 1 var(--font-display); letter-spacing: -.045em;
+    font: 800 min(6.7vw, 7.8rem, 17vh) / 1 var(--font-display); letter-spacing: -.045em;
   }
   .hero-slot { grid-area: 2 / 1 / 4 / 3; position: relative; container-type: size; perspective: 1700px; width: min(52vw, 780px); margin: 0 auto; min-height: 0; }
   /* The same places and angles as the 3D scene, so it can take over unseen. One scene unit is --u. */
@@ -87,7 +87,7 @@ import { cards } from "../data/cards";
   .hero-copy > *, .hero-pick > * { pointer-events: auto; }
   .hero-copy { grid-column: 1; }
   .hero-pick { grid-column: 2; }
-  .hero-copy p { max-width: 21.5em; font-size: clamp(1.06rem, 1.25vw, 1.22rem); line-height: 1.45; }
+  .hero-copy p { max-width: min(21.5em, 20.5vw); font-size: clamp(1.06rem, 1.25vw, 1.22rem); line-height: 1.45; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
   .hero-actions .btn:first-child { --b: var(--color-lime); --f: var(--color-forest-deep); }
   .hero-copy .trial { margin-bottom: 12px; }
@@ -137,6 +137,7 @@ import { cards } from "../data/cards";
     .hero-pick div { justify-content: space-between; gap: 4px; }
     .hero-pick button { flex: 1; min-height: 44px; display: grid; place-items: center; padding: 3px; }
     .hero-copy { grid-area: 4 / 1; margin-top: 6px; }
+    .hero-copy p { max-width: 34em; }
     .hero-actions { margin-top: 16px; }
     .hero-actions .btn { flex: 1 1 auto; padding-inline: 1em; }
   }

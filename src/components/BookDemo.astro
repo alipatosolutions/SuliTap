@@ -134,6 +134,8 @@ const slots = [{ id: "day", label: "Day", icon: "CalendarDays" }, { id: "time", 
     .spot :global(svg) { width: 24px; }
     .panel { margin-inline: -8px; border-radius: 24px; }
   }
+  /* One line, even for the longest day and month. */
+  .side .on { white-space: nowrap; font-size: clamp(.9rem, 2.35cqi, 1.15rem); letter-spacing: -.025em; }
 </style>
 
 <script>

@@ -71,7 +71,7 @@ const steps = [
   .story { background: var(--color-paper); }
   .pin { min-height: 100svh; display: grid; align-items: center; overflow: clip; padding-block: 88px calc(28px + var(--lap, 0px)); }
   /* Everything in the scene is measured in --u: it is 100u tall and 121u wide, whatever the screen. */
-  .grid { --u: min(.8svh, 7.9px, .49vw); display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--u) * 121); gap: clamp(32px, 4.4vw, 76px); align-items: center; max-width: 1520px; }
+  .grid { --u: min(.8svh, 7.9px, .43vw); display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--u) * 121); gap: clamp(32px, 4.4vw, 76px); align-items: center; max-width: 1560px; }
   .words .h2 { font-size: clamp(2.3rem, min(3.7vw, 7.4svh), 3.7rem); margin-bottom: clamp(16px, 3.4svh, 36px); }
 
   /* The open step pushes the ones under it down. Only transforms move, so scrolling never re-flows the page. */

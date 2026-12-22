@@ -1,108 +1,224 @@
 ---
+/* Every feature is a tile. Pressing it plays the feature: what the owner does, then what the customer sees. */
 import Icon from "./Icon.astro";
 import Stamp from "./Stamp.astro";
 import ShopMenu from "./ShopMenu.astro";
+import { cards, seasons } from "../data/cards";
 
-const messages = [
-  { label: "Welcome", at: 0, text: "Hi Ana! Your card is ready. Ten visits, then a free brewed coffee." },
-  { label: "One to go", at: 9, text: "One more stamp for a free brewed coffee." },
-  { label: "Reward ready", at: 10, text: "Your free brewed coffee is ready. Show your code to get it." },
-  { label: "Expiring soon", at: 6, text: "Your 6 stamps expire in 15 days. Visit us soon to keep them." },
-];
-const people = [["An", 0], ["Be", 41], ["Ca", 0], ["Di", 0], ["El", 36], ["Fe", 0], ["Gi", 0], ["Jo", 52], ["Li", 0], ["Ma", 0], ["Ro", 33], ["Te", 0]] as const;
+/* Put an id here to take a feature off the page, for example ["nearby"]. */
+const off: string[] = [];
+const core = [
+  { id: "push", icon: "Bell", name: "Phone alerts", text: "Your news, straight to their lock screen." },
+  { id: "birthday", icon: "Cake", name: "Birthday treats", text: "A gift on their card, sent on the day." },
+  { id: "nearby", icon: "MapPin", name: "Nearby reminder", text: "A nudge when they are close to your shop." },
+  { id: "promo", icon: "Percent", name: "Promos", text: "Double stamps on the days and hours you pick." },
+  { id: "refer", icon: "UserPlus", name: "Invite a friend", text: "Regulars share a link and earn when friends join." },
+  { id: "review", icon: "Star", name: "Reviews", text: "Ask how the visit went, right on the card." },
+  { id: "tier", icon: "Medal", name: "Member levels", text: "Your most loyal customers move up." },
+  { id: "days", icon: "ChartColumn", name: "Reports", text: "See busy days, and who stopped coming." },
+  { id: "team", icon: "Store", name: "Team and branches", text: "Everyone signs in, at every branch." },
+  { id: "mail", icon: "Mail", name: "Email and text", text: "Reach the same customers another way." },
+].filter((f) => !off.includes(f.id));
+const ours = [
+  { id: "design", icon: "Palette", name: "A card made for you", text: "Designed by our team around your brand." },
+  { id: "shop", icon: "BookOpen", name: "Menu and services", text: "Your items and prices, beside the card." },
+  { id: "events", icon: "Sparkles", name: "Your own events", text: "New stamps and a new look, any season." },
+  { id: "codes", icon: "ShieldCheck", name: "Codes that expire", text: "New every 45 seconds, so screenshots fail." },
+  { id: "setup", icon: "HandHeart", name: "We set it up", text: "Card, menu, poster and staff training." },
+].filter((f) => !off.includes(f.id));
+const groups = [{ id: "all", title: "What your shop can do", list: core }, { id: "ours", title: "What makes SuliTap different", list: ours }];
+const show = (id: string) => !off.includes(id);
+
 const staff = ["Liza", "Marco", "Joy"];
 const days = [
   { d: "Mon", v: 18, top: ["Ana", "Ben", "Carlo"] }, { d: "Tue", v: 22, top: ["Ana", "Dina", "Ben"] }, { d: "Wed", v: 20, top: ["Joel", "Ana", "Tess"] },
   { d: "Thu", v: 27, top: ["Ben", "Tess", "Ana"] }, { d: "Fri", v: 36, top: ["Ana", "Joel", "Dina"] }, { d: "Sat", v: 44, top: ["Ana", "Carlo", "Tess"] }, { d: "Sun", v: 31, top: ["Dina", "Ana", "Joel"] },
 ];
-const tabs = [
-  ["shop", "Menu", "Store"], ["msg", "Messages", "MessageCircle"], ["team", "Staff", "Users"], ["news", "Promos", "Megaphone"],
-  ["refer", "Invites", "Send"], ["days", "Reports", "ChartColumn"], ["own", "Customers", "FileSpreadsheet"],
-];
-const every = [
-  { title: "Your card", items: ["Designed around your brand", "Stamps made to match", "Your own events and seasonal cards", "You approve it before it goes live"] },
-  { title: "For your customers", items: ["No app to install", "All their cards in one place", "Your menu or services with prices", "Phone alerts, if they allow them", "Birthday treat"] },
-  { title: "At the counter", items: ["Works on any phone with a camera", "One scan for each stamp", "A PIN for each staff member", "Codes that change every 45 seconds", "Find a customer by mobile number"] },
-  { title: "For you", items: ["Visits for each day", "Your most loyal customers", "Customer list you can download", "Branch reports, on Growth", "Promo campaigns, on Growth"] },
-];
-const list = [["Ana Reyes", 24], ["Ben Cruz", 17], ["Carlo Tan", 12], ["Dina Lopez", 9]] as const;
+const groupsOf = [["Active", 82, "Came in the last 30 days"], ["Slowing down", 27, "No visit for 30 to 60 days"], ["Away", 14, "No visit for over 60 days"]] as const;
+const looks = cards.map((c) => ({ id: c.id, label: c.material, src: `/app-preview/card-${c.id}.webp`, name: c.name, note: `${c.type}, ${c.material.toLowerCase()}` }));
+const parties = seasons.filter((s) => s.id !== "regular");
+const jobs = ["Your card is designed", "Your menu is added", "Your counter poster is ready", "Your staff know how to stamp"];
+const shopName = "Kapihan Nene";
+const thumb = "/app-preview/thumb-kapihan.webp";
 ---
 
 <section id="features" class="feat sec">
   <div class="wrap">
     <div class="head">
       <h2 class="h2" data-split>Everything SuliTap does for&nbsp;you.</h2>
-      <p class="lead" data-reveal>Open a tab and try it. Each one you try gets a stamp.</p>
+      <p class="lead" data-reveal>Press a feature to see it happen. What you do is on one side, what your customer sees is on the other.</p>
     </div>
 
-    <div class="tabs" role="tablist" aria-label="Features">
-      {tabs.map(([id, label, icon], i) => (
-        <button type="button" role="tab" id={`ft-${id}`} data-tab={id} aria-controls={`fp-${id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>
-          <span class="face"><Icon name={icon} size={24} strokeWidth={1.8} /><Stamp kind="sulitap" class="done" /></span>{label}
-        </button>
-      ))}
-    </div>
+    {groups.map((g, gi) => (
+      <div class:list={["set", `set-${g.id}`]}>
+        <h3 id={`fg-${g.id}`}>{g.title}</h3>
+        <div class="tiles" role="tablist" aria-labelledby={`fg-${g.id}`}>
+          {g.list.map((f, i) => (
+            <button type="button" role="tab" id={`ft-${f.id}`} data-tab={f.id} aria-controls={`fp-${f.id}`} aria-selected={gi + i === 0 ? "true" : "false"} tabindex={gi + i === 0 ? 0 : -1}>
+              <span class="face"><Icon name={f.icon} size={22} strokeWidth={2} /><Stamp kind="sulitap" class="done" /></span>
+              <b>{f.name}</b><span class="what">{f.text}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    ))}
 
-    <div class="board">
-      <article class="t t-shop is-open" data-tile="shop" role="tabpanel" id="fp-shop" aria-labelledby="ft-shop">
-        <ShopMenu />
-      </article>
-
-      <article class="t t-msg" data-tile="msg" role="tabpanel" id="fp-msg" aria-labelledby="ft-msg">
-        <h3 class="h3">Messages that know when to go.</h3>
-        <p>Welcome, one stamp to go, reward ready, stamps about to expire. Set them once.</p>
-        <div class="demo">
-          <div class="track" data-track aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i class:list={[i < 9 && "on"]}></i>)}</div>
-          <p class="bubble" data-bubble aria-live="polite"><b data-shop-name>Kapihan Nene</b><span>{messages[1].text}</span></p>
-          <div class="picks" role="group" aria-label="When the message is sent">
-            {messages.map((m, i) => <button type="button" data-msg={i} data-at={m.at} data-text={m.text} aria-pressed={i === 1 ? "true" : "false"}>{m.label}</button>)}
+    <div class="board" data-board>
+      <article class="t is-open" data-tile="push" role="tabpanel" id="fp-push" aria-labelledby="ft-push">
+        <div class="do">
+          <p class="who">You do</p>
+          <h4>Write it once, press send.</h4>
+          <div class="form">
+            <p class="row"><span>To</span><b>Everyone with your card</b></p>
+            <p class="msg">Rainy afternoon? Double stamps until 5 PM.</p>
+            <button type="button" class="go" data-play><Icon name="Send" size={19} /> <span>Send it</span></button>
+          </div>
+          <p class="small">Goes to customers who allow alerts, and always shows on the card. Sending to everyone is on the Growth plan.</p>
+        </div>
+        <div class="see">
+          <p class="who">Your customer sees</p>
+          <div class="ph lock"><p class="clock"><span>Tuesday, October 20</span><b>2:07</b></p>
+            <div class="note late"><img src={thumb} width="90" height="55" alt="" loading="lazy" /><p><b data-shop-name>{shopName}</b><time>now</time><span>Rainy afternoon? Double stamps until 5 PM.</span></p></div>
           </div>
         </div>
       </article>
 
-      <article class="t t-team" data-tile="team" role="tabpanel" id="fp-team" aria-labelledby="ft-team">
-        <h3 class="h3">Your whole team can stamp.</h3>
-        <p>Staff sign in with a four-digit PIN on any phone browser. Every stamp carries the name of the person who gave it.</p>
-        <div class="demo">
-          <p class="ask">Who is at the counter?</p>
-          <div class="picks" role="group" aria-label="Staff member">{staff.map((s) => <button type="button" data-staff={s} aria-pressed="false">{s}</button>)}</div>
-          <div class="pin" data-pin aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <div class="given" data-given><Stamp kind="kapihan" /></div>
-          <div class="log"><span data-log aria-live="polite">Pick a name to give a stamp.</span><button type="button" data-undo hidden>Undo <b data-left>10</b></button></div>
+      <article class="t" data-tile="birthday" role="tabpanel" id="fp-birthday" aria-labelledby="ft-birthday">
+        <div class="do">
+          <p class="who">You do</p>
+          <h4>Choose the gift. We remember the date.</h4>
+          <div class="form">
+            <p class="row"><span>Gift</span><b>Free slice of cake</b></p>
+            <p class="row"><span>Sent</span><b>On their birthday, 9 AM</b></p>
+            <button type="button" class="go" data-play><Icon name="PartyPopper" size={19} /> <span>Play Ana's birthday</span></button>
+          </div>
+        </div>
+        <div class="see">
+          <p class="who">Your customer sees</p>
+          <div class="ph lock"><p class="clock"><span>Friday, November 6</span><b>9:00</b></p>
+            <div class="note late"><img src={thumb} width="90" height="55" alt="" loading="lazy" /><p><b data-shop-name>{shopName}</b><time>now</time><span>Happy birthday, Ana! A free slice of cake is waiting for you.</span></p></div>
+            <div class="gift late later"><Icon name="CakeSlice" size={44} strokeWidth={1.6} /><p><b>Free slice of cake</b><span>Show this at the counter</span></p></div>
+          </div>
         </div>
       </article>
 
-      <article class="t t-news" data-tile="news" role="tabpanel" id="fp-news" aria-labelledby="ft-news">
-        <h3 class="h3">Tell your regulars what's new.</h3>
-        <p>Message everyone, or only those who haven't visited in a month. <span class="tag">Growth plan</span></p>
-        <div class="demo">
-          <div class="people" data-people aria-hidden="true">{people.map(([n, away]) => <i class="on" data-away={away}>{n}</i>)}</div>
-          <div class="picks two" role="group" aria-label="Who gets the message">
-            <button type="button" data-who="all" aria-pressed="true">Everyone</button>
-            <button type="button" data-who="away" aria-pressed="false">Away 30 days</button>
+      {show("nearby") && (
+        <article class="t" data-tile="nearby" role="tabpanel" id="fp-nearby" aria-labelledby="ft-nearby">
+          <div class="do">
+            <p class="who">You do</p>
+            <h4>Put your shop on the map.</h4>
+            <div class="form">
+              <div class="map" aria-hidden="true">
+                <svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice"><rect width="400" height="210" fill="#E3F3EA" /><g stroke="#fff" stroke-width="20" fill="none"><path d="M-10 150H410M110-10V220M300-10V220M-10 52H410" /></g><g fill="#C3E2D2"><rect x="16" y="72" width="74" height="58" rx="8" /><rect x="132" y="72" width="60" height="58" rx="8" /><rect x="322" y="72" width="70" height="58" rx="8" /><rect x="132" y="170" width="146" height="50" rx="8" /></g></svg>
+                <span class="zone"></span><span class="here"><Icon name="Store" size={20} strokeWidth={2.2} /></span><span class="walker">Ana</span>
+              </div>
+              <button type="button" class="go" data-play><Icon name="Footprints" size={19} /> <span>Walk Ana past the shop</span></button>
+            </div>
+            <p class="small">Only for customers who turn this on.</p>
           </div>
-          <p class="note" data-who-out aria-live="polite">Goes to 12 customers</p>
+          <div class="see">
+            <p class="who">Your customer sees</p>
+            <div class="ph lock"><p class="clock"><span>Saturday, October 24</span><b>4:32</b></p>
+              <div class="note late slow"><img src={thumb} width="90" height="55" alt="" loading="lazy" /><p><b data-shop-name>{shopName}</b><time>now</time><span>You're close by, Ana. Two more stamps to a free coffee.</span></p></div>
+            </div>
+          </div>
+        </article>
+      )}
+
+      <article class="t" data-tile="promo" role="tabpanel" id="fp-promo" aria-labelledby="ft-promo">
+        <div class="do">
+          <p class="who">You do</p>
+          <h4>Fill the quiet hours.</h4>
+          <div class="form">
+            <p class="row"><span>Promo</span><b>Every stamp counts twice</b></p>
+            <p class="week" aria-label="Monday to Friday">{["M", "T", "W", "T", "F", "S", "S"].map((d, i) => <i class:list={[i < 5 && "on"]}>{d}</i>)}</p>
+            <p class="row"><span>Hours</span><b>2 PM to 5 PM</b></p>
+            <button type="button" class="go" data-play><Icon name="ScanLine" size={19} /> <span>Scan Ana's card at 3 PM</span></button>
+          </div>
+        </div>
+        <div class="see">
+          <p class="who">Your customer sees</p>
+          <div class="ph app"><p class="appbar"><b data-shop-name>{shopName}</b><span>Ana Reyes</span></p>
+            <img class="pic" src="/app-preview/card-kapihan.webp" width="1148" height="700" alt="" loading="lazy" />
+            <p class="count"><b class="was">5 of 10</b><b class="now">7 of 10</b><em class="late">2 stamps at once</em></p>
+            <div class="grid5" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i class:list={[i < 5 && "on", (i === 5 || i === 6) && "land"]} style={{ "--i": i - 5 }}><Icon name={i === 9 ? "Gift" : "Coffee"} size="48%" strokeWidth={1.8} /></i>)}</div>
+          </div>
         </div>
       </article>
 
-      <article class="t t-refer" data-tile="refer" role="tabpanel" id="fp-refer" aria-labelledby="ft-refer">
-        <h3 class="h3">Regulars bring new regulars.</h3>
-        <p>Customers invite friends with their own code. Happy regulars get asked for a Google review.</p>
-        <div class="demo">
-          <div class="pair" data-pair data-at="0" aria-hidden="true">
-            <figure><img src="/app-preview/thumb-kapihan.webp" width="90" height="55" alt="" loading="lazy" /><figcaption>Ana</figcaption></figure>
-            <figure><img src="/app-preview/thumb-kapihan.webp" width="90" height="55" alt="" loading="lazy" /><figcaption>Ben</figcaption></figure>
-            <span class="invite"><Icon name="Send" size={20} strokeWidth={2} /></span>
-            <p>How was your visit? Leave us a Google review.</p>
+      <article class="t" data-tile="refer" role="tabpanel" id="fp-refer" aria-labelledby="ft-refer">
+        <div class="do">
+          <p class="who">You do</p>
+          <h4>Set the thank-you once.</h4>
+          <div class="form">
+            <p class="row"><span>When</span><b>A friend joins and visits</b></p>
+            <p class="row"><span>Reward</span><b>One extra stamp</b></p>
+            <button type="button" class="go" data-play><Icon name="Share2" size={19} /> <span>Share Ana's link</span></button>
           </div>
-          <button type="button" class="act" data-refer>Send Ana's invite</button>
-          <p class="note" data-refer-out aria-live="polite">Ana has her own invite code</p>
+        </div>
+        <div class="see">
+          <p class="who">Your customer sees</p>
+          <div class="ph app"><p class="appbar"><b>Invite a friend</b><span data-shop-name>{shopName}</span></p>
+            <div class="pair" aria-hidden="true"><figure><img src={thumb} width="90" height="55" alt="" loading="lazy" /><figcaption>Ana</figcaption></figure><figure class="late"><img src={thumb} width="90" height="55" alt="" loading="lazy" /><figcaption>Ben</figcaption></figure></div>
+            <p class="bubble">Try this place! Here is my link.</p>
+            <p class="joined late later"><Icon name="UserPlus" size={22} /> <span><b>Ben joined with your link</b>You earned an extra stamp.</span></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="t" data-tile="review" role="tabpanel" id="fp-review" aria-labelledby="ft-review">
+        <div class="do">
+          <p class="who">You do</p>
+          <h4>Ask while the visit is fresh.</h4>
+          <div class="form">
+            <p class="row"><span>Ask</span><b>After the third visit</b></p>
+            <p class="msg">How was your visit today, Ana?</p>
+            <button type="button" class="go" data-play><Icon name="MessageCircleHeart" size={19} /> <span>Ask Ana</span></button>
+          </div>
+          <p class="small">Every customer can leave a Google review. It is never tied to a reward.</p>
+        </div>
+        <div class="see">
+          <p class="who">Your customer sees</p>
+          <div class="ph app"><p class="appbar"><b data-shop-name>{shopName}</b><span>Ana Reyes</span></p>
+            <img class="pic" src="/app-preview/card-kapihan.webp" width="1148" height="700" alt="" loading="lazy" />
+            <div class="ask-card"><b>How was your visit?</b><p class="stars" aria-hidden="true">{[0, 1, 2, 3, 4].map((i) => <i style={{ "--i": i }}><Icon name="Star" size={34} strokeWidth={1.6} /></i>)}</p><p class="tell">Leave a Google review <Icon name="ArrowUpRight" size={18} /></p></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="t" data-tile="tier" role="tabpanel" id="fp-tier" aria-labelledby="ft-tier">
+        <div class="do">
+          <p class="who">You do</p>
+          <h4>Decide what each level gets.</h4>
+          <div class="form">
+            <p class="row"><span>Regular</span><b>One stamp each visit</b></p>
+            <p class="row"><span>Silver</span><b>Free size upgrade</b></p>
+            <p class="row"><span>Gold</span><b>First taste of new drinks</b></p>
+            <button type="button" class="go" data-play><Icon name="TrendingUp" size={19} /> <span>Add Ana's 20th visit</span></button>
+          </div>
+        </div>
+        <div class="see">
+          <p class="who">Your customer sees</p>
+          <div class="ph app"><p class="appbar"><b data-shop-name>{shopName}</b><span>Ana Reyes</span></p>
+            <div class="level"><Icon name="Medal" size={54} strokeWidth={1.5} /><b class="was">Silver</b><b class="now">Gold</b><span class="was">19 visits</span><span class="now">20 visits</span></div>
+            <div class="climb" aria-hidden="true"><i></i></div>
+            <p class="joined late later"><Icon name="PartyPopper" size={22} /> <span><b>You reached Gold</b>You get the first taste of new drinks.</span></p>
+          </div>
         </div>
       </article>
 
       <article class="t t-days" data-tile="days" role="tabpanel" id="fp-days" aria-labelledby="ft-days">
-        <h3 class="h3">See your busy days and best regulars.</h3>
-        <p>Press a day to see how many came, and who comes most.</p>
+        <div class="do">
+          <p class="who">You see</p>
+          <h4>Know who to thank, and who to win back.</h4>
+          <div class="form">
+            <div class="kinds" role="group" aria-label="Customer group">
+              {groupsOf.map(([n, v, t], i) => <button type="button" data-kind-of={i} data-text={t} aria-pressed={i === 0 ? "true" : "false"}><span>{n}</span><i style={`--v:${v / 82}`}></i><b>{v}</b></button>)}
+            </div>
+            <p class="small in" data-kind-out aria-live="polite">{groupsOf[0][2]}</p>
+          </div>
+          <p class="small">You can also download your customer list. Sample numbers.</p>
+        </div>
         <div class="demo">
           <div class="bars" role="group" aria-label="Visits by day, sample shop">
             {days.map((d, i) => <button type="button" data-day={d.d} data-v={d.v} data-top={d.top.join()} aria-pressed={i === 5 ? "true" : "false"} aria-label={`${d.d}, ${d.v} visits`}><i style={`--v:${d.v / 44}`}></i><span>{d.d}</span></button>)}
@@ -115,69 +231,299 @@ const list = [["Ana Reyes", 24], ["Ben Cruz", 17], ["Carlo Tan", 12], ["Dina Lop
         </div>
       </article>
 
-      <article class="t t-own" data-tile="own" role="tabpanel" id="fp-own" aria-labelledby="ft-own">
-        <h3 class="h3">Your customers stay yours.</h3>
-        <p>The list belongs to your business. Save a copy whenever you need one.</p>
-        <div class="demo">
-          <div class="file" data-file aria-hidden="true">
-            <div class="sheet">{list.map(([n, v]) => <span><i>{n.split(" ").map((w) => w[0]).join("")}</i>{n}<em>{v} visits</em></span>)}</div>
-            <b><Icon name="FileSpreadsheet" size={30} strokeWidth={1.6} />my-customers.csv</b>
+      <article class="t t-team" data-tile="team" role="tabpanel" id="fp-team" aria-labelledby="ft-team">
+        <div class="do">
+          <p class="who">You do</p>
+          <h4>Add your people, one PIN each.</h4>
+          <div class="form">
+            <p class="row"><span>Main branch</span><b>Liza, Marco</b></p>
+            <p class="row"><span>Plaza branch</span><b>Joy</b></p>
           </div>
-          <button type="button" class="act" data-own>Show the download</button>
+          <p class="small">Every stamp carries a name, and can be undone for a few seconds. Growth covers up to 3 branches, with a report for each.</p>
+        </div>
+        <div class="demo">
+          <p class="ask">Who is at the counter?</p>
+          <div class="picks" role="group" aria-label="Staff member">{staff.map((s) => <button type="button" data-staff={s} aria-pressed="false">{s}</button>)}</div>
+          <div class="pin" data-pin aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="given" data-given><Stamp kind="kapihan" /></div>
+          <div class="log"><span data-log aria-live="polite">Pick a name to give a stamp.</span><button type="button" data-undo hidden>Undo <b data-left>10</b></button></div>
+        </div>
+      </article>
+
+      <article class="t" data-tile="mail" data-ch="text" role="tabpanel" id="fp-mail" aria-labelledby="ft-mail">
+        <div class="do">
+          <p class="who">You do</p>
+          <h4>Pick how to reach them.</h4>
+          <div class="form">
+            <div class="ways" role="group" aria-label="Send by"><button type="button" data-way="text" aria-pressed="true"><Icon name="MessageSquareText" size={19} /> Text</button><button type="button" data-way="email" aria-pressed="false"><Icon name="Mail" size={19} /> Email</button></div>
+            <p class="msg">We open at 6 AM all week. See you for Simbang Gabi!</p>
+            <button type="button" class="go" data-play><Icon name="Send" size={19} /> <span>Send it</span></button>
+          </div>
+        </div>
+        <div class="see">
+          <p class="who">Your customer sees</p>
+          <div class="ph app">
+            <div class="as-text"><p class="appbar"><b data-shop-name>{shopName}</b><span>Text message</span></p><p class="bubble late">We open at 6 AM all week. See you for Simbang Gabi!</p></div>
+            <div class="as-email"><p class="appbar"><b>Inbox</b><span>1 new</span></p><div class="letter late"><b data-shop-name>{shopName}</b><strong>Open at 6 AM all week</strong><img src="/app-preview/card-kapihan.webp" width="1148" height="700" alt="" loading="lazy" /><p>We open at 6 AM all week. See you for Simbang Gabi!</p></div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="t t-ours" data-tile="design" role="tabpanel" id="fp-design" aria-labelledby="ft-design">
+        <div class="do">
+          <p class="who">You do</p>
+          <h4>Tell us about your shop. We design the card.</h4>
+          <div class="form">
+            <p class="row"><span>Looks like</span><b data-look-note>{looks[0].note}</b></p>
+            <div class="looks" role="group" aria-label="Sample designs">{looks.map((l, i) => <button type="button" data-look={l.src} data-note={l.note} aria-label={l.name} aria-pressed={i === 0 ? "true" : "false"}><img src={`/app-preview/thumb-${l.id}.webp`} width="90" height="55" alt="" loading="lazy" /></button>)}</div>
+          </div>
+          <p class="small">These are samples. Yours starts from your own logo, colors and story, on both plans.</p>
+        </div>
+        <div class="see big"><p class="who">Your customer keeps</p><img class="hold" data-look-out src={looks[0].src} width="1148" height="700" alt="Sample card" loading="lazy" /></div>
+      </article>
+
+      <article class="t t-ours t-shop" data-tile="shop" role="tabpanel" id="fp-shop" aria-labelledby="ft-shop"><ShopMenu /></article>
+
+      <article class="t t-ours" data-tile="events" role="tabpanel" id="fp-events" aria-labelledby="ft-events">
+        <div class="do">
+          <p class="who">You do</p>
+          <h4>Pick a season. Run it beside your regular card.</h4>
+          <div class="form">
+            <div class="ways three" role="group" aria-label="Event">{parties.map((s, i) => <button type="button" data-party={i} aria-pressed={i === 0 ? "true" : "false"}>{s.id[0].toUpperCase() + s.id.slice(1)}</button>)}</div>
+            {parties.map((s, i) => <div data-party-info={i} hidden={i !== 0}><p class="row"><span>When</span><b>{s.when}</b></p><p class="row"><span>Rule</span><b>{s.rule}</b></p><p class="row"><span>Reward</span><b>{s.stamps} stamps, {s.reward.toLowerCase()}</b></p></div>)}
+          </div>
+          <a class="link" href="#make-a-stamp">Make your own event <Icon name="ArrowUp" size={18} strokeWidth={2.2} /></a>
+        </div>
+        <div class="see big"><p class="who">Your customer collects</p>
+          {parties.map((s, i) => <div class="hold ev" data-party-card={i} hidden={i !== 0}><img src={`/app-preview/${s.art}.webp`} width="900" height="549" alt="" loading="lazy" /><p style={{ color: s.ink, "--sh": s.shade }}><b>{s.name}</b><span data-shop-name>{shopName}</span></p></div>)}
+        </div>
+      </article>
+
+      <article class="t t-ours" data-tile="codes" role="tabpanel" id="fp-codes" aria-labelledby="ft-codes">
+        <div class="do">
+          <p class="who">Someone tries</p>
+          <h4>A screenshot of a friend's code.</h4>
+          <div class="form">
+            <div class="shot"><span class="qr" data-qr aria-hidden="true"></span><p><b>Saved a minute ago</b><span>Sent by a friend</span></p></div>
+            <button type="button" class="go" data-play><Icon name="ScanLine" size={19} /> <span>Try to scan it</span></button>
+          </div>
+          <p class="small">Each code works once and changes every 45 seconds. A double tap still counts once.</p>
+        </div>
+        <div class="see">
+          <p class="who">Your staff see</p>
+          <div class="ph app scan"><p class="appbar"><b>Scan a card</b><span data-shop-name>{shopName}</span></p>
+            <div class="finder" aria-hidden="true"><span class="qr" data-qr></span><i class="beam"></i></div>
+            <p class="joined no late later"><Icon name="ShieldX" size={24} /> <span><b>This code has expired</b>Ask for the live one. No stamp was added.</span></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="t t-ours" data-tile="setup" role="tabpanel" id="fp-setup" aria-labelledby="ft-setup">
+        <div class="do">
+          <p class="who">We do</p>
+          <h4>You run the shop. We do the setup.</h4>
+          <ol class="form jobs">{jobs.map((j, i) => <li style={{ "--i": i }}><i><Icon name="Check" size={19} strokeWidth={3} /></i>{j}</li>)}</ol>
+          <p class="small">Setup is free on both plans.</p>
+          <button type="button" class="go alone" data-play><Icon name="Play" size={18} /> <span>Play it again</span></button>
+        </div>
+        <div class="see big"><p class="who">You get</p>
+          <div class="poster"><p><b data-shop-name>{shopName}</b><span>Scan to get your stamp card</span></p><span class="qr" data-qr aria-hidden="true"></span><em>No app to install</em></div>
         </div>
       </article>
     </div>
-
-    <div class="strip">
-      <p>Names and numbers in these examples are samples.</p>
-      <p class="full"><span class="trail" data-trail aria-hidden="true">{[0, 1, 2, 3, 4, 5, 6].map(() => <i></i>)}</span><span data-full aria-live="polite">0 of 7 stamped</span><a href="#pilot">Make your card <Icon name="ArrowRight" size={18} strokeWidth={2.2} /></a></p>
-    </div>
-
-    <div class="every">
-      <h3 class="h3">The full list</h3>
-      <div>
-        {every.map((g) => <div><h4>{g.title}</h4><ul>{g.items.map((x) => <li><Icon name="Check" size={18} strokeWidth={2.6} />{x}</li>)}</ul></div>)}
-      </div>
-      <p>Setup is included too. We prepare your counter QR poster, add your menu and train your staff.</p>
-    </div>
+    <p class="sr" aria-live="polite" data-say></p>
+    <p class="fine">Shops, names, messages and numbers here are samples.</p>
   </div>
 </section>
 
 <style>
   .feat { background: #fff; }
-  .head { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 24px clamp(28px, 5vw, 90px); align-items: end; }
-  .tabs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-top: clamp(30px, 3.6vw, 54px); }
-  .tabs button { display: grid; justify-items: center; align-content: center; gap: 8px; min-height: 104px; padding: 12px 6px; border-radius: 18px; color: var(--color-forest); background: var(--color-paper); font-weight: 650; line-height: 1.15; transition: background-color .3s, color .3s, transform .35s var(--ease); }
-  .tabs button:hover { background: var(--color-line-mint); }
-  .tabs button:hover .face > :global(svg) { transform: rotate(-10deg) scale(1.14); }
-  .tabs button:active { transform: scale(.97); }
-  .tabs [aria-selected="true"], .tabs [aria-selected="true"]:hover { background: var(--color-forest-deep); color: #fff; }
-  .face { position: relative; display: grid; place-items: center; width: 44px; height: 44px; }
+  .head { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 24px clamp(28px, 5vw, 90px); align-items: end; }
+  .set { margin-top: clamp(28px, 3.2vw, 46px); }
+  .set + .set { margin-top: 26px; }
+  .set h3 { margin-bottom: 12px; font: 750 1.3rem/1.2 var(--font-display); letter-spacing: -.02em; color: var(--color-forest-deep); }
+  .tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .tiles button { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-content: start; align-items: center; gap: 8px 11px; padding: 16px 14px 17px; border-radius: 18px; text-align: left; background: var(--color-paper); color: var(--color-forest-deep); transition: background-color .3s, color .3s, transform .35s var(--ease), box-shadow .3s; }
+  .tiles b { font-weight: 700; line-height: 1.15; text-wrap: balance; }
+  .what { grid-column: 1 / -1; font-size: 1rem; line-height: 1.38; text-wrap: pretty; }
+  .face { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: var(--color-line-mint); color: var(--color-forest); transition: background-color .3s, color .3s; }
   .face > :global(svg) { transition: transform .4s var(--ease), opacity .2s; }
   .face :global(.done) { position: absolute; inset: 0; width: 44px; }
   .face :global(.done .well) { display: none; }
-  .face :global(.done .mark) { background: var(--color-lime); transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); transform: scale(2.2) rotate(-20deg); }
+  .face :global(.done .mark) { transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); transform: scale(2.2) rotate(-20deg); }
   .face :global(.done.is-on .mark) { transform: rotate(-6deg); }
   .face:has(:global(.is-on)) > :global(svg) { opacity: 0; }
-  .board { margin-top: 12px; border-radius: 32px; overflow: hidden; }
-  @media (scripting: enabled) { .t:not(.is-open) { display: none; } }
-  .t.is-new { animation: turn .55s var(--ease); }
-  @keyframes turn { from { opacity: 0; transform: translateY(18px); } }
-  .t { --well: #D9F99D; position: relative; display: grid; grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1.25fr); gap: 0 clamp(32px, 6vw, 110px); min-height: 520px; padding: clamp(24px, 3.4vw, 54px); background: var(--color-forest-deep); color: #F0FDF4; }
-  .t-shop { display: block; background: var(--color-forest); }
-  .t-team { background: var(--color-line-mint); color: var(--color-forest-deep); }
-  .t-news { background: var(--color-forest); }
-  .t-refer { background: var(--color-emerald); }
-  .t-days { background: var(--color-paper); color: var(--color-forest-deep); }
-  .t-own { background: var(--color-forest); }
-  .t :focus-visible { outline-color: currentColor; }
-  .t > h3 { font-size: clamp(2rem, 3.1vw, 2.9rem); line-height: 1.02; letter-spacing: -.035em; align-self: end; }
-  .t > h3 + p { margin-top: 16px; max-width: 30em; text-wrap: pretty; grid-area: 2 / 1; }
-  .t-team, .t-days { --on: var(--color-forest); --on-ink: #fff; }
-  .demo { grid-area: 1 / 2 / 3 / 3; align-self: center; width: 100%; }
-  .t > h3 { grid-area: 1 / 1; }
-  .t-team .demo, .t-refer .demo, .t-own .demo { max-width: 460px; justify-self: center; }
+  .tiles button:hover { background: var(--color-line-mint); transform: translateY(-3px); }
+  .tiles button:hover .face > :global(svg) { transform: rotate(-10deg) scale(1.14); }
+  .tiles button:active { transform: scale(.97); }
+  .set-ours button { background: var(--color-lime); }
+  .set-ours .face { background: var(--color-forest-deep); color: var(--color-lime); }
+  .set-ours button:hover { background: #CDF186; }
+  .tiles [aria-selected="true"], .tiles [aria-selected="true"]:hover { background: var(--color-forest-deep); color: #fff; box-shadow: 0 18px 26px -18px #043f2e; }
+  .tiles [aria-selected="true"] .face { background: #F0FDF426; color: var(--color-lime); }
 
+  .board { margin-top: 14px; border-radius: 32px; overflow: hidden; scroll-margin-top: 96px; }
+  @media (scripting: enabled) { .t:not(.is-open) { display: none; } }
+  .t { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 100px); align-items: center; min-height: 600px; padding: 0 clamp(24px, 5vw, 84px); background: var(--color-forest-deep); color: #F0FDF4; }
+  .t :focus-visible { outline-color: var(--color-lime); }
+  .t.is-new > * { animation: turn .55s var(--ease) backwards; }
+  .t.is-new > * + * { animation-delay: .08s; }
+  @keyframes turn { from { opacity: 0; transform: translateY(22px); } }
+  .t-ours { background: var(--color-forest); }
+  .t-shop { display: block; padding-block: clamp(24px, 3.4vw, 54px); }
+  .t-team { --on: var(--color-lime); --on-ink: var(--color-forest-deep); }
+  .do { padding-block: 44px; max-width: 520px; width: 100%; }
+  .who { font-weight: 650; color: var(--color-lime); }
+  h4 { margin: 6px 0 22px; font: 750 clamp(1.6rem, 2.5vw, 2.3rem)/1.08 var(--font-display); letter-spacing: -.03em; text-wrap: balance; }
+  .form { padding: 18px; border-radius: 22px; background: #fff; color: var(--color-ink); box-shadow: 0 26px 40px -28px #000c; }
+  .row { display: flex; gap: 14px; padding: 9px 4px 11px; border-bottom: 1px solid var(--color-line); line-height: 1.35; }
+  .row span { flex: 0 0 5.6em; color: var(--color-ink-muted); }
+  .row b { font-weight: 650; }
+  .t-team .row span { flex-basis: 7.2em; }
+  .msg { margin-top: 14px; padding: 14px 16px; border-radius: 15px; background: var(--color-paper); font-weight: 600; line-height: 1.4; }
+  .go { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 54px; margin-top: 14px; border-radius: 14px; background: var(--color-emerald); color: #fff; font-weight: 700; transition: background-color .25s, transform .3s var(--ease); }
+  .go:hover { background: var(--color-forest); }
+  .go:active { transform: scale(.97); }
+  .go.alone { width: auto; padding: 0 22px; background: #F0FDF4; color: var(--color-forest-deep); }
+  .form :focus-visible { outline-color: var(--color-emerald); }
+  .small { margin-top: 16px; line-height: 1.45; color: #DDF3E6; text-wrap: pretty; }
+  .small.in { margin: 12px 4px 2px; color: var(--color-ink-muted); }
+  .link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 12px; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+
+  /* The phone runs off the bottom of the board. */
+  .see { align-self: end; justify-self: center; width: min(100%, 372px); padding-top: 34px; }
+  .see > .who { margin-bottom: 14px; text-align: center; }
+  .see.big { align-self: center; width: 100%; padding-block: 34px; }
+  .ph { height: 510px; padding: 30px 16px 0; overflow: hidden; border: 10px solid #0c1311; border-bottom: 0; border-radius: 52px 52px 0 0; box-shadow: 0 -10px 60px -20px #0008; }
+  .lock { background: linear-gradient(165deg, #0B6B50, #22B07D); color: #fff; }
+  .clock { display: grid; justify-items: center; font-weight: 600; }
+  .clock b { font: 750 5.4rem/1 var(--font-display); letter-spacing: -.04em; }
+  .note { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding: 13px 14px; border-radius: 20px; background: #F7FAF8; color: var(--color-ink); line-height: 1.32; }
+  .note img { width: 46px; height: 46px; object-fit: cover; border-radius: 11px; }
+  .note p { flex: 1; display: grid; grid-template-columns: 1fr auto; font-size: 1rem; }
+  .note time { color: var(--color-ink-muted); }
+  .note p span { grid-column: 1 / -1; }
+  .gift { display: flex; align-items: center; gap: 14px; margin-top: 12px; padding: 18px; border-radius: 20px; background: var(--color-lime); color: var(--color-forest-deep); }
+  .gift span, .gift b { display: block; line-height: 1.3; }
+  .app { background: #F3F7F5; color: var(--color-ink); }
+  .appbar { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 4px 4px 14px; }
+  .appbar b { font: 750 1.3rem/1.15 var(--font-display); letter-spacing: -.02em; overflow-wrap: anywhere; }
+  .appbar span { flex: none; max-width: 48%; font-size: .97rem; color: var(--color-ink-muted); overflow-wrap: anywhere; }
+  .pic { width: 100%; height: auto; border-radius: 13px; }
+
+  /* Things that arrive. Without scripts everything is already there. */
+  .now { display: none; }
+  @media (scripting: enabled) {
+    .late { opacity: 0; transform: translateY(-34px) scale(.94); }
+    .is-done .late { opacity: 1; transform: none; transition: transform .7s cubic-bezier(.3, 1.35, .5, 1) .1s, opacity .3s .1s; }
+    .later { transform: translateY(30px); }
+    .is-done .later { transition-delay: .75s; }
+    .is-done .slow { transition-delay: 1.5s; }
+  }
+  .is-done .was { display: none; }
+  .is-done .now { display: revert; }
+
+  .map { position: relative; height: 190px; overflow: hidden; border-radius: 15px; }
+  .map svg:first-child { width: 100%; height: 100%; }
+  .zone { position: absolute; left: 62%; top: 30%; width: 150px; height: 150px; margin: -75px; border-radius: 50%; background: #04785726; box-shadow: inset 0 0 0 2px #04785766; }
+  .here { position: absolute; left: 62%; top: 30%; display: grid; place-items: center; width: 44px; height: 44px; margin: -22px; border-radius: 14px; background: var(--color-forest); color: #fff; }
+  .walker { position: absolute; left: 0; top: 71%; display: grid; place-items: center; width: 44px; height: 44px; margin-top: -22px; border: 3px solid #fff; border-radius: 50%; background: var(--color-lime); color: var(--color-forest-deep); font-weight: 700; font-size: .92rem; transform: translateX(10px); }
+  .is-done .zone { animation: pulse 1s 1.35s var(--ease); }
+  .is-done .walker { transform: translateX(clamp(150px, 19vw, 250px)); transition: transform 1.6s cubic-bezier(.45, 0, .4, 1); }
+  @keyframes pulse { 40% { transform: scale(1.2); background: #04785752; } }
+
+  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; padding: 12px 0; border-bottom: 1px solid var(--color-line); }
+  .week i { display: grid; place-items: center; height: 38px; border-radius: 10px; background: #EEF2F0; font-style: normal; font-weight: 700; color: var(--color-ink-muted); }
+  .week .on { background: var(--color-forest); color: #fff; }
+  .count { display: flex; justify-content: space-between; align-items: center; min-height: 58px; }
+  .count b { font: 750 1.5rem/1 var(--font-display); }
+  .count em { padding: 5px 12px; border-radius: 9px; background: var(--color-lime); color: var(--color-forest-deep); font-style: normal; font-weight: 700; }
+  .grid5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+  .grid5 i { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 26%; box-shadow: inset 0 0 0 1.5px #3A211455; color: #3A2114; }
+  .grid5 .on, .is-done .grid5 .land { background: #F0C98B; box-shadow: none; }
+  .is-done .grid5 .land { animation: land .5s calc(.3s + var(--i) * .22s) cubic-bezier(.3, 1.5, .5, 1) backwards; }
+  @keyframes land { from { transform: scale(2.4) rotate(-22deg); opacity: 0; } }
+
+  .pair { position: relative; height: 128px; }
+  .pair figure { position: absolute; left: 4px; top: 0; width: min(138px, 45%); text-align: center; font-weight: 650; }
+  .pair figure + figure { left: auto; right: 4px; }
+  .pair img { width: 100%; height: auto; border-radius: 9px; box-shadow: 0 10px 16px -10px #0008; }
+  .ph .bubble { width: fit-content; max-width: 90%; padding: 13px 16px; border-radius: 19px 19px 19px 5px; background: var(--color-line-mint); line-height: 1.4; }
+  .joined { display: flex; align-items: center; gap: 13px; margin-top: 14px; padding: 15px 16px; border-radius: 18px; background: var(--color-lime); color: var(--color-forest-deep); line-height: 1.35; }
+  .joined b { display: block; }
+  .joined.no { background: #FBE3DC; color: #7A1D0C; }
+
+  .ask-card { display: grid; justify-items: center; margin-top: 16px; padding: 20px 16px 14px; border-radius: 20px; background: #fff; }
+  .ask-card > b { font: 750 1.3rem/1.2 var(--font-display); }
+  .stars { display: flex; gap: 5px; margin: 12px 0 8px; color: #9CA9A2; }
+  .is-done .stars i { color: #E2A32B; transition: color .1s calc(.3s + var(--i) * .13s); animation: hop .4s calc(.3s + var(--i) * .13s) var(--ease); }
+  .is-done .stars :global(svg) { fill: currentColor; fill-opacity: 1; }
+  .stars :global(svg) { fill-opacity: 0; }
+  @keyframes hop { 40% { transform: translateY(-9px) scale(1.15); } }
+  .tell { display: flex; align-items: center; gap: 6px; min-height: 44px; color: var(--color-emerald); font-weight: 700; }
+
+  .level { display: grid; justify-items: center; padding: 26px 16px 22px; border-radius: 22px; background: #DDE5E8; color: #33454E; transition: background-color .6s .2s, color .4s; }
+  .level b { font: 800 2.7rem/1.1 var(--font-display); letter-spacing: -.03em; }
+  .is-done .level { background: #F3D489; color: #59390A; }
+  .is-done .level > :global(svg) { animation: land .6s .25s cubic-bezier(.3, 1.5, .5, 1) backwards; }
+  .climb { height: 12px; margin-top: 16px; overflow: hidden; border-radius: 9px; background: #DCE6E1; }
+  .climb i { display: block; height: 100%; border-radius: inherit; background: var(--color-emerald); transform: scaleX(.88); transform-origin: left; }
+  .is-done .climb i { transform: none; transition: transform .6s var(--ease); }
+
+  .kinds { display: grid; gap: 4px; }
+  .kinds button { display: grid; grid-template-columns: 7.4em minmax(0, 1fr) 2em; align-items: center; gap: 12px; min-height: 48px; padding: 0 12px; border-radius: 12px; text-align: left; font-weight: 650; }
+  .kinds button:hover { background: var(--color-paper); }
+  .kinds [aria-pressed="true"] { background: var(--color-line-mint) !important; }
+  .kinds i { height: 12px; border-radius: 9px; background: var(--color-emerald); transform: scaleX(var(--v)); transform-origin: left; }
+  .kinds b { text-align: right; }
+  .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ways.three { grid-template-columns: repeat(3, 1fr); margin-bottom: 8px; }
+  .ways button { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; border-radius: 12px; background: var(--color-paper); font-weight: 650; transition: background-color .25s, color .25s; }
+  .ways [aria-pressed="true"] { background: var(--color-forest); color: #fff; }
+  .t[data-ch="text"] .as-email, .t[data-ch="email"] .as-text { display: none; }
+  .letter { display: grid; gap: 6px; padding: 16px; border-radius: 18px; background: #fff; line-height: 1.4; }
+  .letter strong { font: 750 1.4rem/1.15 var(--font-display); }
+  .letter img { width: 100%; height: auto; margin-block: 6px; border-radius: 11px; }
+
+  .looks { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; padding-top: 12px; }
+  .looks button { display: grid; place-items: center; min-height: 48px; padding: 3px; border-radius: 10px; box-shadow: inset 0 0 0 2px transparent; }
+  .looks img { width: 100%; height: auto; border-radius: 6px; transition: transform .3s var(--ease); }
+  .looks button:hover img { transform: scale(1.07); }
+  .looks [aria-pressed="true"] { box-shadow: inset 0 0 0 2.5px var(--color-emerald); }
+  .hold { width: 100%; height: auto; border-radius: 4%/6.5%; box-shadow: 0 44px 60px -34px #000c; transform: rotate(-3deg); }
+  .hold.is-dealt { animation: deal .7s var(--ease); }
+  @keyframes deal { from { transform: rotate(9deg) translate(70px, 40px); opacity: 0; } }
+  .ev { position: relative; container-type: inline-size; aspect-ratio: 1.64; overflow: hidden; }
+  .ev img { width: 100%; height: 100%; object-fit: cover; }
+  .ev p { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 6%; background: linear-gradient(90deg, rgb(var(--sh) / .8), transparent 74%); }
+  .ev b { max-width: 60%; font: 750 9.4cqw/1 var(--font-display); letter-spacing: -.03em; }
+  .ev span { font-weight: 650; }
+
+  .qr { display: block; aspect-ratio: 1; background: #fff center / contain no-repeat; image-rendering: pixelated; }
+  .shot { display: flex; align-items: center; gap: 16px; padding: 12px; border-radius: 15px; background: var(--color-paper); }
+  .shot .qr { width: 92px; border: 6px solid #fff; border-radius: 10px; }
+  .shot p > * { display: block; line-height: 1.4; }
+  .finder { position: relative; width: 220px; margin: 6px auto 22px; padding: 20px; border-radius: 26px; background: #10211B; overflow: hidden; }
+  .finder .qr { border-radius: 8px; transition: opacity .3s .7s; }
+  .is-done .finder .qr { opacity: .3; }
+  .beam { position: absolute; left: 12px; right: 12px; top: 14px; height: 4px; border-radius: 4px; background: var(--color-lime); box-shadow: 0 0 18px 3px #D9F99D99; opacity: 0; }
+  .is-done .beam { animation: beam .8s ease-in-out; }
+  @keyframes beam { 0% { opacity: 1; } 90% { opacity: 1; transform: translateY(186px); } 100% { opacity: 0; transform: translateY(186px); } }
+
+  .jobs { display: grid; }
+  .jobs li { display: flex; align-items: center; gap: 14px; min-height: 54px; font-weight: 650; }
+  .jobs li + li { border-top: 1px solid var(--color-line); }
+  .jobs i { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; box-shadow: inset 0 0 0 2px var(--color-line-mint); color: transparent; }
+  @media (scripting: none) { .jobs i { background: var(--color-emerald); color: #fff; } }
+  .is-done .jobs i { background: var(--color-emerald); color: #fff; box-shadow: none; animation: land .5s calc(.2s + var(--i) * .4s) cubic-bezier(.3, 1.5, .5, 1) backwards; }
+  .poster { display: grid; justify-items: center; gap: 18px; width: min(100%, 330px); margin-inline: auto; padding: 30px 26px 24px; border-radius: 24px; background: #F0FDF4; color: var(--color-forest-deep); text-align: center; transform: rotate(2.5deg); box-shadow: 0 44px 60px -34px #000c; }
+  .poster b { display: block; font: 800 1.9rem/1.05 var(--font-display); letter-spacing: -.03em; overflow-wrap: anywhere; }
+  .poster span:not(.qr) { display: block; margin-top: 8px; }
+  .poster .qr { width: 210px; border: 12px solid #fff; border-radius: 18px; }
+  .poster em { font-style: normal; font-weight: 700; }
+
+  .demo { width: 100%; padding-block: 44px; }
+  .t-team .demo { max-width: 440px; justify-self: center; }
   .picks { display: flex; flex-wrap: wrap; gap: 8px; }
   .picks button, .act { min-height: 46px; padding: 0 1em; border-radius: 12px; font-weight: 650; background: color-mix(in srgb, currentColor 13%, transparent); transition: background-color .25s, color .25s, transform .3s var(--ease); }
   .picks button:hover, .act:hover { background: color-mix(in srgb, currentColor 22%, transparent); }
@@ -185,22 +531,6 @@ const list = [["Ana Reyes", 24], ["Ben Cruz", 17], ["Carlo Tan", 12], ["Dina Lop
   .picks button[aria-pressed="true"] { background: var(--on, #F0FDF4); color: var(--on-ink, var(--color-forest-deep)); }
   .act { background: #F0FDF4; color: var(--color-forest-deep); }
   .act:hover { background: #fff; }
-  .note { margin-top: 12px; font-weight: 600; }
-  .tag { display: inline-block; padding: 1px 9px; border-radius: 7px; background: #F0FDF4; color: var(--color-forest-deep); font-weight: 650; font-size: .92rem; white-space: nowrap; }
-
-  .track { display: grid; grid-template-columns: repeat(10, 1fr); gap: clamp(4px, .7vw, 10px); max-width: 640px; }
-  .track i { aspect-ratio: 1; border-radius: 26%; box-shadow: inset 0 0 0 1.5px #F0FDF455; position: relative; }
-  .track i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--color-lime); transform: scale(0); transition: transform .45s cubic-bezier(.3, 1.5, .5, 1), background-color .3s; transition-delay: calc(var(--n, 0) * 28ms); }
-  .track i.on::after { transform: none; }
-  .track.is-old i::after { background: #86B89F; }
-  .bubble { position: relative; max-width: 640px; min-height: 78px; margin: 22px 0 20px; padding: 13px 18px; border-radius: 16px; background: #fff; color: var(--color-ink); line-height: 1.4; }
-  .bubble::before { content: ""; position: absolute; top: -6px; left: clamp(14px, calc(var(--tail, 85%) - 8px), calc(100% - 30px)); width: 16px; height: 16px; rotate: 45deg; background: inherit; border-radius: 3px; }
-  .bubble b { display: block; }
-  .bubble { transition: translate .5s var(--ease); }
-  .is-peek .bubble { translate: 0 -6px; }
-  .bubble.is-new { animation: arrive .5s var(--ease); }
-  @keyframes arrive { from { opacity: 0; transform: translateY(14px) scale(.96); } }
-
   .ask { font-weight: 650; margin-bottom: 10px; }
   .t-team .picks button { flex: 1; }
   .pin { display: flex; justify-content: center; gap: 16px; margin: 26px 0 8px; }
@@ -212,158 +542,138 @@ const list = [["Ana Reyes", 24], ["Ben Cruz", 17], ["Carlo Tan", 12], ["Dina Lop
   .given { width: min(78%, 290px); margin: 20px auto; }
   .given :global(.mark) { transform: scale(1.9) rotate(-16deg); transition: transform .3s cubic-bezier(.5, 0, .6, 1.4); }
   .given :global(.is-on .mark) { transform: none; }
-  .log { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; padding: 7px 7px 7px 18px; border-radius: 16px; background: #fff; font-weight: 650; line-height: 1.25; }
+  .log { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; padding: 7px 7px 7px 18px; border-radius: 16px; background: #fff; color: var(--color-forest-deep); font-weight: 650; line-height: 1.25; }
   .log button { min-height: 46px; min-width: 104px; border-radius: 11px; background: var(--color-forest-deep); color: #fff; }
   .log button b { display: inline-block; min-width: 1.3em; font-variant-numeric: tabular-nums; }
 
-  .people { display: grid; grid-template-columns: repeat(6, minmax(0, 46px)); gap: 9px; margin-bottom: 20px; }
-  .people i { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; font-style: normal; font-weight: 650; font-size: .95rem; background: #F0FDF4; color: var(--color-forest-deep); opacity: .28; transform: scale(.84); transition: opacity .3s, transform .45s cubic-bezier(.3, 1.5, .5, 1); }
-  .people i.on { opacity: 1; transform: none; }
-  .people i { translate: 0 calc(var(--near, 0) * -11px); }
-
-  .pair { position: relative; height: 176px; margin-bottom: 18px; }
-  .pair figure { position: absolute; left: 0; top: 0; width: 118px; z-index: 1; transition: transform .7s var(--ease), opacity .3s; }
-  .pair img { width: 100%; height: auto; border-radius: 8px; }
-  .pair figcaption { margin-top: 5px; font-weight: 650; }
-  .pair figure + figure { z-index: 0; opacity: 0; }
-  .pair:not([data-at="0"]) figure + figure { opacity: 1; transform: translateX(134px); }
-  .is-peek .pair figure { transform: translate(5px, 3px) rotate(6deg); }
-  .is-peek .pair figure + figure { opacity: .4; transform: translate(129px, 3px) rotate(-6deg); }
-  .is-peek .pair:not([data-at="0"]) figure + figure { opacity: 1; transform: translate(129px, 3px) rotate(-6deg); }
-  .invite { position: absolute; z-index: 2; left: 40px; top: 16px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--color-lime); color: var(--color-forest-deep); opacity: 0; }
-  .pair p { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 11px 15px; border-radius: 13px; background: #fff; color: var(--color-ink); font-weight: 600; line-height: 1.3; opacity: 0; transform: translateY(26px); transition: transform .6s var(--ease), opacity .25s; }
-  .pair[data-at="2"] p { opacity: 1; transform: none; }
-
-  .t-days .demo { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(150px, 1fr); gap: clamp(20px, 3vw, 48px); align-items: end; }
+  .t-days .demo { display: grid; grid-template-columns: minmax(0, 1fr) 124px; gap: clamp(18px, 2.2vw, 34px); align-items: end; }
   .bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: clamp(4px, .6vw, 10px); }
-  .bars button { display: grid; grid-template-rows: 220px auto; gap: 7px; min-width: 0; font-weight: 600; }
-  .bars i { display: block; transform: scaleY(calc(var(--v) + var(--near, 0) * .075)); transform-origin: bottom; border-radius: 9px; background: #9CCDB4; transition: background-color .3s, transform .35s var(--ease); }
-  .bars button:hover i { background: #5FAE8B; }
-  .bars [aria-pressed="true"] i { background: var(--color-emerald); }
+  .bars button { display: grid; grid-template-rows: 260px auto; gap: 7px; min-width: 0; font-weight: 600; }
+  .bars i { display: block; transform: scaleY(calc(var(--v) + var(--near, 0) * .075)); transform-origin: bottom; border-radius: 9px; background: #5FA184; transition: background-color .3s, transform .35s var(--ease); }
+  .bars button:hover i { background: #8CCBAE; }
+  .bars [aria-pressed="true"] i { background: var(--color-lime); }
   .who p { font-weight: 600; }
   .who p b { display: block; font: 700 4.2rem/.9 var(--font-display); letter-spacing: -.05em; }
   .who ol { display: grid; margin: 14px 0 8px; font-weight: 650; }
-  .who li { padding: 5px 0; border-top: 1px solid #065F462b; }
+  .who li { padding: 5px 0; border-top: 1px solid #F0FDF433; }
 
-  .file { position: relative; height: 212px; margin-bottom: 18px; }
-  .sheet { height: 100%; padding: 6px; border-radius: 18px; background: #F0FDF4; color: var(--color-forest-deep); transition: transform .55s var(--ease), opacity .3s; }
-  .sheet span { position: relative; display: flex; align-items: center; gap: 12px; height: 50px; padding: 0 12px 0 8px; border-radius: 13px; font-weight: 650; transition: background-color .25s; }
-  .sheet span + span::before { content: ""; position: absolute; top: 0; left: 56px; right: 12px; height: 1px; background: #065F4626; }
-  .sheet i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--color-line-mint); font-style: normal; font-size: .9rem; transition: background-color .25s, transform .4s cubic-bezier(.3, 1.6, .5, 1); }
-  .sheet em { margin-left: auto; font-style: normal; font-weight: 500; }
-  @media (hover: hover) {
-    .sheet span:hover { background: var(--color-line-mint); }
-    .sheet span:hover i { background: var(--color-lime); transform: scale(1.1); }
-  }
-  .file b { position: absolute; left: 0; right: 0; top: 62px; display: flex; align-items: center; gap: 12px; height: 88px; padding: 0 20px; border-radius: 18px; background: var(--color-lime); color: var(--color-forest-deep); font-size: 1.1rem; opacity: 0; transform: scale(.8); pointer-events: none; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1), opacity .25s; }
-  /* The whole list folds down into the file. */
-  .file.is-file .sheet { transform: scale(.9, .3); opacity: 0; pointer-events: none; }
-  .file.is-file b { opacity: 1; transform: none; transition-delay: .2s; }
 
-  .strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 40px; margin-top: 26px; }
-  .strip > p:first-child { max-width: 38em; }
-  .full { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-weight: 650; }
-  .full a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--color-emerald); text-decoration: underline; text-underline-offset: 4px; }
-  .trail { display: flex; gap: 5px; }
-  .trail i { width: 20px; height: 20px; border-radius: 6px; box-shadow: inset 0 0 0 1.5px #065F4666; transition: background-color .3s, scale .4s cubic-bezier(.3, 1.6, .5, 1); }
-  .trail i.on { background: var(--color-emerald-bright); box-shadow: none; animation: pop .45s var(--ease); }
-  @keyframes pop { 40% { scale: 1.45; } }
-  .strip > p:first-child { color: var(--color-ink-muted); }
-  .every { margin-top: clamp(44px, 5vw, 76px); }
-  .every > div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px clamp(24px, 3vw, 48px); margin-top: 24px; }
-  .every h4 { padding-top: 14px; border-top: 3px solid var(--color-emerald); font-weight: 700; font-size: 1.1rem; }
-  .every ul { display: grid; gap: 9px; margin-top: 12px; }
-  .every li { display: flex; gap: 9px; line-height: 1.35; }
-  .every li :global(svg) { margin-top: 3px; color: var(--color-emerald); }
-  .every > p { margin-top: 30px; font-weight: 650; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .fine { margin-top: 18px; color: var(--color-ink-muted); font-size: 1rem; }
 
-  .t > h3 { text-wrap: balance; }
-  /* With the whole width to itself, each demo can be bigger. */
-  @media (width >= 900px) {
-    .people { grid-template-columns: repeat(6, minmax(0, 76px)); gap: 14px; margin-bottom: 28px; }
-    .people i { font-size: 1.15rem; }
-    .t-news .note { font-size: 1.2rem; }
-    .pair { height: 262px; margin-bottom: 24px; }
-    .pair figure { width: 200px; }
-    .pair:not([data-at="0"]) figure + figure { transform: translateX(226px); }
-    .is-peek .pair figure + figure, .is-peek .pair:not([data-at="0"]) figure + figure { transform: translate(220px, 3px) rotate(-6deg); }
-    .invite { left: 80px; top: 40px; }
-    .bars button { grid-template-rows: 300px auto; }
-  }
-  @media (width < 900px) {
-    .t { display: flex; flex-direction: column; min-height: 0; padding: 24px 20px; }
-    .t > h3 { align-self: start; }
-    .demo { padding-top: 26px; }
-    .every > div { grid-template-columns: 1fr 1fr; }
-    .tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .tabs button { min-height: 92px; font-size: .95rem; }
-  }
-  @media (width < 700px) {
+  @media (width < 1200px) { .t-days .demo { grid-template-columns: minmax(0, 1fr); } .t-days .bars { gap: 4px; } .what { display: none; } .tiles button { grid-template-columns: 44px minmax(0, 1fr); align-content: center; padding: 11px 12px; } }
+  @media (width < 1000px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } .t { gap: 32px; padding-inline: 26px; } }
+  @media (width < 760px) {
     .head { grid-template-columns: minmax(0, 1fr); }
+    .tiles { grid-template-columns: 1fr 1fr; gap: 7px; }
+    .tiles button { grid-template-columns: 38px minmax(0, 1fr); gap: 9px; min-height: 62px; padding: 9px 10px; font-size: 1rem; }
+    .set-ours button:last-child, .set-all button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .face, .face :global(.done) { width: 38px; height: 38px; }
     .board { border-radius: 26px; }
-    .tabs { gap: 6px; }
-    .tabs button { font-size: .875rem; }
-    .tabs button:last-child { grid-column: span 2; }
-    .t-days .demo { grid-template-columns: minmax(0, 1fr); }
-    .bars { gap: 0; margin-inline: -9px; }
+    .t { grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 0; padding-inline: 18px; }
+    .do { padding-block: 26px 0; }
+    .form { padding: 14px; }
+    .ways.three button { font-size: .95rem; letter-spacing: -.01em; }
+    .ph { height: 470px; }
+    .row span { flex-basis: 4.2em; }
+    .demo { padding-block: 26px; }
+    .walker { --x: 150px; }
+    .is-done .walker { transform: translateX(46vw); }
+    .bars { gap: 0; margin-inline: -6px; }
     .bars button { grid-template-rows: 130px auto; }
     .bars i { margin-inline: 3px; }
-    .picks:not(.two) { display: grid; grid-template-columns: 1fr 1fr; }
-    .t-team .picks { grid-template-columns: repeat(3, 1fr); }
-    .bubble { min-height: 100px; }
+    .t-team .picks { display: grid; grid-template-columns: repeat(3, 1fr); }
   }
-  @media (width < 480px) { .every > div { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
 <script>
-  import { hop, land, inkOn, peek, near, carry, still } from "../scripts/touch";
+  import { land, inkOn, near, carry, still } from "../scripts/touch";
 
   const root = document.querySelector<HTMLElement>("#features")!;
   const $ = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
   const $$ = <T extends HTMLElement = HTMLElement>(s: string) => [...root.querySelectorAll<T>(s)];
-  const restart = (el: HTMLElement) => { el.classList.remove("is-new"); void el.offsetWidth; el.classList.add("is-new"); };
   const press = (all: HTMLElement[], one?: HTMLElement) => all.forEach((b) => b.setAttribute("aria-pressed", String(b === one)));
+  const tile = (id: string) => $(`[data-tile="${id}"]`);
 
-  // Tabs: arrows move between them, as people using a keyboard expect.
+  // Trying a feature stamps its tile.
   const tabs = $$<HTMLButtonElement>("[data-tab]");
-  const open = (b: HTMLButtonElement) => {
-    tabs.forEach((x) => { x.setAttribute("aria-selected", String(x === b)); x.tabIndex = x === b ? 0 : -1; });
-    $$("[data-tile]").forEach((p) => { const on = p.dataset.tile === b.dataset.tab; p.classList.toggle("is-open", on); p.classList.toggle("is-new", on); });
+  function done(id: string) {
+    const stamp = $(`[data-tab="${id}"] .done`);
+    if (stamp.classList.contains("is-on")) return;
+    stamp.classList.add("is-on"); inkOn(stamp, 50);
+    if (tabs.every((t) => t.querySelector(".done.is-on"))) setTimeout(() => window.__sulitapCelebrate?.(stamp, true), 260);
+  }
+
+  // Plays what happens. The first time by itself, then again on every press.
+  let wait = 0;
+  function play(panel: HTMLElement, byHand = false) {
+    clearTimeout(wait);
+    panel.classList.remove("is-done"); void panel.offsetWidth;
+    wait = window.setTimeout(() => {
+      panel.classList.add("is-done");
+      if (!byHand) return;
+      done(panel.dataset.tile!);
+      $("[data-say]").textContent = [...panel.querySelectorAll<HTMLElement>(".late, .now")].filter((e) => e.offsetParent).map((e) => e.innerText).join(". ") || [...panel.querySelectorAll("li")].map((e) => e.textContent).join(". ");
+    }, still ? 0 : 60);
+  }
+  $$("[data-play]").forEach((b) => b.addEventListener("click", () => play(b.closest<HTMLElement>("[data-tile]")!, true)));
+  const auto = (panel: HTMLElement) => {
+    clearTimeout(wait);
+    if (panel.querySelector("[data-play]") && !panel.classList.contains("is-done")) wait = window.setTimeout(() => play(panel), still ? 0 : 900);
   };
+
+  // Arrow keys move through all the features, as people using a keyboard expect.
+  function open(b: HTMLButtonElement) {
+    tabs.forEach((x) => { x.setAttribute("aria-selected", String(x === b)); x.tabIndex = x === b ? 0 : -1; });
+    $$("[data-tile]").forEach((p) => { const on = p.dataset.tile === b.dataset.tab; p.classList.toggle("is-open", on); p.classList.toggle("is-new", on); if (!on) p.classList.remove("is-done"); });
+    const panel = tile(b.dataset.tab!);
+    if (panel.querySelector("[data-qr]")) codes();
+    auto(panel);
+  }
+  const board = $("[data-board]");
   tabs.forEach((b, i) => {
-    b.addEventListener("click", () => open(b));
+    b.addEventListener("click", () => {
+      open(b);
+      // When the demo is below the screen, bring it up.
+      const top = board.getBoundingClientRect().top;
+      if (top > innerHeight * (innerWidth < 760 ? .3 : .62)) window.__sulitapScrollTo ? window.__sulitapScrollTo(scrollY + top - 96) : board.scrollIntoView();
+    });
     b.addEventListener("keydown", (e) => {
-      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      const to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
       if (to === undefined) return;
       e.preventDefault(); const next = tabs[(to + tabs.length) % tabs.length]; open(next); next.focus();
     });
   });
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); auto($("[data-tile].is-open")); } }, { threshold: .35 }).observe(board);
 
-  // Trying a feature stamps its tab.
-  const trail = $$("[data-trail] i");
-  function done(name: string) {
-    const stamp = $(`[data-tab="${name}"] .done`);
-    if (stamp.classList.contains("is-on")) return;
-    stamp.classList.add("is-on"); inkOn(stamp, 50);
-    const n = $$(".done.is-on").length;
-    trail[n - 1].classList.add("on");
-    if (n === 7) setTimeout(() => window.__sulitapCelebrate?.(stamp, true), 260);
-    $("[data-full]").textContent = n === 7 ? "Card full." : `${n} of 7 stamped`;
+  // Sample codes, drawn only when one is needed.
+  let drawn = false;
+  async function codes() {
+    if (drawn || !window.__sulitapMakeQR) return;
+    drawn = true;
+    const src = await window.__sulitapMakeQR("SuliTap sample code");
+    $$("[data-qr]").forEach((q) => { q.style.backgroundImage = `url(${src})`; });
   }
 
-  $("[data-shop-menu]").addEventListener("tried", () => done("shop"));
+  tile("shop").querySelector("[data-shop-menu]")!.addEventListener("tried", () => done("shop"));
 
-  // Messages
-  const track = $("[data-track]"), marks = [...track.children] as HTMLElement[], bubble = $("[data-bubble]"), msgs = $$("[data-msg]");
-  marks.forEach((m, i) => m.style.setProperty("--n", String(i)));
-  msgs.forEach((b) => b.addEventListener("click", () => {
-    press(msgs, b);
-    marks.forEach((m, i) => m.classList.toggle("on", i < Number(b.dataset.at)));
-    track.classList.toggle("is-old", b.dataset.msg === "3");
-    bubble.querySelector("span")!.textContent = b.dataset.text!;
-    bubble.style.setProperty("--tail", `${Math.max(0, Number(b.dataset.at) - 1) * 10 + 5}%`);
-    land(marks[Number(b.dataset.at) - 1], 2.1);
-    restart(bubble); done("msg");
+  // Text or email
+  const ways = $$("[data-way]");
+  ways.forEach((b) => b.addEventListener("click", () => { press(ways, b); tile("mail").dataset.ch = b.dataset.way; play(tile("mail"), true); }));
+
+  // Card designs and events
+  const deal = (el: HTMLElement) => { el.classList.remove("is-dealt"); void el.offsetWidth; el.classList.add("is-dealt"); };
+  const looks = $$("[data-look]"), held = $<HTMLImageElement>("[data-look-out]");
+  looks.forEach((b) => b.addEventListener("click", async () => {
+    press(looks, b); $("[data-look-note]").textContent = b.dataset.note!;
+    held.src = b.dataset.look!; await held.decode().catch(() => {}); deal(held); done("design");
+  }));
+  const parties = $$("[data-party]");
+  parties.forEach((b) => b.addEventListener("click", () => {
+    press(parties, b);
+    $$("[data-party-info]").forEach((p) => { p.hidden = p.dataset.partyInfo !== b.dataset.party; });
+    $$("[data-party-card]").forEach((p) => { p.hidden = p.dataset.partyCard !== b.dataset.party; if (!p.hidden) deal(p); });
+    done("events");
   }));
 
   // Team
@@ -390,27 +700,6 @@ const list = [["Ana Reyes", 24], ["Ben Cruz", 17], ["Carlo Tan", 12], ["Dina Lop
     press(names); undo.hidden = true; log.textContent = "Stamp taken back.";
   });
 
-  // News
-  const who = $$("[data-who]"), people = $$("[data-people] i");
-  who.forEach((b) => b.addEventListener("click", () => {
-    press(who, b);
-    people.forEach((p) => p.classList.toggle("on", b.dataset.who === "all" || Number(p.dataset.away) >= 30));
-    hop(people.filter((p) => p.classList.contains("on")), 45, 12); // The news passes from one to the next.
-    $("[data-who-out]").textContent = `Goes to ${people.filter((p) => p.classList.contains("on")).length} customers`;
-    done("news");
-  }));
-
-  // Referral, then the review request
-  const pair = $("[data-pair]"), refer = $("[data-refer]"), referOut = $("[data-refer-out]");
-  const beats = [["Send Ana's invite", "Ana has her own invite code"], ["Ask for a Google review", "Ben joined with Ana's code"], ["Start again", "Sent after a few visits"]];
-  refer.addEventListener("click", () => {
-    const n = (Number(pair.dataset.at) + 1) % 3;
-    if (n === 1 && !still) $(".invite").animate(
-      [{ transform: "scale(.4)", opacity: 0 }, { transform: "translate(28px, -14px) rotate(-8deg)", opacity: 1, offset: 0.25 }, { transform: "translate(96px, -12px) rotate(10deg)", opacity: 1, offset: 0.7 }, { transform: "translate(134px, 8px) scale(.5) rotate(20deg)", opacity: 0 }],
-      { duration: 720, easing: "ease-in-out" });
-    pair.dataset.at = String(n); [refer.textContent, referOut.textContent] = beats[n]; done("refer");
-  });
-
   // Days
   const days = $$("[data-day]"), top = $("[data-top-list]");
   days.forEach((b) => b.addEventListener("click", () => {
@@ -426,15 +715,7 @@ const list = [["Ana Reyes", 24], ["Ben Cruz", 17], ["Carlo Tan", 12], ["Dina Lop
     land($("[data-visits]"), 1.12); done("days");
   }));
 
-  // Own data
-  near($("[data-people]"), people, 105);
   near($(".bars"), days, 190, true);
-  $$("[data-tile]").forEach((t) => peek(t, () => {
-    if (t.dataset.tile === "msg") hop(marks, 45);
-    if (t.dataset.tile === "own") hop($$(".sheet i"), 70, 5);
-    t.dispatchEvent(new Event("peek"));
-  }));
-
-  const file = $("[data-file]"), own = $("[data-own]");
-  own.addEventListener("click", () => { own.textContent = file.classList.toggle("is-file") ? "Show the list" : "Show the download"; done("own"); });
+  const kinds = $$("[data-kind-of]");
+  kinds.forEach((b) => b.addEventListener("click", () => { press(kinds, b); $("[data-kind-out]").textContent = b.dataset.text!; done("days"); }));
 </script>

@@ -46,7 +46,7 @@ import { cards } from "../data/cards";
 <style>
   .cards { padding-top: var(--section); background: #fff; }
   .head { display: grid; grid-template-columns: 1.5fr 1fr; gap: 32px; align-items: end; }
-  .rail { display: flex; gap: clamp(14px, 1.8vw, 28px); margin-top: clamp(30px, 4vw, 60px); padding: 40px max(var(--gutter), calc((100vw - 1480px) / 2 + var(--gutter))) 0; overflow-x: auto; overflow-y: hidden; cursor: grab; position: relative; z-index: 1; margin-bottom: clamp(-150px, -9vw, -74px); }
+  .rail { display: flex; gap: clamp(14px, 1.8vw, 28px); margin-top: clamp(30px, 4vw, 60px); padding: 40px max(var(--gutter), calc((100vw - 1560px) / 2 + var(--gutter))) 0; overflow-x: auto; overflow-y: hidden; cursor: grab; position: relative; z-index: 1; margin-bottom: clamp(-150px, -9vw, -74px); }
   .rail.is-drag { cursor: grabbing; }
   .rail button { flex: none; width: clamp(236px, 27vw, 420px); padding-bottom: 60px; cursor: inherit; transition: transform .7s var(--ease); transform: translateY(26px) scale(.94); }
   .rail img { width: 100%; border-radius: 4%/6.5%; box-shadow: 0 26px 40px -26px #043f2ecc; transition: transform .5s var(--ease); pointer-events: none; }
