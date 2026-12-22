@@ -1,0 +1,28 @@
+---
+const steps = [
+  { num: "01", title: "We set up your shop", desc: "We design your card, add your menu and hours, print your counter QR and train your staff." },
+  { num: "02", title: "Customers scan to join", desc: "Opens straight in Chrome or Safari — works on every ₱3,000 Android and iPhone with no Wallet app needed." },
+  { num: "03", title: "Flip, scan, stamp", desc: "The card flips to a 45-second QR. Cashiers scan right in their browser with a 4-digit PIN in under 10 seconds." },
+];
+---
+
+<section id="how-it-works" class="py-24 lg:py-32 bg-canvas">
+  <div class="max-w-7xl mx-auto px-6">
+    <div>
+      <p class="text-xs font-bold uppercase tracking-[0.16em] text-plum mb-4">How it works</p>
+      <h2 data-split-heading class="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-[-0.04em] leading-[0.95] text-plum-deep mb-16 max-w-4xl">
+        Fast at the counter. Built for Philippine phones.
+      </h2>
+    </div>
+
+    <div data-stagger-group data-stagger-delay="0.1" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {steps.map((s) => (
+        <div data-stagger-item data-spotlight-card class="spotlight-card rounded-[28px] bg-white border border-line p-7 sm:p-8 shadow-2xs hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+          <span class="font-display text-6xl font-extrabold plum-text leading-none">{s.num}</span>
+          <h3 class="font-display text-2xl font-bold tracking-tight text-plum-deep mt-6 mb-3">{s.title}</h3>
+          <p class="text-ink-muted leading-relaxed">{s.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

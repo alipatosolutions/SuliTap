@@ -1,0 +1,322 @@
+---
+import Icon from "./Icon.astro";
+
+const walletStack = [
+  { id: "linis", name: "Linis Laundry", img: "/app-preview/card-linis.jpg", qr: "/qr/qr-linis.svg" },
+  { id: "ganda", name: "Ganda Nail Studio", img: "/app-preview/card-ganda.jpg", qr: "/qr/qr-ganda.svg" },
+  { id: "panaderia", name: "Panaderia Luz", img: "/app-preview/card-panaderia.jpg", qr: "/qr/qr-panaderia.svg" },
+  { id: "perlas", name: "Perlas Milk Tea", img: "/app-preview/card-perlas.jpg", qr: "/qr/qr-perlas.svg" },
+];
+
+const heroShops = [
+  ...walletStack.map(({ id, name, qr }) => ({ id, name, qr })),
+  { id: "gupit", name: "Gupit Kanto", qr: "/qr/qr-gupit.svg" },
+  { id: "kapihan", name: "Kapihan Nene", qr: "/qr/qr-kapihan.svg" },
+];
+
+const goodToKnow = [
+  "14-day free trial",
+  "Works in Chrome & Safari (no Wallet app)",
+  "We design & set up your shop",
+  "GCash & Maya via QR Ph",
+  "Cancel anytime",
+];
+---
+
+<header class="relative pt-32 pb-20 lg:pt-40 lg:pb-24 overflow-hidden bg-canvas">
+  <!-- Cheerful soft sage (#BFEBDD), lavender (#A996FA), and cream (#EDE8FF) daylight glows -->
+  <div class="absolute -top-32 right-[-6%] w-[640px] h-[640px] rounded-full bg-sage/45 blur-[130px] pointer-events-none animate-ambient-drift"></div>
+  <div class="absolute top-28 left-[-10%] w-[540px] h-[540px] rounded-full bg-lavender/30 blur-[130px] pointer-events-none animate-ambient-drift" style="animation-delay: 4s"></div>
+  <div class="absolute bottom-0 right-[25%] w-[460px] h-[360px] rounded-full bg-cream/70 blur-[110px] pointer-events-none animate-ambient-drift" style="animation-delay: 7s"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-8 items-center">
+      <!-- Left: joyful bold headline -->
+      <div class="lg:col-span-7">
+        <div
+          data-hero-stagger
+          class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-plum/15 shadow-2xs mb-7"
+        >
+          <span class="w-2 h-2 rounded-full bg-plum animate-pulse"></span>
+          <span class="text-xs font-bold uppercase tracking-[0.12em] text-plum">
+            14-day free trial · Philippines
+          </span>
+        </div>
+
+        <h1
+          data-split-hero
+          class="font-display text-[3.4rem] sm:text-7xl lg:text-[5.75rem] font-extrabold tracking-[-0.045em] leading-[0.9] text-plum-deep mb-7"
+        >
+          Stamp cards your regulars actually{" "}
+          <span data-gradient-word class="plum-text">keep.</span>
+        </h1>
+
+        <p
+          data-hero-stagger
+          class="text-lg sm:text-xl text-ink-muted leading-relaxed max-w-xl mb-9"
+        >
+          A custom-textured card for your shop that opens straight in the
+          browser. No app download, no Apple or Google Wallet friction, set up
+          for you — from <strong class="text-plum-deep font-bold">₱299/month</strong> after a 14-day free trial.
+        </p>
+
+        <div
+          data-hero-stagger
+          class="flex flex-col sm:flex-row gap-3.5 mb-8"
+        >
+          <a
+            href="#pilot"
+            data-magnetic="0.24"
+            class="btn-sheen px-8 py-4 rounded-full bg-plum hover:bg-plum-dark text-white text-base font-bold inline-flex items-center justify-center gap-2 shadow-[0_14px_34px_-10px_rgba(106,69,245,0.5)] group"
+          >
+            Start 14-day free trial
+            <Icon name="ArrowRight" size={18} strokeWidth={2.4} class="group-hover:translate-x-1 transition-transform" />
+          </a>
+          <a
+            href="#live-demo"
+            data-magnetic="0.22"
+            class="px-8 py-4 rounded-full bg-white hover:bg-cream-soft hover:-translate-y-0.5 border border-plum/20 text-plum-deep text-base font-bold transition-all inline-flex items-center justify-center gap-2 shadow-2xs"
+          >
+            <Icon name="Sparkles" size={18} class="text-plum" />
+            Try a Live Card
+          </a>
+        </div>
+
+        <!-- "Good to know" Checkmark Strip -->
+        <div
+          data-hero-stagger
+          class="flex flex-wrap gap-x-5 gap-y-2.5 text-xs sm:text-[13px] font-semibold text-ink-muted"
+        >
+          {goodToKnow.map((item) => (
+            <span class="inline-flex items-center gap-1.5">
+              <Icon name="Check" size={14} strokeWidth={2.8} class="text-mint" />
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <!-- Right: Crisp Retina HTML "My cards" Wallet Phone on soft tinted aura -->
+      <div class="lg:col-span-5" data-hero-phone>
+        <div class="relative mx-auto max-w-[440px]">
+          <div class="absolute inset-x-4 top-12 bottom-12 rounded-[44px] bg-gradient-to-br from-cream via-sage/55 to-lavender/45 blur-2xl pointer-events-none"></div>
+
+          <!-- Authentic iPhone-proportioned My cards Device -->
+          <div class="relative z-10 mx-auto w-[286px] sm:w-[300px] rounded-[46px] bg-[#1e1a21] p-[7px] shadow-[0_36px_80px_-22px_rgba(28,18,64,0.34)] ring-1 ring-black/20">
+            <div class="rounded-[39px] overflow-hidden bg-[#eef0f3] text-[#111113]">
+              <!-- Authentic iOS Status Bar: Time · Dynamic Island · Signal · Wi-Fi · Battery -->
+              <div class="pt-2.5 pb-1.5 px-5 bg-[#eef0f3] flex items-center justify-between">
+                <span class="text-[11px] font-bold tracking-tight text-zinc-950 w-10">9:41</span>
+                <div class="w-[74px] h-[20px] rounded-full bg-[#111113] flex items-center justify-end pr-2" aria-hidden="true">
+                  <span class="w-2 h-2 rounded-full bg-[#242434] ring-1 ring-white/10"></span>
+                </div>
+                <div class="flex items-center justify-end gap-1.5 w-14 text-zinc-950" aria-hidden="true">
+                  <!-- Cellular Signal Bars -->
+                  <svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor">
+                    <rect x="0" y="7" width="2.4" height="3" rx="0.7" />
+                    <rect x="3.8" y="5" width="2.4" height="5" rx="0.7" />
+                    <rect x="7.6" y="2.8" width="2.4" height="7.2" rx="0.7" />
+                    <rect x="11.4" y="0.5" width="2.4" height="9.5" rx="0.7" />
+                  </svg>
+                  <!-- Wi-Fi -->
+                  <svg width="13" height="10" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                    <path d="M1.2 3.4C4.4 0.6 9.6 0.6 12.8 3.4" />
+                    <path d="M3.5 5.8C5.4 4.1 8.6 4.1 10.5 5.8" />
+                    <circle cx="7" cy="8.4" r="1.1" fill="currentColor" stroke="none" />
+                  </svg>
+                  <!-- Battery -->
+                  <svg width="20" height="10" viewBox="0 0 22 11" fill="none">
+                    <rect x="0.75" y="0.75" width="17.5" height="9.5" rx="2.6" stroke="currentColor" stroke-width="1.2" opacity="0.45" />
+                    <rect x="2.2" y="2.2" width="13.5" height="6.6" rx="1.5" fill="currentColor" />
+                    <path d="M20 3.7V7.3C20.8 7 21.3 6.3 21.3 5.5C21.3 4.7 20.8 4 20 3.7Z" fill="currentColor" opacity="0.45" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Clean Safari/Browser Address Pill -->
+              <div class="px-4 pt-1 pb-2 bg-[#eef0f3]">
+                <div class="mx-auto rounded-xl bg-[#d6d9df]/85 px-3 py-1 flex items-center justify-center gap-1.5 text-[10.5px] font-medium text-zinc-800">
+                  <Icon name="Lock" size={9} class="text-emerald-700 shrink-0" />
+                  <span class="tracking-tight">perkli.ph/my-cards</span>
+                </div>
+              </div>
+
+              <div class="px-4 pt-1.5 pb-2.5">
+                <h2 class="text-[22px] font-extrabold tracking-tight leading-none text-zinc-950">
+                  My cards
+                </h2>
+                <p class="text-[11px] text-zinc-600 mt-1 leading-snug">
+                  Your free milk tea at Perlas is ready.
+                </p>
+              </div>
+
+              <div class="px-3.5 pb-3 pt-0.5">
+                <!-- Apple-Wallet-style stack: all 6 cards are identical full-size aspect-[1.64/1] rectangles -->
+                <div class="relative">
+                  {walletStack.map((card, idx) => (
+                    <button
+                      type="button"
+                      data-hero-card={card.id}
+                      aria-label={`Select ${card.name} card`}
+                      style={`z-index: ${idx + 1};`}
+                      class:list={[
+                        "hero-wallet-card wallet-stack-card block w-full aspect-[1.64/1] text-left rounded-[13px] overflow-hidden shadow-[0_-4px_12px_rgba(0,0,0,0.14)] ring-1 ring-black/[0.08] relative cursor-pointer",
+                        idx > 0 && "-mt-[38.5%]",
+                      ]}
+                    >
+                      <img
+                        src={card.img}
+                        alt={card.name}
+                        width="1148"
+                        height="700"
+                        class="w-full h-full object-cover block"
+                      />
+                    </button>
+                  ))}
+
+                  <button
+                    type="button"
+                    data-hero-card="gupit"
+                    aria-label="Select Gupit Kanto card"
+                    style="z-index: 5; background-color:#151515;background-image:radial-gradient(rgba(255,255,255,0.05) 1px, transparent 0),linear-gradient(155deg,#262626 0%,#0d0d0d 100%);background-size:4px 4px,100% 100%;"
+                    class="hero-wallet-card wallet-stack-card block w-full aspect-[1.64/1] -mt-[38.5%] text-left rounded-[13px] overflow-hidden shadow-[0_-4px_12px_rgba(0,0,0,0.22)] ring-1 ring-white/15 relative cursor-pointer"
+                  >
+                    <div class="relative w-full h-full flex flex-col justify-between p-3.5 pr-[30%]">
+                      <span class="font-display text-[20px] font-extrabold uppercase tracking-tight leading-none text-white pt-1" style="font-stretch:condensed;">
+                        Gupit Kanto
+                      </span>
+                      <span class="text-[11px] font-semibold text-white/80">Ana Reyes</span>
+                    </div>
+                    <div
+                      class="absolute top-0 bottom-0 right-[5.5%] w-[20%] border-x-[2px] border-zinc-300/75 shadow-[inset_0_0_10px_rgba(0,0,0,0.35)]"
+                      style="background:repeating-linear-gradient(-45deg,#f5f5f5 0 7px,#1d4ed8 7px 14px,#f5f5f5 14px 21px,#c81e1e 21px 28px);"
+                    ></div>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-hero-card="kapihan"
+                    aria-label="Select Kapihan Nene card"
+                    style="z-index: 6;"
+                    class="hero-wallet-card block w-full aspect-[1.64/1] -mt-[38.5%] text-left rounded-[13px] overflow-hidden shadow-[0_12px_26px_-8px_rgba(0,0,0,0.36)] ring-1 ring-white/25 relative cursor-pointer"
+                  >
+                    <img
+                      src="/app-preview/card-kapihan.jpg"
+                      alt="Kapihan Nene Capiz shell loyalty card"
+                      width="1148"
+                      height="700"
+                      class="w-full h-full object-cover block"
+                    />
+                  </button>
+                </div>
+
+                <!-- iOS Home Indicator -->
+                <div class="mt-3.5 flex justify-center" aria-hidden="true">
+                  <span class="w-24 h-1 rounded-full bg-zinc-900/20"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Real Scannable Flipped QR Code Card -->
+          <div data-parallax="42" class="hidden sm:block absolute right-[-24px] xl:right-[-44px] top-[56%] z-20 w-[196px] light-glass rounded-2xl p-2.5 animate-float-gentle">
+            <div class="rounded-xl bg-plum-deep p-2.5 flex items-center justify-between gap-2">
+              <div class="text-left min-w-0">
+                <p id="hero-qr-shop" class="text-[10.5px] font-bold text-cream leading-tight">Kapihan Nene</p>
+                <p class="text-[8.5px] text-lavender mt-1.5">Ana Reyes</p>
+                <p class="font-mono text-[8.5px] text-sage">45s code</p>
+              </div>
+              <div class="w-[74px] h-[74px] rounded-lg bg-white p-1 shrink-0 shadow-xs overflow-hidden">
+                <img
+                  id="hero-qr-img"
+                  src="/qr/qr-kapihan.svg"
+                  alt="Scannable Perkli QR code for Kapihan Nene"
+                  width="74"
+                  height="74"
+                  class="w-full h-full object-contain block"
+                />
+              </div>
+            </div>
+            <div class="flex items-center justify-between mt-2 px-0.5">
+              <span class="text-[11px] font-bold text-plum-deep">Flip to scan</span>
+              <span class="font-mono text-[10px] font-bold text-plum-deep bg-sage/60 px-1.5 py-0.5 rounded-full">1-use QR</span>
+            </div>
+          </div>
+
+          <!-- Floating Lock-Screen Alert with HD Thumbnail -->
+          <div
+            data-parallax="26"
+            class="hidden sm:flex items-center gap-2.5 absolute left-[-24px] bottom-8 z-20 w-56 light-glass rounded-2xl p-2.5 animate-float-gentle"
+            style="animation-delay: 1.8s"
+          >
+            <img
+              src="/app-preview/card-kapihan.jpg"
+              alt=""
+              width="72"
+              height="72"
+              class="w-9 h-9 rounded-xl object-cover shrink-0 border border-black/10"
+            />
+            <div class="min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-[11px] font-bold text-plum-deep truncate">Kapihan Nene</p>
+                <span class="text-[9px] text-ink-dim">now</span>
+              </div>
+              <p class="text-[11px] text-ink-muted leading-snug">Double stamps 2 to 5 PM today.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clean Bright Stat Strip -->
+    <div data-stagger-group data-stagger-delay="0.09" class="mt-20 grid grid-cols-2 lg:grid-cols-4 bg-white border border-line rounded-3xl overflow-hidden shadow-[0_14px_40px_-20px_rgba(28,18,64,0.12)]">
+      <div data-stagger-item class="p-6 sm:p-7 border-b lg:border-b-0 border-r border-line hover:bg-canvas/70 transition-colors">
+        <p class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-plum-deep">14 days</p>
+        <p class="text-sm text-ink-muted mt-1.5">free trial, then from ₱299/mo</p>
+      </div>
+      <div data-stagger-item class="p-6 sm:p-7 border-b lg:border-b-0 lg:border-r border-line hover:bg-canvas/70 transition-colors">
+        <p class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-plum-deep">&lt;10s</p>
+        <p class="text-sm text-ink-muted mt-1.5">per stamp at the counter</p>
+      </div>
+      <div data-stagger-item class="p-6 sm:p-7 border-r border-line hover:bg-canvas/70 transition-colors">
+        <p class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-plum-deep">0</p>
+        <p class="text-sm text-ink-muted mt-1.5">apps or Wallets to install</p>
+      </div>
+      <div data-stagger-item class="p-6 sm:p-7 bg-sage-soft/70 hover:bg-sage-soft transition-colors">
+        <p class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-plum">1</p>
+        <p class="text-sm text-ink-muted mt-1.5">account for every shop they join</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script define:vars={{ heroShops }}>
+  const shopMap = Object.fromEntries(heroShops.map((s) => [s.id, s]));
+  let activeHeroShopId = "kapihan";
+
+  const heroQrShop = document.getElementById("hero-qr-shop");
+  const heroQrImg = document.getElementById("hero-qr-img");
+  const cardBtns = document.querySelectorAll(".hero-wallet-card");
+
+  function selectHeroCard(id) {
+    const shop = shopMap[id];
+    if (!shop) return;
+    activeHeroShopId = id;
+    if (heroQrShop) heroQrShop.textContent = shop.name;
+    if (heroQrImg && shop.qr) {
+      heroQrImg.setAttribute("src", shop.qr);
+      heroQrImg.setAttribute("alt", `Scannable Perkli QR code for ${shop.name}`);
+    }
+    cardBtns.forEach((c) => {
+      const cardId = c.getAttribute("data-hero-card");
+      c.classList.toggle("is-selected", cardId === activeHeroShopId && cardId !== "kapihan");
+    });
+  }
+
+  cardBtns.forEach((c) => {
+    c.addEventListener("click", () => {
+      const id = c.getAttribute("data-hero-card");
+      if (id) selectHeroCard(id);
+    });
+  });
+</script>
