@@ -36,7 +36,7 @@ const entries = name === "offer" ? [messages[1]] : lock ? messages.slice(0, 2) :
       <span class="tile">
         {messages.map((m, i) => (
           <span class="setting">
-            <span class:list={["thumb", m.image]} style={i < 3 ? { backgroundImage: `url(/app-preview/card-${m.image}.jpg)` } : {}}></span>
+            <span class:list={["thumb", m.image]} style={i < 3 ? { backgroundImage: `url(/app-preview/card-${m.image}.webp)` } : {}}></span>
             <b>{m.shop}</b><span class:list={["switch", i === 3 && "off"]}></span>
           </span>
         ))}
@@ -47,7 +47,7 @@ const entries = name === "offer" ? [messages[1]] : lock ? messages.slice(0, 2) :
     <>
       {name === "inbox" && i % 2 === 0 && <b class="sub">{i === 0 ? "Today" : "Earlier"}</b>}
       <span class="tile message">
-        <span class:list={["thumb", m.image]} style={m.image !== "gupit" ? { backgroundImage: `url(/app-preview/card-${m.image}.jpg)` } : {}}></span>
+        <span class:list={["thumb", m.image]} style={m.image !== "gupit" ? { backgroundImage: `url(/app-preview/card-${m.image}.webp)` } : {}}></span>
         <span class="copy">
           <span class="line"><b>{m.shop}</b><span class="time">{lock ? (m.image === "perlas" ? "now" : "42 min ago") : m.time}</span></span>
           {m.text}

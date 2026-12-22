@@ -1,0 +1,86 @@
+---
+import Stamp from "./Stamp.astro";
+---
+
+<section id="calculator" class="calc">
+  <div class="wrap grid">
+    <div>
+      <h2 class="h2" data-split>How many visits pay for it?</h2>
+      <div class="controls">
+        <div id="calc-plan" class="seg" data-flip-group role="group" aria-label="Plan">
+          <span data-flip-indicator></span>
+          <button type="button" data-plan="299" data-flip-active="true" aria-pressed="true">Starter ₱299</button>
+          <button type="button" data-plan="799" data-flip-active="false" aria-pressed="false">Growth ₱799</button>
+        </div>
+        <label for="profit">What you earn from one visit, after costs <output data-profit>₱70</output></label>
+        <input id="profit" type="range" min="20" max="400" step="5" value="70" />
+      </div>
+    </div>
+    <div class="answer">
+      <p aria-live="polite"><strong data-visits>5</strong><span>extra <span data-word>visits</span> a month <span data-verb>cover</span> <span data-name>Starter</span>.</span></p>
+      <div class="dots" data-dots aria-hidden="true">{Array.from({ length: 40 }, (_, i) => <Stamp kind="sulitap" on={i < 5} />)}</div>
+      <p class="fine">Plan price divided by what you earn per visit, rounded up. This is an example from your own number, not a promise of extra sales.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .calc { padding-block: var(--section); background: var(--color-forest-deep); color: #F0FDF4; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(36px, 7vw, 120px); align-items: end; }
+  .controls { margin-top: clamp(30px, 4vw, 60px); }
+  .seg button[aria-pressed="true"] { color: var(--color-ink); }
+  label { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-top: 34px; font-weight: 600; }
+  label output { font: 700 2.3rem/1 var(--font-display); letter-spacing: -.03em; }
+  input { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: none; cursor: grab; }
+  input:active { cursor: grabbing; }
+  input::-webkit-slider-runnable-track { height: 6px; border-radius: 9px; background: linear-gradient(90deg, #F0FDF4 var(--fill, 13%), #F0FDF438 0); }
+  input::-moz-range-track { height: 6px; border-radius: 9px; background: linear-gradient(90deg, #F0FDF4 var(--fill, 13%), #F0FDF438 0); }
+  input::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 32px; margin-top: -13px; border-radius: 10px; background: #F0FDF4; transition: scale .3s var(--ease); }
+  input::-moz-range-thumb { width: 32px; height: 32px; border: 0; border-radius: 10px; background: #F0FDF4; }
+  input:active::-webkit-slider-thumb { scale: 1.2; }
+  .answer > p:first-child { display: flex; align-items: end; gap: 22px; }
+  strong { font: 700 clamp(8rem, 19vw, 18rem)/.74 var(--font-display); letter-spacing: -.07em; }
+  .answer > p > span { max-width: 9em; font: 700 clamp(1.4rem, 2.1vw, 2rem)/1.08 var(--font-display); letter-spacing: -.02em; }
+  .dots { display: grid; grid-template-columns: repeat(20, 1fr); gap: 5px; margin: 44px 0 20px; }
+  .fine { max-width: 40em; color: #CCEAD9; font-size: 1rem; }
+  .calc :focus-visible { outline-color: #F0FDF4; }
+  @media (width < 900px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .dots { grid-template-columns: repeat(10, 1fr); }
+    label { align-items: center; }
+  }
+</style>
+
+<script>
+  import gsap from "gsap";
+  const root = document.querySelector<HTMLElement>("#calculator")!;
+  const slider = root.querySelector<HTMLInputElement>("#profit")!;
+  const plans = [...root.querySelectorAll<HTMLButtonElement>("[data-plan]")];
+  const dots = [...root.querySelectorAll<HTMLElement>("[data-dots] .stamp")];
+  const big = root.querySelector<HTMLElement>("[data-visits]")!;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let price = 299, last = 5;
+  function update() {
+    const profit = Number(slider.value), visits = Math.ceil(price / profit);
+    root.querySelector("[data-profit]")!.textContent = `₱${profit}`;
+    slider.style.setProperty("--fill", `${((profit - 20) / 380) * 100}%`);
+    if (visits === last) return;
+    big.textContent = String(visits);
+    root.querySelector("[data-word]")!.textContent = visits === 1 ? "visit" : "visits";
+    root.querySelector("[data-verb]")!.textContent = visits === 1 ? "covers" : "cover";
+    dots.forEach((d, i) => d.classList.toggle("is-on", i < visits));
+    if (!reduced) {
+      if (visits > last) gsap.fromTo(dots.slice(last, visits).map((d) => d.querySelector(".mark")), { scale: 2.4, rotate: -20, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: 0.24, stagger: { amount: 0.25 }, ease: "power3.in", clearProps: "all" });
+      gsap.fromTo(big, { yPercent: visits > last ? 9 : -9 }, { yPercent: 0, duration: 0.5, ease: "back.out(2.5)", overwrite: true });
+    }
+    last = visits;
+  }
+  slider.addEventListener("input", update);
+  plans.forEach((b) => b.addEventListener("click", () => {
+    price = Number(b.dataset.plan);
+    plans.forEach((o) => { o.setAttribute("aria-pressed", String(o === b)); o.setAttribute("data-flip-active", String(o === b)); });
+    window.__sulitapFlipIndicator?.(root.querySelector<HTMLElement>("#calc-plan"), b);
+    root.querySelector("[data-name]")!.textContent = b.textContent!.split(" ")[0];
+    update();
+  }));
+</script>

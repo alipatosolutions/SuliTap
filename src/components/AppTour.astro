@@ -1,0 +1,146 @@
+---
+import Icon from "./Icon.astro";
+import AppScreen from "./AppScreen.astro";
+
+const roles = [
+  { id: "customer", label: "Customer", text: "All their shops in one account. They see how close the reward is and choose who can message them.",
+    screens: [["reward", "Stamps"], ["inbox", "Messages"], ["birthday", "Birthday"], ["choices", "Choices"]] },
+  { id: "counter", label: "Counter", text: "Big buttons for a busy counter. Staff sign in, scan, add the stamp and hand over rewards.",
+    screens: [["scan", "Scan"], ["pin", "Sign in"], ["stamp", "Add stamp"], ["redeem", "Reward"]] },
+  { id: "owner", label: "Owner", text: "See who comes back, change your menu, and try a new look for your card.",
+    screens: [["overview", "Overview"], ["items", "Menu"], ["design", "Card design"]] },
+] as const;
+const wide = (n: string) => ["overview", "items", "design"].includes(n);
+---
+
+<section id="app-screens" class="tour sec">
+  <div class="wrap grid">
+    <div class="side">
+      <h2 class="h2" data-split>Three screens. One stamp.</h2>
+      <div id="tour-roles" class="seg" data-flip-group role="group" aria-label="Whose screen">
+        <span data-flip-indicator></span>
+        {roles.map((r, i) => <button type="button" data-role={r.id} data-flip-active={i === 0 ? "true" : "false"} aria-pressed={i === 0 ? "true" : "false"}>{r.label}</button>)}
+      </div>
+      {roles.map((r, i) => (
+        <div class="role" data-role-panel={r.id} hidden={i !== 0}>
+          <p class="lead">{r.text}</p>
+          <div class="list" role="group" aria-label={`${r.label} screens`}>
+            {r.screens.map(([name, label], n) => <button type="button" data-screen={name} aria-pressed={n === 0 ? "true" : "false"}>{label}</button>)}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="stage" data-stage>
+      <div class="device" data-device>
+        {roles.flatMap((r) => r.screens).map(([name], i) => (
+          <div class:list={["screen", wide(name) && "is-wide"]} data-view={name} hidden={i > 0}><AppScreen name={name} /></div>
+        ))}
+      </div>
+      <button type="button" class="btn btn-line btn-sm zoom" data-zoom aria-haspopup="dialog"><Icon name="Maximize2" size={16} /> View larger</button>
+    </div>
+  </div>
+
+  <dialog data-viewer aria-label="App screen" data-lenis-prevent>
+    <form method="dialog"><button class="btn btn-sm" type="submit"><Icon name="X" size={18} /> Close</button></form>
+    <div data-viewer-body tabindex="0"></div>
+  </dialog>
+</section>
+
+<style>
+  .tour { background: var(--color-paper); overflow: clip; }
+  .grid { display: grid; grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr); gap: clamp(28px, 5vw, 90px); align-items: center; }
+  .side .h2 { font-size: clamp(2.6rem, 4.9vw, 4.8rem); }
+  .seg { margin: clamp(26px, 3.4vw, 46px) 0 24px; max-width: 100%; }
+  .list { display: grid; margin-top: 22px; border-top: 1px solid var(--color-line); }
+  .list button { position: relative; min-height: 50px; text-align: left; font-weight: 650; color: var(--color-ink-muted); border-bottom: 1px solid var(--color-line); transition: padding .45s var(--ease), color .3s; }
+  .list button::before { content: ""; position: absolute; left: 0; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 4px; background: var(--color-emerald); scale: 0; transition: scale .45s var(--ease); }
+  .list button:hover { color: var(--color-ink); }
+  .list button[aria-pressed="true"] { padding-left: 28px; color: var(--color-ink); }
+  .list button[aria-pressed="true"]::before { scale: 1; }
+  .stage { --h: min(78svh, 740px); position: relative; height: calc(var(--h) + 66px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
+  .device { position: relative; flex: none; width: min(100% - 18px, (min(78svh, 740px) - 18px) * .46209, 400px); aspect-ratio: 390 / 844; border-radius: 41px; overflow: hidden; background: #0c1311; border: 9px solid #0c1311; box-sizing: content-box; box-shadow: 0 50px 80px -44px #043f2eaa, 0 0 0 1px #043f2e33; }
+  .screen { position: absolute; top: 0; left: 0; width: 100%; }
+  .screen[hidden] { display: none; }
+  .device { content-visibility: auto; }
+  .zoom { color: var(--color-ink); }
+  dialog { width: min(94vw, 1180px); max-height: 94dvh; margin: auto; padding: 0; background: none; overflow: visible; }
+  dialog::backdrop { background: #043f2eee; }
+  dialog form { display: flex; justify-content: flex-end; padding-bottom: 12px; }
+  [data-viewer-body] { max-height: calc(94dvh - 70px); overflow: auto; }
+  [data-viewer-body] :global(.app-screen) { margin-inline: auto; width: min(100%, 420px); }
+  [data-viewer-body].is-wide :global(.app-screen) { width: max(100%, 860px); }
+  @media (width < 900px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .stage { height: auto; }
+    .device { width: min(100% - 18px, (min(74svh, 640px) - 18px) * .46209, 400px); }
+    .list { grid-auto-flow: column; grid-auto-columns: auto; justify-content: start; gap: 6px; border: 0; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+    .list button { min-height: 46px; padding: 0 15px !important; border: 0; border-radius: 12px; white-space: nowrap; }
+    .list button::before { display: none; }
+    .list button[aria-pressed="true"] { background: var(--color-ink); color: #fff; }
+    .lead { min-height: 4.5em; }
+  }
+</style>
+
+<script>
+  import gsap from "gsap";
+  import { whenNear } from "../scripts/later";
+
+  const root = document.querySelector<HTMLElement>("#app-screens")!;
+  const stage = root.querySelector<HTMLElement>("[data-stage]")!;
+  const device = root.querySelector<HTMLElement>("[data-device]")!;
+  const views = [...root.querySelectorAll<HTMLElement>("[data-view]")];
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-screen]")];
+  const rolesBox = root.querySelector<HTMLElement>("#tour-roles")!;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let now = views[0];
+
+  function size(view: HTMLElement) {
+    const isWide = view.classList.contains("is-wide"), ratio = isWide ? 828 / 580 : 390 / 844;
+    const small = innerWidth < 900, maxH = Math.min(innerHeight * (small ? 0.74 : 0.78), small ? 640 : 740) - 18, maxW = stage.clientWidth - 18;
+    const w = Math.min(maxW, maxH * ratio, isWide ? 980 : 400);
+    return { w, h: w / ratio, r: isWide ? 22 : w * 0.125 };
+  }
+  function fit() {
+    const s = size(now);
+    now.style.width = `${s.w}px`;
+    gsap.set(device, { width: s.w, height: s.h, borderRadius: s.r });
+  }
+  function show(name: string) {
+    const next = views.find((v) => v.dataset.view === name)!;
+    const group = buttons.find((b) => b.dataset.screen === name)!.parentElement!;
+    group.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.screen === name)));
+    if (next === now) return;
+    const from = now, dir = views.indexOf(next) > views.indexOf(from) ? 1 : -1, s = size(next);
+    const morph = from.classList.contains("is-wide") !== next.classList.contains("is-wide");
+    now = next;
+    views.forEach((v) => { if (v !== from && v !== next) { gsap.killTweensOf(v); v.hidden = true; } });
+    next.hidden = false;
+    next.style.width = `${s.w}px`;
+    const t = reduced ? 0 : 1;
+    gsap.to(device, { width: s.w, height: s.h, borderRadius: s.r, duration: 0.85 * t, ease: "power4.inOut", overwrite: true });
+    gsap.to(from, { autoAlpha: 0, xPercent: morph ? 0 : -28 * dir, duration: 0.5 * t, ease: "power3.inOut", overwrite: true, onComplete: () => { if (from !== now) from.hidden = true; } });
+    gsap.fromTo(next, { autoAlpha: 0, xPercent: morph ? 0 : 60 * dir, scale: morph ? 1.08 : 1 }, { autoAlpha: 1, xPercent: 0, scale: 1, duration: 0.7 * t, delay: morph ? 0.22 * t : 0, ease: "power3.out", overwrite: true });
+  }
+  buttons.forEach((b) => b.addEventListener("click", () => show(b.dataset.screen!)));
+  rolesBox.querySelectorAll<HTMLButtonElement>("[data-role]").forEach((b) => b.addEventListener("click", () => {
+    rolesBox.querySelectorAll("button").forEach((o) => { o.setAttribute("aria-pressed", String(o === b)); o.setAttribute("data-flip-active", String(o === b)); });
+    window.__sulitapFlipIndicator?.(rolesBox, b);
+    root.querySelectorAll<HTMLElement>("[data-role-panel]").forEach((p) => {
+      p.hidden = p.dataset.rolePanel !== b.dataset.role;
+      if (!p.hidden) show(p.querySelector<HTMLElement>('[data-screen][aria-pressed="true"]')!.dataset.screen!);
+    });
+  }));
+  let width = 0;
+  whenNear(root, () => new ResizeObserver(() => { if (stage.clientWidth !== width) { width = stage.clientWidth; fit(); } }).observe(stage));
+
+  const viewer = root.querySelector("dialog")!, body = root.querySelector<HTMLElement>("[data-viewer-body]")!;
+  root.querySelector("[data-zoom]")!.addEventListener("click", () => {
+    const copy = now.firstElementChild!.cloneNode(true) as HTMLElement;
+    copy.querySelectorAll("[id]").forEach((e) => e.removeAttribute("id"));
+    body.classList.toggle("is-wide", now.classList.contains("is-wide"));
+    body.replaceChildren(copy);
+    viewer.showModal();
+  });
+  viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
+</script>

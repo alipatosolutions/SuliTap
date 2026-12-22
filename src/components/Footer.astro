@@ -1,81 +1,58 @@
 ---
 import SuliTapLogo from "./SuliTapLogo.astro";
-
-const industries = [
-  "Coffee shops",
-  "Barbershops",
-  "Hair and beauty salons",
-  "Restaurants and food stalls",
-  "Milk tea shops",
-  "Bakeries",
-  "Nail salons and nail spas",
-  "Lash, brow and waxing studios",
-  "Spas and massage",
-  "Gyms and fitness studios",
-  "Laundry shops",
-  "Water refilling stations",
-  "Car washes",
-];
+const industries = ["Coffee shops", "Milk tea shops", "Bakeries", "Restaurants and food stalls", "Barbershops", "Hair and beauty salons", "Nail salons and nail spas", "Lash, brow and waxing studios", "Spas and massage", "Gyms and fitness studios", "Laundry shops", "Water refilling stations", "Car washes"];
 ---
 
-<footer id="industries" class="scroll-mt-20 bg-forest-deep text-white">
-  <div class="max-w-7xl mx-auto px-6 pt-14 lg:pt-16 pb-9">
-    <div class="grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-[1fr_1.15fr_1.15fr_1fr] md:gap-x-8 lg:grid-cols-[1.55fr_1fr_2.6fr_1fr] xl:gap-x-12 text-sm sm:text-[15px] leading-relaxed font-medium">
-      <div class="col-span-full lg:col-span-1">
-        <a href="#" class="inline-flex items-center gap-2 font-display text-3xl font-extrabold tracking-tight">
-          <SuliTapLogo size={34} color="currentColor" />
-          SuliTap
-        </a>
-        <p class="mt-5 text-base text-white/75 max-w-xs">
-          Digital stamp cards for Philippine businesses. Your customers open them in their browser.
-        </p>
-      </div>
-
+<footer id="industries">
+  <div class="wrap">
+    <div class="cols">
       <div>
-        <h2 class="mb-5 font-bold text-lime">Product</h2>
-        <ul class="space-y-3">
-          <li><a href="#how-it-works">How it works</a></li>
-          <li><a href="#cards">Stamp cards</a></li>
-          <li><a href="#live-demo">Live demo</a></li>
-          <li><a href="#app-screens">App tour</a></li>
-          <li><a href="#return-visits">Customer alerts</a></li>
-          <li><a href="#pricing">Pricing</a></li>
+        <h2>Product</h2>
+        <ul>
+          <li><a href="/#how-it-works">How it works</a></li>
+          <li><a href="/#cards">Stamp cards</a></li>
+          <li><a href="/#seasons">Seasonal cards</a></li>
+          <li><a href="/#make-a-stamp">Make a stamp</a></li>
+          <li><a href="/#app-screens">The app</a></li>
+          <li><a href="/#return-visits">Messages</a></li>
+          <li><a href="/#calculator">Calculator</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
         </ul>
       </div>
-
-      <div class="col-span-2 lg:col-span-1 max-md:order-last">
-        <h2 class="mb-5 font-bold text-lime">Industries</h2>
-        <ul class="columns-2 gap-5 md:gap-8 xl:gap-12">
-          {industries.map((industry) => (
-            <li class="break-inside-avoid pb-3">{industry}</li>
-          ))}
-          <li class="break-inside-avoid"><a href="#pilot">Other businesses</a></li>
-        </ul>
+      <div class="who">
+        <h2>Made for</h2>
+        <p>{industries.join(", ")}, and any shop with regulars.</p>
       </div>
-
       <div>
-        <h2 class="mb-5 font-bold text-lime">Support</h2>
-        <ul class="space-y-3">
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="#pilot">Start free trial</a></li>
+        <h2>Talk to us</h2>
+        <ul>
           <li><a href="/demo/">Book a demo</a></li>
           <li><a href="mailto:hello@sulitap.ph">hello@sulitap.ph</a></li>
+          <li><a href="/#faq">FAQ</a></li>
         </ul>
       </div>
     </div>
-
-    <div class="mt-12 pt-7 border-t border-white/20 flex flex-col sm:flex-row justify-between gap-3 text-xs text-white/70">
-      <p>© 2026 SuliTap. Sample shops are fictional.</p>
-      <p>We never sell customer data.</p>
-    </div>
+    <a class="mark" href="#" aria-label="SuliTap, back to top">
+      <SuliTapLogo size={200} color="currentColor" />
+      <svg viewBox="0 0 700 190" aria-hidden="true"><text x="0" y="146" textLength="696" lengthAdjust="spacingAndGlyphs">SuliTap</text></svg>
+    </a>
+    <div class="end"><p>© 2026 SuliTap. Sample shops are fictional.</p><p>Digital stamp cards for Philippine businesses.</p></div>
   </div>
 </footer>
 
 <style>
-  li a:hover,
-  li a:focus-visible {
-    color: var(--color-lime);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
+  footer { background: var(--color-forest-deep); color: #F0FDF4; padding: clamp(60px, 7vw, 110px) 0 32px; overflow: clip; }
+  .cols { display: grid; grid-template-columns: 1fr 1.7fr 1fr; gap: 44px clamp(32px, 6vw, 100px); }
+  h2 { font: 700 1.25rem/1.2 var(--font-display); margin-bottom: 14px; letter-spacing: -.02em; }
+  li a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; color: #CCEAD9; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 9px) / 0 1.5px no-repeat; transition: background-size .45s var(--ease), color .2s; }
+  li a:hover, li a:focus-visible { color: #fff; background-size: 100% 1.5px; }
+  .who p { color: #CCEAD9; line-height: 1.75; text-wrap: pretty; }
+  .mark { display: flex; align-items: center; gap: 2.5%; margin: clamp(44px, 6vw, 90px) 0 26px; }
+  .mark > :global(svg:first-child) { flex: 0 0 18%; width: 18%; height: auto; transition: rotate 1.2s var(--ease); }
+  .mark:hover > :global(svg:first-child) { rotate: 180deg; }
+  .mark svg:last-child { flex: 1; min-width: 0; }
+  text { font: 700 190px var(--font-display); letter-spacing: -.05em; fill: currentColor; }
+  .end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding-top: 20px; border-top: 1px solid #F0FDF433; font-size: .95rem; color: #CCEAD9; }
+  footer :focus-visible { outline-color: #F0FDF4; }
+  @media (width < 760px) { .cols { grid-template-columns: 1fr 1fr; } .who { grid-column: 1/-1; order: 3; } }
 </style>

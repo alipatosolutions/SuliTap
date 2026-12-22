@@ -12,11 +12,12 @@ export const plans = [
       "Unlimited members*",
       "2 stamp cards at once",
       "Owner + 3 staff",
-      "Custom card design",
+      "Card designed for your shop",
+      "Make your own events and stamps",
       "Reminders and trends",
       "Priority support",
     ],
-    cta: "Start 14-day free trial",
+    cta: "Book a demo",
     featured: true,
   },
   {
@@ -30,18 +31,22 @@ export const plans = [
     features: [
       "14-day free trial included",
       "Everything in Starter",
+      "Card designed for your shop",
+      "Make your own events and stamps",
       "5 stamp cards at once",
       "Owner + 10 staff",
       "Branch reports",
       "Campaigns",
       "Assisted setup & onboarding",
     ],
-    cta: "Start 14-day free trial",
+    cta: "Book a demo",
     featured: false,
   },
 ];
 
 export const faqs = {
+  custom: { q: "Do I have to pick one of the sample cards?", a: "No. The cards on this page are samples. We design yours around your business, brand and preferences, on both plans." },
+  stamps: { q: "Can I make my own events and stamps?", a: "Yes, on both plans. Name the event, choose an icon and a shape for the stamp, then set how many stamps are needed and the reward." },
   app: { q: "Do customers need to download an app?", a: "No. The card opens in Chrome or Safari when they scan your counter QR. They can add it to their Home Screen for alerts, but they don't have to." },
   privacy: { q: "Will customers see other shops?", a: "No. Customers only see the shops they joined, and each shop's customer list is kept separate from every other shop." },
   security: { q: "How do you stop fake stamps?", a: "The QR code changes every 45 seconds and works once, so screenshots don't work. A double tap counts once, and every cashier signs in with their own PIN." },

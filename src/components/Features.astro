@@ -1,0 +1,317 @@
+---
+import Icon from "./Icon.astro";
+import Stamp from "./Stamp.astro";
+
+const messages = [
+  { label: "Welcome", at: 0, text: "Hi Ana! Your card is ready. Ten visits, then a free brewed coffee." },
+  { label: "One to go", at: 9, text: "One more stamp for a free brewed coffee." },
+  { label: "Reward ready", at: 10, text: "Your free brewed coffee is ready. Show your code to get it." },
+  { label: "Expiring soon", at: 6, text: "Your 6 stamps expire in 15 days. Visit us soon to keep them." },
+];
+const people = [["An", 0], ["Be", 41], ["Ca", 0], ["Di", 0], ["El", 36], ["Fe", 0], ["Gi", 0], ["Jo", 52], ["Li", 0], ["Ma", 0], ["Ro", 33], ["Te", 0]] as const;
+const staff = ["Liza", "Marco", "Joy"];
+const days = [
+  { d: "Mon", v: 18, top: ["Ana", "Ben", "Carlo"] }, { d: "Tue", v: 22, top: ["Ana", "Dina", "Ben"] }, { d: "Wed", v: 20, top: ["Joel", "Ana", "Tess"] },
+  { d: "Thu", v: 27, top: ["Ben", "Tess", "Ana"] }, { d: "Fri", v: 36, top: ["Ana", "Joel", "Dina"] }, { d: "Sat", v: 44, top: ["Ana", "Carlo", "Tess"] }, { d: "Sun", v: 31, top: ["Dina", "Ana", "Joel"] },
+];
+const list = ["Ana Reyes", "Ben Cruz", "Carlo Tan", "Dina Lopez"];
+---
+
+<section id="features" class="feat sec">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h2" data-split>One stamp card. A&nbsp;whole team behind it.</h2>
+      <p class="lead" data-reveal>Six jobs SuliTap does for your shop. Try each one to stamp it.</p>
+    </div>
+
+    <div class="board">
+      <article class="t t-msg" data-tile="msg">
+        <Stamp kind="sulitap" class="done" />
+        <h3 class="h3">Messages that know when to go.</h3>
+        <p>Welcome, one stamp to go, reward ready, stamps about to expire. Set them once.</p>
+        <div class="demo">
+          <div class="track" data-track aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i class:list={[i < 9 && "on"]}></i>)}</div>
+          <p class="bubble" data-bubble aria-live="polite"><b>Kapihan Nene</b><span>{messages[1].text}</span></p>
+          <div class="picks" role="group" aria-label="When the message is sent">
+            {messages.map((m, i) => <button type="button" data-msg={i} data-at={m.at} data-text={m.text} aria-pressed={i === 1 ? "true" : "false"}>{m.label}</button>)}
+          </div>
+        </div>
+      </article>
+
+      <article class="t t-team" data-tile="team">
+        <Stamp kind="sulitap" class="done" />
+        <h3 class="h3">Your whole team can stamp.</h3>
+        <p>Opens in any phone browser, nothing to install. Each person has their own PIN, so you know who gave each stamp.</p>
+        <div class="demo">
+          <p class="ask">Who is at the counter?</p>
+          <div class="picks" role="group" aria-label="Staff member">{staff.map((s) => <button type="button" data-staff={s} aria-pressed="false">{s}</button>)}</div>
+          <div class="pin" data-pin aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="given" data-given><Stamp kind="kapihan" /></div>
+          <div class="log"><span data-log aria-live="polite">Pick a name to give a stamp.</span><button type="button" data-undo hidden>Undo <b data-left>10</b></button></div>
+        </div>
+      </article>
+
+      <article class="t t-news" data-tile="news">
+        <Stamp kind="sulitap" class="done" />
+        <h3 class="h3">Tell your regulars what's new.</h3>
+        <p>Message everyone, or only those who haven't visited in a month. <span class="tag">Growth plan</span></p>
+        <div class="demo">
+          <div class="people" data-people aria-hidden="true">{people.map(([n, away]) => <i class="on" data-away={away}>{n}</i>)}</div>
+          <div class="picks two" role="group" aria-label="Who gets the message">
+            <button type="button" data-who="all" aria-pressed="true">Everyone</button>
+            <button type="button" data-who="away" aria-pressed="false">Away 30 days</button>
+          </div>
+          <p class="note" data-who-out aria-live="polite">Goes to 12 customers</p>
+        </div>
+      </article>
+
+      <article class="t t-refer" data-tile="refer">
+        <Stamp kind="sulitap" class="done" />
+        <h3 class="h3">Regulars bring new regulars.</h3>
+        <p>Customers invite friends with their own code. Happy regulars get asked for a Google review.</p>
+        <div class="demo">
+          <div class="pair" data-pair data-at="0" aria-hidden="true">
+            <figure><img src="/app-preview/thumb-kapihan.webp" width="90" height="55" alt="" loading="lazy" /><figcaption>Ana</figcaption></figure>
+            <figure><img src="/app-preview/thumb-kapihan.webp" width="90" height="55" alt="" loading="lazy" /><figcaption>Ben</figcaption></figure>
+            <p>How was your visit? Leave us a Google review.</p>
+          </div>
+          <button type="button" class="act" data-refer>Send Ana's invite</button>
+          <p class="note" data-refer-out aria-live="polite">Ana has her own invite code</p>
+        </div>
+      </article>
+
+      <article class="t t-days" data-tile="days">
+        <Stamp kind="sulitap" class="done" />
+        <h3 class="h3">See your busy days and best regulars.</h3>
+        <p>Visits day by day, and who comes back most.</p>
+        <div class="demo">
+          <div class="bars" role="group" aria-label="Visits by day, sample shop">
+            {days.map((d, i) => <button type="button" data-day={d.d} data-v={d.v} data-top={d.top.join()} aria-pressed={i === 5 ? "true" : "false"} aria-label={`${d.d}, ${d.v} visits`}><i style={`--v:${d.v / 44}`}></i><span>{d.d}</span></button>)}
+          </div>
+          <div class="who" aria-live="polite">
+            <p><b data-visits>44</b> visits on <span data-dayname>Sat</span></p>
+            <ol data-top-list>{days[5].top.map((n) => <li>{n}</li>)}</ol>
+            <small>Sample shop</small>
+          </div>
+        </div>
+      </article>
+
+      <article class="t t-own" data-tile="own">
+        <Stamp kind="sulitap" class="done" />
+        <h3 class="h3">Your customers stay yours.</h3>
+        <p>We never sell their data or show them ads. Download your list any time.</p>
+        <div class="demo">
+          <div class="file" data-file aria-hidden="true">
+            {list.map((n, i) => <span style={`--i:${i}`}>{n}</span>)}
+            <b><Icon name="FileSpreadsheet" size={30} strokeWidth={1.6} />my-customers.csv</b>
+          </div>
+          <button type="button" class="act" data-own>Show the download</button>
+        </div>
+      </article>
+    </div>
+
+    <div class="strip">
+      <p><b>Also included:</b> a page for your shop with menu and services, and a counter poster ready to print.</p>
+      <p class="full"><span class="six" data-six aria-hidden="true">{[0, 1, 2, 3, 4, 5].map(() => <i></i>)}</span><span data-full aria-live="polite">0 of 6 stamped</span><a href="#pilot">Make your card <Icon name="ArrowRight" size={18} strokeWidth={2.2} /></a></p>
+    </div>
+    <p class="fine">Names and numbers in these examples are samples.</p>
+  </div>
+</section>
+
+<style>
+  .feat { background: #fff; }
+  .head { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 24px clamp(28px, 5vw, 90px); align-items: end; }
+  .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "msg msg team" "news refer team" "days days own"; gap: 2px; margin-top: clamp(32px, 4.4vw, 64px); border-radius: 32px; overflow: hidden; background: #fff; }
+  .t { --well: #D9F99D; position: relative; display: flex; flex-direction: column; padding: clamp(22px, 2.3vw, 36px); background: var(--color-forest-deep); color: #F0FDF4; }
+  .t-msg { grid-area: msg; }
+  .t-team { grid-area: team; background: var(--color-line-mint); color: var(--color-forest-deep); }
+  .t-news { grid-area: news; background: var(--color-forest); }
+  .t-refer { grid-area: refer; background: var(--color-emerald); }
+  .t-days { grid-area: days; background: var(--color-paper); color: var(--color-forest-deep); }
+  .t-own { grid-area: own; background: var(--color-forest); }
+  .t :focus-visible { outline-color: currentColor; }
+  .t h3 { padding-right: 60px; }
+  .t h3 + p { margin-top: 10px; max-width: 34em; text-wrap: pretty; }
+  .t-team, .t-days { --on: var(--color-forest); --on-ink: #fff; }
+  .t :global(.done) { position: absolute; top: clamp(20px, 2.1vw, 32px); right: clamp(20px, 2.1vw, 32px); width: 44px; }
+  .t :global(.done .well svg) { display: none; }
+  .t :global(.done .mark) { transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); transform: scale(2.4) rotate(-20deg); }
+  .t :global(.done.is-on .mark) { transform: none; }
+  .demo { margin-top: auto; padding-top: 28px; }
+
+  .picks { display: flex; flex-wrap: wrap; gap: 8px; }
+  .picks button, .act { min-height: 46px; padding: 0 1em; border-radius: 12px; font-weight: 650; background: color-mix(in srgb, currentColor 13%, transparent); transition: background-color .25s, color .25s, transform .3s var(--ease); }
+  .picks button:hover, .act:hover { background: color-mix(in srgb, currentColor 22%, transparent); }
+  .picks button:active, .act:active { transform: scale(.96); }
+  .picks button[aria-pressed="true"] { background: var(--on, #F0FDF4); color: var(--on-ink, var(--color-forest-deep)); }
+  .act { background: #F0FDF4; color: var(--color-forest-deep); }
+  .act:hover { background: #fff; }
+  .note { margin-top: 12px; font-weight: 600; }
+  .tag { display: inline-block; padding: 1px 9px; border-radius: 7px; background: #F0FDF4; color: var(--color-forest-deep); font-weight: 650; font-size: .92rem; white-space: nowrap; }
+
+  .track { display: grid; grid-template-columns: repeat(10, 1fr); gap: clamp(4px, .7vw, 10px); max-width: 640px; }
+  .track i { aspect-ratio: 1; border-radius: 26%; box-shadow: inset 0 0 0 1.5px #F0FDF455; position: relative; }
+  .track i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--color-lime); transform: scale(0); transition: transform .45s cubic-bezier(.3, 1.5, .5, 1), background-color .3s; transition-delay: calc(var(--n, 0) * 28ms); }
+  .track i.on::after { transform: none; }
+  .track.is-old i::after { background: #86B89F; }
+  .bubble { position: relative; max-width: 640px; min-height: 78px; margin: 22px 0 20px; padding: 13px 18px; border-radius: 16px; background: #fff; color: var(--color-ink); line-height: 1.4; }
+  .bubble::before { content: ""; position: absolute; top: -6px; left: clamp(14px, calc(var(--tail, 85%) - 8px), calc(100% - 30px)); width: 16px; height: 16px; rotate: 45deg; background: inherit; border-radius: 3px; }
+  .bubble b { display: block; }
+  .bubble.is-new { animation: arrive .5s var(--ease); }
+  @keyframes arrive { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+
+  .ask { font-weight: 650; margin-bottom: 10px; }
+  .t-team .picks button { flex: 1; }
+  .pin { display: flex; justify-content: center; gap: 16px; margin: 26px 0 8px; }
+  .pin i { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 2px currentColor; position: relative; }
+  .pin i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: currentColor; transform: scale(0); transition: transform .18s; }
+  .pin i.on::after { transform: none; }
+  .given { width: min(78%, 290px); margin: 20px auto; }
+  .given :global(.mark) { transform: scale(1.9) rotate(-16deg); transition: transform .3s cubic-bezier(.5, 0, .6, 1.4); }
+  .given :global(.is-on .mark) { transform: none; }
+  .log { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; padding: 7px 7px 7px 18px; border-radius: 16px; background: #fff; font-weight: 650; line-height: 1.25; }
+  .log button { min-height: 46px; min-width: 104px; border-radius: 11px; background: var(--color-forest-deep); color: #fff; }
+  .log button b { display: inline-block; min-width: 1.3em; font-variant-numeric: tabular-nums; }
+
+  .people { display: grid; grid-template-columns: repeat(6, minmax(0, 46px)); gap: 9px; margin-bottom: 20px; }
+  .people i { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; font-style: normal; font-weight: 650; font-size: .95rem; background: #F0FDF4; color: var(--color-forest-deep); opacity: .28; transform: scale(.84); transition: opacity .3s, transform .45s cubic-bezier(.3, 1.5, .5, 1); }
+  .people i.on { opacity: 1; transform: none; }
+
+  .pair { position: relative; height: 176px; margin-bottom: 18px; }
+  .pair figure { position: absolute; left: 0; top: 0; width: 118px; z-index: 1; transition: transform .7s var(--ease), opacity .3s; }
+  .pair img { width: 100%; height: auto; border-radius: 8px; }
+  .pair figcaption { margin-top: 5px; font-weight: 650; }
+  .pair figure + figure { z-index: 0; opacity: 0; }
+  .pair:not([data-at="0"]) figure + figure { opacity: 1; transform: translateX(134px); }
+  .pair p { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 11px 15px; border-radius: 13px; background: #fff; color: var(--color-ink); font-weight: 600; line-height: 1.3; opacity: 0; transform: translateY(26px); transition: transform .6s var(--ease), opacity .25s; }
+  .pair[data-at="2"] p { opacity: 1; transform: none; }
+
+  .t-days .demo { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(150px, 1fr); gap: clamp(20px, 3vw, 48px); align-items: end; }
+  .bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: clamp(4px, .6vw, 10px); }
+  .bars button { display: grid; grid-template-rows: 220px auto; gap: 7px; min-width: 0; font-weight: 600; }
+  .bars i { display: block; transform: scaleY(var(--v)); transform-origin: bottom; border-radius: 9px; background: #9CCDB4; transition: background-color .3s, transform .5s var(--ease); }
+  .bars button:hover i { background: #5FAE8B; }
+  .bars [aria-pressed="true"] i { background: var(--color-emerald); }
+  .who p { font-weight: 600; }
+  .who p b { display: block; font: 700 4.2rem/.9 var(--font-display); letter-spacing: -.05em; }
+  .who ol { display: grid; margin: 14px 0 8px; font-weight: 650; }
+  .who li { padding: 5px 0; border-top: 1px solid #065F462b; }
+  .who ol.is-new li { animation: arrive .45s var(--ease) backwards; }
+  .who ol.is-new li:nth-child(2) { animation-delay: .06s; }
+  .who ol.is-new li:nth-child(3) { animation-delay: .12s; }
+
+  .file { position: relative; height: 172px; margin-bottom: 18px; }
+  .file span, .file b { position: absolute; left: 0; right: 0; display: flex; align-items: center; height: 38px; padding: 0 14px; border-radius: 10px; background: #F0FDF4; color: var(--color-forest-deep); font-weight: 600; transition: transform .55s var(--ease), opacity .3s; transition-delay: calc(var(--i, 0) * 45ms); }
+  .file span { top: calc(var(--i) * 44px); }
+  .file b { top: 50px; height: 72px; gap: 12px; background: var(--color-lime); font-size: 1.1rem; opacity: 0; transform: scale(.8); }
+  .file.is-file span { transform: translateY(calc(67px - var(--i) * 44px)) scale(.7); opacity: 0; }
+  .file.is-file b { opacity: 1; transform: none; transition-delay: .22s; }
+
+  .strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 40px; margin-top: 26px; }
+  .strip > p:first-child { max-width: 38em; }
+  .full { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-weight: 650; }
+  .full a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--color-emerald); text-decoration: underline; text-underline-offset: 4px; }
+  .six { display: flex; gap: 5px; }
+  .six i { width: 20px; height: 20px; border-radius: 6px; box-shadow: inset 0 0 0 1.5px #065F4666; transition: background-color .3s, scale .4s cubic-bezier(.3, 1.6, .5, 1); }
+  .six i.on { background: var(--color-emerald-bright); box-shadow: none; animation: pop .45s var(--ease); }
+  @keyframes pop { 40% { scale: 1.45; } }
+  .fine { margin-top: 10px; color: var(--color-ink-muted); font-size: 1rem; }
+
+  @media (width < 1100px) {
+    .board { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "msg msg" "news team" "refer team" "days days" "own own"; }
+  }
+  @media (width < 700px) {
+    .head { grid-template-columns: minmax(0, 1fr); }
+    .board { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; border-radius: 26px; }
+    .t { grid-area: auto; }
+    .t-days .demo { grid-template-columns: minmax(0, 1fr); }
+    .bars { gap: 0; margin-inline: -9px; }
+    .bars button { grid-template-rows: 130px auto; }
+    .bars i { margin-inline: 3px; }
+    .picks:not(.two) { display: grid; grid-template-columns: 1fr 1fr; }
+    .t-team .picks { grid-template-columns: repeat(3, 1fr); }
+    .bubble { min-height: 100px; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>("#features")!;
+  const $ = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const $$ = <T extends HTMLElement = HTMLElement>(s: string) => [...root.querySelectorAll<T>(s)];
+  const restart = (el: HTMLElement) => { el.classList.remove("is-new"); void el.offsetWidth; el.classList.add("is-new"); };
+  const press = (all: HTMLElement[], one?: HTMLElement) => all.forEach((b) => b.setAttribute("aria-pressed", String(b === one)));
+
+  // Trying a tile stamps it.
+  const six = $$("[data-six] i");
+  function done(name: string) {
+    const stamp = $(`[data-tile="${name}"] .done`);
+    if (stamp.classList.contains("is-on")) return;
+    stamp.classList.add("is-on");
+    const n = $$(".done.is-on").length;
+    six[n - 1].classList.add("on");
+    $("[data-full]").textContent = n === 6 ? "Card full." : `${n} of 6 stamped`;
+  }
+
+  // Messages
+  const track = $("[data-track]"), marks = [...track.children] as HTMLElement[], bubble = $("[data-bubble]"), msgs = $$("[data-msg]");
+  marks.forEach((m, i) => m.style.setProperty("--n", String(i)));
+  msgs.forEach((b) => b.addEventListener("click", () => {
+    press(msgs, b);
+    marks.forEach((m, i) => m.classList.toggle("on", i < Number(b.dataset.at)));
+    track.classList.toggle("is-old", b.dataset.msg === "3");
+    bubble.querySelector("span")!.textContent = b.dataset.text!;
+    bubble.style.setProperty("--tail", `${Math.max(0, Number(b.dataset.at) - 1) * 10 + 5}%`);
+    restart(bubble); done("msg");
+  }));
+
+  // Team
+  const names = $$("[data-staff]"), pins = $$("[data-pin] i"), given = $("[data-given] .stamp"), log = $("[data-log]"), undo = $("[data-undo]"), left = $("[data-left]");
+  let timers: number[] = [], tick = 0;
+  const clear = () => { timers.forEach(clearTimeout); timers = []; clearInterval(tick); };
+  names.forEach((b) => b.addEventListener("click", () => {
+    clear(); press(names, b);
+    pins.forEach((p) => p.classList.remove("on")); given.classList.remove("is-on"); undo.hidden = true;
+    log.textContent = `${b.dataset.staff} types their PIN`;
+    pins.forEach((p, i) => timers.push(window.setTimeout(() => p.classList.add("on"), 160 + i * 130)));
+    timers.push(window.setTimeout(() => {
+      given.classList.add("is-on"); log.textContent = `Stamp given by ${b.dataset.staff}`; done("team");
+      let s = 10; left.textContent = "10"; undo.hidden = false;
+      tick = window.setInterval(() => { left.textContent = String(--s); if (s <= 0) { clearInterval(tick); const had = document.activeElement === undo; undo.hidden = true; if (had) b.focus({ preventScroll: true }); } }, 1000);
+    }, 820));
+  }));
+  undo.addEventListener("click", () => {
+    clear(); given.classList.remove("is-on"); pins.forEach((p) => p.classList.remove("on"));
+    names.find((n) => n.getAttribute("aria-pressed") === "true")?.focus({ preventScroll: true });
+    press(names); undo.hidden = true; log.textContent = "Stamp taken back.";
+  });
+
+  // News
+  const who = $$("[data-who]"), people = $$("[data-people] i");
+  who.forEach((b) => b.addEventListener("click", () => {
+    press(who, b);
+    people.forEach((p) => p.classList.toggle("on", b.dataset.who === "all" || Number(p.dataset.away) >= 30));
+    $("[data-who-out]").textContent = `Goes to ${people.filter((p) => p.classList.contains("on")).length} customers`;
+    done("news");
+  }));
+
+  // Referral, then the review request
+  const pair = $("[data-pair]"), refer = $("[data-refer]"), referOut = $("[data-refer-out]");
+  const beats = [["Send Ana's invite", "Ana has her own invite code"], ["Ask for a Google review", "Ben joined with Ana's code"], ["Start again", "Sent after a few visits"]];
+  refer.addEventListener("click", () => {
+    const n = (Number(pair.dataset.at) + 1) % 3;
+    pair.dataset.at = String(n); [refer.textContent, referOut.textContent] = beats[n]; done("refer");
+  });
+
+  // Days
+  const days = $$("[data-day]"), top = $("[data-top-list]");
+  days.forEach((b) => b.addEventListener("click", () => {
+    press(days, b);
+    $("[data-visits]").textContent = b.dataset.v!; $("[data-dayname]").textContent = b.dataset.day!;
+    b.dataset.top!.split(",").forEach((n, i) => { top.children[i].textContent = n; });
+    restart(top); done("days");
+  }));
+
+  // Own data
+  const file = $("[data-file]"), own = $("[data-own]");
+  own.addEventListener("click", () => { own.textContent = file.classList.toggle("is-file") ? "Show the list" : "Show the download"; done("own"); });
+</script>

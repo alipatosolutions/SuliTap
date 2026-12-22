@@ -1,0 +1,100 @@
+---
+import Icon from "./Icon.astro";
+import { cards } from "../data/cards";
+const text: Record<string, string> = { kapihan: "#3A2114", perlas: "#3A0418", gupit: "#FFFFFF", panaderia: "#F4DFA1", linis: "#0B3A63", ganda: "#4A1A10" };
+---
+
+<section id="pilot" class="make">
+  <div class="wrap grid">
+    <div class="copy">
+      <h2 class="h2" data-split>Now put your name on it.</h2>
+      <label for="shop-name">Your shop's name</label>
+      <input id="shop-name" type="text" maxlength="26" autocomplete="off" placeholder="Type it here" />
+      <div class="mats" role="group" aria-label="Card material">
+        {cards.map((c, i) => (
+          <button type="button" data-mat={c.id} data-color={text[c.id]} aria-pressed={i === 5 ? "true" : "false"} aria-label={c.material}><img src={`/app-preview/thumb-${c.id}.webp`} width="180" height="110" alt="" loading="lazy" /></button>
+        ))}
+      </div>
+      <a href="/demo/" class="btn">Book a demo <Icon name="ArrowRight" size={18} strokeWidth={2.2} /></a>
+      <p class="fine">This preview stays on your screen. In a 30-minute call, we show you how the real one would work for your shop.</p>
+    </div>
+    <div class="scene" data-scene>
+      <div class="card" data-made>
+        <img src="/app-preview/blank-ganda.webp" width="900" height="549" alt="" data-made-art loading="lazy" />
+        <p style={{ color: text.ganda }} data-made-text><b data-made-name>Your shop</b><span>Ana Reyes</span></p>
+        <span class="shine"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .make { background: var(--color-emerald-dark); color: #fff; padding-block: clamp(80px, 9vw, 140px); overflow: clip; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(36px, 6vw, 100px); align-items: center; }
+  .copy .h2 { font-size: clamp(2.7rem, 5.2vw, 5rem); }
+  label { display: block; margin-top: 34px; font-weight: 600; }
+  input { width: 100%; padding: 8px 0 10px; background: none; border: 0; border-bottom: 3px solid #fff; border-radius: 0; color: #fff; font: 700 clamp(1.7rem, 2.6vw, 2.5rem)/1.2 var(--font-display); letter-spacing: -.03em; caret-color: var(--color-lime); }
+  input::placeholder { color: #CCEAD9; opacity: 1; }
+  input:focus { outline: 0; border-color: var(--color-lime); }
+  .mats { display: flex; gap: 8px; margin: 22px 0 30px; }
+  .mats button { width: 66px; min-height: 44px; padding: 3px; border-radius: 11px; box-shadow: inset 0 0 0 2px transparent; transition: transform .4s var(--ease), box-shadow .3s; }
+  .mats img { width: 100%; border-radius: 8px; }
+  .mats button:hover { transform: translateY(-3px); }
+  .mats button:active { transform: scale(.94); }
+  .mats [aria-pressed="true"] { box-shadow: inset 0 0 0 2px #fff; }
+  .btn { --b: #fff; --f: var(--color-emerald-dark); }
+  .fine { margin-top: 18px; max-width: 32em; font-size: 1rem; color: #CCEAD9; }
+  .scene { perspective: 1300px; }
+  .card { position: relative; container-type: inline-size; aspect-ratio: 1.64; overflow: hidden; border-radius: 4%/6.5%; box-shadow: 0 60px 80px -46px #000c; transform: rotateX(8deg) rotateY(-14deg) rotateZ(2deg); will-change: transform; }
+  .card img { width: 100%; height: 100%; object-fit: cover; }
+  .card p { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 6.5%; }
+  .card b { max-width: 72%; font: 700 11cqw/.92 var(--font-display); letter-spacing: -.045em; overflow-wrap: anywhere; }
+  .card p span { font-weight: 650; font-size: 4cqw; }
+  .card.is-capiz b { width: fit-content; background: #FBF3E2; box-shadow: 0 0 0 2.4cqw #FBF3E2; border-radius: .5cqw; }
+  .card.is-capiz p span { width: fit-content; background: #FBF3E2; box-shadow: 0 0 0 1.6cqw #FBF3E2; }
+  .shine { position: absolute; inset: 0; background: linear-gradient(112deg, transparent 36%, #ffffff59 49%, transparent 60%); translate: calc(var(--sx, .2) * 100%) 0; mix-blend-mode: soft-light; pointer-events: none; }
+  .make :focus-visible { outline-color: #fff; }
+  @media (width < 900px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .copy { display: contents; }
+    .copy > * { margin-block: 0; }
+    .h2 { order: 0; } .scene { order: 1; padding-block: 12px; } label { order: 2; margin-bottom: -30px !important; } input { order: 3; } .mats { order: 4; } .btn { order: 5; } .fine { order: 6; margin-top: -14px; }
+    .mats button { flex: 1; width: auto; }
+  }
+</style>
+
+<script>
+  import gsap from "gsap";
+  const root = document.querySelector<HTMLElement>("#pilot")!;
+  const card = root.querySelector<HTMLElement>("[data-made]")!;
+  const name = root.querySelector<HTMLElement>("[data-made-name]")!, label = root.querySelector<HTMLElement>("[data-made-text]")!;
+  const art = root.querySelector<HTMLImageElement>("[data-made-art]")!;
+  const input = root.querySelector<HTMLInputElement>("#shop-name")!;
+  const mats = [...root.querySelectorAll<HTMLButtonElement>("[data-mat]")];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  input.addEventListener("input", () => {
+    const v = input.value.trim() || "Your shop";
+    name.textContent = v;
+    name.style.fontSize = `${v.length > 18 ? 7.4 : v.length > 11 ? 9 : 11}cqw`;
+  });
+  mats.forEach((b) => b.addEventListener("click", () => {
+    mats.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+    const set = () => {
+      art.src = `/app-preview/blank-${b.dataset.mat}.webp`;
+      label.style.color = b.dataset.color!;
+      card.classList.toggle("is-capiz", b.dataset.mat === "kapihan");
+    };
+    if (reduced) return set();
+    gsap.timeline({ overwrite: true }).to(card, { rotateY: 90, duration: 0.24, ease: "power2.in" }).add(set).set(card, { rotateY: -90 }).to(card, { rotateY: -14, duration: 0.8, ease: "back.out(1.3)" });
+  }));
+  if (!reduced && matchMedia("(hover: hover)").matches) {
+    gsap.set(card, { rotateX: 8, rotateY: -14, rotateZ: 2 });
+    root.addEventListener("pointermove", (e) => {
+      const x = e.clientX / innerWidth - 0.5, y = (e.clientY - root.getBoundingClientRect().top) / root.offsetHeight - 0.5;
+      if (gsap.isTweening(card) && Math.abs(Number(gsap.getProperty(card, "rotateY"))) > 60) return;
+      gsap.to(card, { rotateY: x * 34, rotateX: -y * 20, duration: 0.9, ease: "power2.out", overwrite: "auto" });
+      card.style.setProperty("--sx", String(x * 1.3));
+    });
+  }
+</script>

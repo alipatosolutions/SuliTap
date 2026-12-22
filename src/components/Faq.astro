@@ -1,0 +1,47 @@
+---
+import Icon from "./Icon.astro";
+import { faqs } from "../data/shopInfo";
+---
+
+<section id="faq" class="faq">
+  <div class="wrap grid">
+    <div>
+      <h2 class="h2" data-split>Owners ask us this.</h2>
+      <button type="button" class="btn btn-line btn-sm" popovertarget="sulitap-chat"><Icon name="MessageCircle" size={18} /> Ask something else</button>
+    </div>
+    <div class="list">
+      {Object.values(faqs).map((f, i) => (
+        <div class:list={["item", i === 0 && "is-open"]}>
+          <h3><button type="button" aria-expanded={i === 0 ? "true" : "false"} aria-controls={`faq-${i}`}>{f.q}<i></i></button></h3>
+          <div class="body" id={`faq-${i}`}><div><p>{f.a}</p></div></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq { padding-block: clamp(80px, 9vw, 130px) var(--section); }
+  .grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(30px, 6vw, 110px); align-items: start; }
+  .h2 { font-size: clamp(2.5rem, 4.6vw, 4.4rem); margin-bottom: 28px; }
+  .list { border-top: 1px solid var(--color-line); }
+  .item { border-bottom: 1px solid var(--color-line); }
+  h3 button { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; padding: 20px 0; text-align: left; font: 700 clamp(1.18rem, 1.6vw, 1.5rem)/1.2 var(--font-display); letter-spacing: -.02em; transition: color .25s; }
+  h3 button:hover { color: var(--color-emerald); }
+  i { position: relative; flex: none; width: 20px; height: 20px; transition: rotate .6s var(--ease); }
+  i::before, i::after { content: ""; position: absolute; left: 0; top: 9px; width: 20px; height: 2.5px; background: currentColor; transition: rotate .6s var(--ease); }
+  i::after { rotate: 90deg; }
+  .is-open i { rotate: 180deg; }
+  .is-open i::after { rotate: 0deg; }
+  .body { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .55s var(--ease), visibility 0s .55s; }
+  .is-open .body { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .55s var(--ease); }
+  .body > div { overflow: hidden; }
+  .body p { max-width: 42em; padding-bottom: 24px; color: var(--color-ink-muted); }
+  @media (width < 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("#faq h3 button").forEach((b) => b.addEventListener("click", () => {
+    b.setAttribute("aria-expanded", String(b.closest(".item")!.classList.toggle("is-open")));
+  }));
+</script>
