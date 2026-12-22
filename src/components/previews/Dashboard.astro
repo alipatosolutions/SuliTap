@@ -1,0 +1,186 @@
+---
+import Icon from "../Icon.astro";
+interface Props { name: "overview" | "items" | "design" }
+const { name } = Astro.props;
+const menu = [["House","Today"],["Store","Shops"],["Activity","Activity"],["BadgeDollarSign","Subscriptions"],["MessageSquare","Texts"],["UsersRound","Our team"]];
+const pages = ["Overview","Page and items","Card design","Events","Offers and messages","Subscription","Access"];
+const selected = { overview:0, items:1, design:2 }[name];
+const weekly = [182,190,201,188,214,226,231,240];
+const materials = [
+  ["kapihan","Capiz shell"],["panaderia","Gold foil"],["ganda","Rose gold"],["leather","Leather"],
+  ["perlas","Pearls"],["linis","Bubbles"],["pool","Pool water"],["upload","Upload"],
+];
+const products = [["Barako","Brewed Batangas coffee","₱75"],["Coconut latte","Iced, with coconut cream","₱140"],["Tablea mocha","Espresso and local cacao","₱150"]];
+---
+<span class="dashboard">
+  <span class="side">
+    {menu.map(([icon, label]) => <b><Icon name={icon} size="1.2em"/>{label}</b>)}
+  </span>
+  <span class="main">
+    <b class="back"><Icon name="ChevronLeft" size="1.25em"/> Shops</b>
+    <span class="line header">
+      <img src="/app-preview/card-kapihan.jpg" alt="" class="small-card" loading="lazy" />
+      <span class="shop"><strong>Kapihan Nene</strong>Nena Cruz. Quezon City. Client since June 2026.</span>
+      {name === "overview" && <b class="pill">Message owner</b>}
+      <b class="pill">See it as a customer</b>
+    </span>
+    <span class="tabs">{pages.map((label,i) => <span class:list={[i===selected && "current"]}>{label}</span>)}</span>
+    {name === "overview" && (
+      <span class="columns">
+        <span>
+          <span class="box">
+            <span class="line"><b class="heading">Stamps each week</b><b class="positive">Good</b></span>
+            <span class="note">Stamps are going up and every staff member is active.</span>
+            <span class="chart">{weekly.map(value =>
+              <span class="bar" style={{height:`${value / 2.4}%`}}><b>{value}</b></span>
+            )}</span>
+            <span class="line quiet"><span>8 weeks ago</span>Last 7 days</span>
+          </span>
+          <span class="box">
+            <span class="line"><b class="heading">Events</b><b class="pill">Open events</b></span>
+            <span class="row"><img src="/app-preview/card-kapihan.jpg" loading="lazy" alt="" /><span><b>Ten visits</b><br/>10 stamps, free brewed coffee</span><b>412 joined</b></span>
+            <span class="row"><span class="moon"></span><span><b>Halloween Nights</b><br/>5 stamps, free ube latte</span><b>86 joined</b></span>
+          </span>
+        </span>
+        <span>
+          <span class="box">
+            <b class="heading">At a glance</b>
+            {["Last stamp given","Card holders","Staff","Subscription","Payment"].map((label,i) =>
+              <span class="row">{label}<b class:list={[i===4 && "positive"]}>{["4 minutes ago","412","5","Growth","Paid"][i]}</b></span>
+            )}
+          </span>
+          <span class="box">
+            <b class="heading">What they did lately</b>
+            <span class="activity"><Icon name="Pencil" size="1.25em"/>Nena, owner, changed the price of Coconut latte from ₱130 to ₱140</span>
+            <span class="activity"><Icon name="Gift" size="1.25em"/>Jo, staff, gave a free brewed coffee</span>
+            <span class="activity"><Icon name="Pencil" size="1.25em"/>You changed the photo of Ensaymada for the owner</span>
+          </span>
+        </span>
+      </span>
+    )}
+    {name === "items" && (
+      <>
+        <span class="notice"><Icon name="Pencil" size="1.2em"/> You are editing Kapihan Nene’s page. Nena will see what you changed.</span>
+        <span class="columns items">
+          <span>
+            <span class="box">
+              <b class="heading">Shop details</b>
+              <span class="fields">
+                <span>Shop name<span class="field">Kapihan Nene</span></span>
+                <span>Opening hours<span class="field">Open until 9 PM</span></span>
+              </span>
+              Address<span class="field">12 Maginhawa St, Quezon City</span>
+            </span>
+            <span class="box">
+              <span class="line"><b class="heading">Coffee</b><b class="pill">Add item</b></span>
+              {products.map(([title,details,price]) =>
+                <span class="row"><span class="drink">{title === "Tablea mocha" && <Icon name="Plus" size="1.35em"/>}</span>
+                  <span><b>{title}</b><br/>{details}</span><b>{price}</b>
+                  <Icon name="Pencil" size="1.1em"/><Icon name="Trash2" size="1.1em"/>
+                </span>
+              )}
+            </span>
+          </span>
+          <span class="phone">
+            <b>‹　My cards</b>
+            <img src="/app-preview/card-kapihan.jpg" loading="lazy" alt="" />
+            <span class="line"><span><b>Open until 9 PM</b><br/>12 Maginhawa St, Quezon City</span><b class="pill">Directions</b></span>
+            <span class="promo">×2　Double stamps today<br/>　　 2 to 5 PM, once per person</span>
+            <span class="event"><b>Ten visits</b>　　　 7 of 10<br/>Free brewed coffee</span>
+            <span class="event"><b>Halloween Nights</b>　 1 of 5<br/>Free ube latte, ends October 31</span>
+          </span>
+        </span>
+      </>
+    )}
+    {name === "design" && (
+      <span class="columns design">
+        <span class="canvas">
+          <img id="owner-design-preview" src="/app-preview/card-kapihan.jpg" loading="lazy" alt="Capiz shell"/>
+          Tap a material or lettering to try it on the card.
+        </span>
+        <span>
+          <span class="box">
+            <b class="heading">Material</b>
+            <span class="swatches">
+              {materials.map(([shop,label],i) => (
+                <span>
+                  {["pool","leather","upload"].includes(shop)
+                    ? <span class:list={["sample",shop]}>{shop==="upload" && <Icon name="Plus" size="1.4em"/>}</span>
+                    : <img src={`/app-preview/card-${shop}.jpg`} loading="lazy" alt="" data-swatch={shop} class:list={["sample",i===0 && "chosen"]}/>}
+                  {label}
+                </span>
+              ))}
+            </span>
+          </span>
+          <span class="box">
+            <b class="heading">Lettering</b>
+            <span class="fonts">{["Classic","Friendly","Strong","Elegant","Wide","Fine"].map(label => <b class="pill">{label}</b>)}</span>
+          </span>
+          <span class="box"><b class="heading">Logo and stamps</b><span class="row">Shop logo<b class="pill">Upload</b></span>A clear picture works best.</span>
+        </span>
+      </span>
+    )}
+  </span>
+</span>
+<style>
+  .dashboard { display:grid; grid-template-columns:18% 82%; height:100%; background:#e9edf0; font-size:1.45cqw; letter-spacing:-.02em; }
+  .side { background:white; padding:1.7cqw 1cqw; }
+  .side b,.back,.line,.row,.notice,.activity { display:flex; align-items:center; gap:1cqw; }
+  .side b { padding:1.05cqw; border-radius:.8cqw; font-weight:600; }
+  .side b:nth-child(2),.fonts b:first-child { color:white; background:#17191c; }
+  .main { padding:2cqw 2.5cqw 0; }
+  .header { margin:1.6cqw 0 1.2cqw; }
+  .line { justify-content:space-between; }
+  .small-card { width:10cqw; border-radius:.5cqw; }
+  .shop { flex:1; font-size:1.27cqw; }
+  .shop strong,.heading { display:block; font:800 2.85cqw/1.15 var(--font-display); }
+  .heading { font-size:1.85cqw; }
+  .pill { font-size:1.25cqw; padding:.8cqw 1cqw; border-radius:.9cqw; border:1px solid #7c8790; white-space:nowrap; }
+  .tabs { display:flex; align-items:center; justify-content:space-between; font-size:1.32cqw; border-bottom:1px solid #cdd4d9; margin-bottom:1.5cqw; }
+  .tabs span { padding:1cqw .6cqw; }
+  .current { font-weight:800; box-shadow:inset 0 -.26cqw #17191c; }
+  .columns { display:grid; grid-template-columns:1.6fr 1fr; gap:1.5cqw; }
+  .box { display:block; padding:1.55cqw; margin-bottom:1.5cqw; border-radius:1.5cqw; background:white; }
+  .box:last-child { margin-bottom:0; }
+  .row { padding:.8cqw 0; margin-top:.45cqw; font-size:1.36cqw; }
+  .row + .row { border-top:1px solid #d6dde1; }
+  .row > b { margin-left:auto; }
+  .row img,.moon { width:6cqw; aspect-ratio:1.6; border-radius:.65cqw; }
+  .moon { background:var(--source) 8.16% 81.45% / 5508% auto; }
+  .positive { background:#d9f1e6; color:#005b32; padding:.4cqw 1.6cqw; border-radius:.6cqw; font-size:1.22cqw; }
+  .note,.quiet,.activity { color:#36414a; font-size:1.34cqw; margin-top:1.2cqw; }
+  .note { display:block; }
+  .activity { align-items:start; }
+  .chart { height:13cqw; display:flex; align-items:end; gap:.7cqw; margin-top:4cqw; }
+  .bar { position:relative; flex:1; background:#adbac2; border-radius:.5cqw .5cqw 0 0; }
+  .bar:last-child { background:#17191c; }
+  .bar b { position:absolute; width:100%; text-align:center; top:-2.1cqw; }
+  .notice { background:#ffebc8; color:#553208; padding:1cqw; border-radius:1cqw; margin-bottom:1.4cqw; font-size:1.3cqw; }
+  .items .row { padding:.62cqw 0; margin-top:0; }
+  .items .box { padding:1.3cqw; }
+  .items .line { margin-bottom:.5cqw; }
+  .fields { display:grid; gap:1cqw; grid-template-columns:1fr 1fr; margin:.6cqw 0; }
+  .field { display:block; padding:.8cqw; margin-top:.3cqw; border-radius:.8cqw; border:1px solid #95a1ab; }
+  /* Native coffee thumbnails from the supplied Page and items screen. */
+  .drink { width:4.8cqw; aspect-ratio:1; display:grid; place-items:center; background:#d6dde1; border-radius:.6cqw; }
+  .items .row:nth-child(2) .drink { background:var(--source) 42.28% 72.88% / 6600% auto; }
+  .items .row:nth-child(3) .drink { background:var(--source) 42.28% 79.72% / 6600% auto; }
+  .phone { align-self:start; background:#2b1a10; color:#f8e7cf; padding:1.4cqw 1.6cqw; border-radius:3cqw; font-size:1.14cqw; }
+  .phone img { margin:1.4cqw 0; border-radius:.7cqw; }
+  .phone .pill { font-size:1.05cqw; }
+  .promo,.event { display:block; padding:.9cqw; border-radius:1cqw; background:#402919; }
+  .promo { color:#241203; background:#ffd369; margin:1cqw 0; }
+  .design { grid-template-columns:1fr 1fr; }
+  .canvas { background:#292e34; color:white; border-radius:1.5cqw; text-align:center; padding:3.6cqw 4.6cqw; align-self:start; font-size:1.2cqw; }
+  .canvas img { border-radius:.95cqw; margin-bottom:2cqw; }
+  .swatches { display:grid; grid-template-columns:repeat(4,1fr); gap:1cqw .7cqw; margin-top:1.2cqw; font-size:1.15cqw; }
+  .sample { display:grid; place-items:center; width:100%; aspect-ratio:1.64; border-radius:.7cqw; margin-bottom:.4cqw; }
+  .chosen { outline:.24cqw solid #161a1d; outline-offset:.16cqw; }
+  .leather { background:linear-gradient(100deg,#171719 73%,transparent 74%),repeating-linear-gradient(-45deg,#ad1010 0 .5cqw,#fff .5cqw 1cqw,#1f4673 1cqw 1.5cqw,#fff 1.5cqw 2cqw); }
+  .pool { background:var(--source) 94.85% 51.1% / 4006% auto; }
+  .upload { border:1px dashed #8b959b; }
+  .fonts { display:flex; flex-wrap:wrap; gap:.8cqw; margin-top:1cqw; }
+  .fonts .pill { padding:.6cqw .86cqw; }
+  .fonts b:first-child,.fonts b:nth-child(4) { font-family:Georgia,serif; }
+  .fonts b:last-child { font-weight:400; }
+</style>

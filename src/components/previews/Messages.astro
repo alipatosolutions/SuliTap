@@ -1,0 +1,89 @@
+---
+import Icon from "../Icon.astro";
+interface Props { name: "alert" | "inbox" | "choices" | "offer" }
+const { name } = Astro.props;
+const messages = [
+  { shop: "Perlas Milk Tea", image: "perlas", time: "1:42 PM", text: "Your free regular milk tea is ready. Show your code to get it." },
+  { shop: "Kapihan Nene", image: "kapihan", time: "1:00 PM", text: "Double stamps from 2 to 5 PM today." },
+  { shop: "Panaderia Luz", image: "panaderia", time: "Yesterday", text: "One more stamp for a free pan de coco." },
+  { shop: "Gupit Kanto", image: "gupit", time: "October 18", text: "Time for a trim? Your card has 2 of 6 stamps." },
+];
+const lock = name === "alert" || name === "offer";
+const entries = name === "offer" ? [messages[1]] : lock ? messages.slice(0, 2) : messages;
+---
+<span class:list={["messages", name]}>
+  {name === "alert" && (
+    <span class="clock">Tuesday, October 20<strong>1:42</strong></span>
+  )}
+  {!lock && (
+    <>
+      <span class="back"><Icon name="ChevronLeft" size="1.3em" />{name === "inbox" ? "My cards" : "Messages"}</span>
+      <span class="line">
+        <b class="title">{name === "inbox" ? "Messages" : "Message choices"}</b>
+        {name === "inbox" && <b class="outline-btn">Choices</b>}
+      </span>
+    </>
+  )}
+  {name === "choices" ? (
+    <>
+      <span class="secondary">You decide which shops can write to you.</span>
+      <b class="sub">How</b>
+      <span class="tile">
+        <span class="line setting"><span><b>Alerts on this phone</b><span class="secondary">Free</span></span><span class="switch"></span></span>
+        <span class="line setting"><span><b>Text messages</b><span class="secondary">Only for rewards and offers you allow</span></span><span class="switch"></span></span>
+      </span>
+      <b class="sub">Offers from</b>
+      <span class="tile">
+        {messages.map((m, i) => (
+          <span class="setting">
+            <span class:list={["thumb", m.image]} style={i < 3 ? { backgroundImage: `url(/app-preview/card-${m.image}.jpg)` } : {}}></span>
+            <b>{m.shop}</b><span class:list={["switch", i === 3 && "off"]}></span>
+          </span>
+        ))}
+      </span>
+      <span class="secondary foot">No messages from 9 PM to 8 AM. Ready rewards always show in My cards.</span>
+    </>
+  ) : entries.map((m, i) => (
+    <>
+      {name === "inbox" && i % 2 === 0 && <b class="sub">{i === 0 ? "Today" : "Earlier"}</b>}
+      <span class="tile message">
+        <span class:list={["thumb", m.image]} style={m.image !== "gupit" ? { backgroundImage: `url(/app-preview/card-${m.image}.jpg)` } : {}}></span>
+        <span class="copy">
+          <span class="line"><b>{m.shop}</b><span class="time">{lock ? (m.image === "perlas" ? "now" : "42 min ago") : m.time}</span></span>
+          {m.text}
+        </span>
+      </span>
+    </>
+  ))}
+</span>
+<style>
+  .messages { display: flex; flex-direction: column; height: 100%; padding: 6cqw; color: #17191c; background: #e9edf0; }
+  .alert { background: linear-gradient(167deg,#16333e,#406672 62%,#93aca0); padding: 4cqw 3.5cqw 8cqw; }
+  .offer { background: none; padding: 0; }
+  .clock { color: white; font: 700 5.2cqw/1.2 var(--font-display); margin: 10cqw auto auto; text-align: center; }
+  .clock strong { display:block; font: 650 23cqw/1.18 system-ui,sans-serif; letter-spacing:-0.05em; }
+  .line, .setting { display: flex; align-items: center; justify-content: space-between; gap: 2cqw; }
+  .back { display: flex; align-items:center; font-weight:700; gap: 1.5cqw; margin: 1cqw 0 6cqw; }
+  .title, .sub { font: 800 7.6cqw/1.1 var(--font-display); letter-spacing:-0.025em; }
+  .sub { font-size: 5.7cqw; margin: 4.6cqw 0 2.5cqw; }
+  .outline-btn { font-size: 3.9cqw; border: 1px solid #4b5563; border-radius: 3cqw; padding: 2.3cqw 3cqw; }
+  .tile { display:block; background: #fff; color: #17191c; border-radius: 4.4cqw; padding: 0 3.8cqw; }
+  .message { display:flex; align-items:flex-start; gap: 3cqw; padding: 3.45cqw; }
+  .message + .message { margin-top: 2.6cqw; }
+  .thumb { flex: none; width: 11cqw; aspect-ratio:1; border-radius: 2.6cqw; background-size: 275%; background-position: 72% 49%; }
+  .perlas { background-position: 85% 55%; }
+  .panaderia { background-position: 50% 85%; }
+  .gupit { background:linear-gradient(95deg,#121212 78%,transparent 79%),repeating-linear-gradient(-40deg,#224168 0 1cqw,#fff 1cqw 2cqw,#ab1520 2cqw 3cqw,#fff 3cqw 4cqw); }
+  .copy { flex:1; font-size: 4.25cqw; line-height: 1.33; }
+  .copy .line { margin-bottom: 0.65cqw; }
+  .time, .secondary { color: #424f5b; font-size: 3.75cqw; font-weight: 550; }
+  .secondary { display: block; font-size: 4cqw; margin-top: 1cqw; }
+  .setting { padding: 3.4cqw 0; gap: 2.6cqw; }
+  .setting + .setting { border-top: 1px solid #d0d6dd; }
+  .setting .thumb { width: 12cqw; aspect-ratio: 1.5; background-size: 185%; }
+  .switch { background:#057b4c; margin-left:auto; width:13cqw; flex:none; border-radius: 9cqw; padding:0.8cqw; }
+  .switch::before { content:""; display:block; width:6.3cqw; aspect-ratio:1; margin-left:auto; background:white; border-radius:100%; }
+  .off { background:#78828d; }
+  .off::before { margin-left:0; }
+  .foot { margin-top: 4cqw; }
+</style>

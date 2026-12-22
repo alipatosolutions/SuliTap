@@ -8,7 +8,7 @@ import AppScreen from "./AppScreen.astro";
   <div class="absolute -top-28 left-[-8%] w-[460px] h-[460px] rounded-full bg-lime/30 blur-[120px] pointer-events-none"></div>
   <div class="absolute -bottom-28 right-[-8%] w-[460px] h-[460px] rounded-full bg-lime/35 blur-[120px] pointer-events-none"></div>
 
-  <div class="relative max-w-7xl mx-auto px-6">
+  <div class="relative max-w-[1360px] mx-auto px-6">
     <!-- Section Heading -->
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
       <div>
@@ -55,12 +55,10 @@ import AppScreen from "./AppScreen.astro";
           </p>
         </div>
 
-        <div class="mx-auto relative w-full max-w-[246px] bg-ink rounded-[32px] p-[6.5px] shadow-xl ring-1 ring-black/20">
-          <div class="relative overflow-hidden rounded-[24px]">
-            <AppScreen name="alert" />
-            <div id="push-cover" aria-hidden="true"></div>
-          </div>
-        </div>
+        <button type="button" data-enlarge="Reward alerts" aria-label="Enlarge reward alerts" aria-haspopup="dialog"
+          class="mx-auto relative w-full max-w-[295px] bg-ink rounded-[36px] p-[6.5px] shadow-xl ring-1 ring-black/20 cursor-zoom-in">
+          <AppScreen name="alert" />
+        </button>
       </article>
 
       <!-- ============================================================
@@ -88,9 +86,10 @@ import AppScreen from "./AppScreen.astro";
           </p>
         </div>
 
-        <div class="mx-auto relative w-full max-w-[246px] bg-ink rounded-[32px] p-[6.5px] shadow-xl ring-1 ring-black/20">
+        <button type="button" data-enlarge="Birthday treat" aria-label="Enlarge birthday treat" aria-haspopup="dialog"
+          class="mx-auto relative w-full max-w-[295px] bg-ink rounded-[36px] p-[6.5px] shadow-xl ring-1 ring-black/20 cursor-zoom-in">
           <AppScreen name="birthday" />
-        </div>
+        </button>
       </article>
 
       <!-- ============================================================
@@ -125,9 +124,9 @@ import AppScreen from "./AppScreen.astro";
         </div>
 
         <!-- Portrait iPhone Hardware Frame -->
-        <div class="mx-auto w-full max-w-[246px] rounded-[32px] bg-ink p-[6.5px] shadow-[0_28px_60px_-18px_rgba(4,63,46,0.4)] ring-1 ring-black/20">
+        <div class="mx-auto w-full max-w-[295px] rounded-[36px] bg-ink p-[6.5px] shadow-[0_28px_60px_-18px_rgba(4,63,46,0.4)] ring-1 ring-black/20">
           <div
-            class="rounded-[26px] overflow-hidden h-[504px] px-3.5 pt-2.5 pb-2.5 text-ink flex flex-col justify-between relative"
+            class="rounded-[29px] overflow-hidden aspect-[390/844] px-3.5 pt-2.5 pb-2.5 text-ink flex flex-col justify-between relative"
             style="background:linear-gradient(170deg,var(--color-mint),#D1FAE5,var(--color-mint));"
           >
             <!-- Top iOS Status Bar + Dynamic Island -->
@@ -170,7 +169,7 @@ import AppScreen from "./AppScreen.astro";
               </svg>
 
               <!-- Distance Badge -->
-              <span class="absolute top-2 right-2 px-2.5 py-1 rounded-full bg-white/95 border border-emerald/15 font-mono text-[9.5px] font-bold text-emerald shadow-2xs">
+              <span class="absolute top-2 right-2 px-2.5 py-1 rounded-full bg-white/95 border border-emerald/15 font-mono text-[10.5px] font-bold text-emerald-dark shadow-2xs">
                 60m away · Maginhawa St
               </span>
 
@@ -189,16 +188,16 @@ import AppScreen from "./AppScreen.astro";
               <div id="nearby-popup-sheet" class="animate-sheet-spring rounded-[22px] bg-white p-3 shadow-[0_16px_34px_-10px_rgba(4,63,46,0.28)] border border-emerald/15 mb-2.5">
                 <div class="w-8 h-1 rounded-full bg-zinc-200 mx-auto mb-2"></div>
                 <div class="flex items-center justify-between gap-2 mb-2">
-                  <span class="inline-flex items-center gap-1.5 text-[9.5px] font-extrabold uppercase tracking-wider text-emerald">
+                  <span class="inline-flex items-center gap-1.5 text-[9px] xl:text-[10.5px] font-extrabold uppercase tracking-wide text-emerald-dark">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald animate-pulse"></span>
                     Nearby café
                   </span>
-                  <span class="font-mono text-[9.5px] font-bold text-ink bg-mint px-2 py-0.5 rounded-full">
+                  <span class="font-mono text-[9px] xl:text-[10.5px] font-bold text-ink bg-mint px-1.5 py-0.5 rounded-full">
                     9 of 10 stamps
                   </span>
                 </div>
 
-                <div class="rounded-xl overflow-hidden aspect-[1.82/1] mb-2 ring-1 ring-black/10 shadow-xs">
+                <div class="rounded-xl overflow-hidden aspect-[1.64/1] mb-2 ring-1 ring-black/10 shadow-xs">
                   <img
                     src="/app-preview/card-kapihan.jpg"
                     alt="Kapihan Nene coffee shop card pop-up"
@@ -208,14 +207,14 @@ import AppScreen from "./AppScreen.astro";
                   />
                 </div>
 
-                <p class="text-[11px] font-extrabold text-ink leading-tight">
+                <p class="text-[13px] font-extrabold text-ink leading-tight">
                   1 stamp away from a free brewed coffee
                 </p>
-                <p class="text-[9.5px] text-ink-muted mt-0.5 mb-2.5">
+                <p class="text-[11.5px] text-ink-muted mt-0.5 mb-2.5">
                   Kapihan Nene is right ahead — tap to show QR.
                 </p>
 
-                <div class="w-full py-2 rounded-xl bg-emerald text-white text-[11px] font-bold flex items-center justify-center gap-1.5 shadow-xs">
+                <div class="w-full py-2 rounded-xl bg-emerald text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs">
                   <Icon name="QrCode" size={13} strokeWidth={2.3} />
                   Open card &amp; QR code
                 </div>
@@ -232,26 +231,17 @@ import AppScreen from "./AppScreen.astro";
   </div>
 </section>
 
-<style>
-  /* Temporarily hide the two alerts to replay their appearance. */
-  #push-cover {
-    position: absolute;
-    inset: 69% 0 0;
-    background: linear-gradient(transparent, #456b74 20%, #93a99b);
-    opacity: 0;
-  }
-</style>
-
 <script>
   // Interactive replay triggers for Push Alert & Nearby Pop-up
   const replayPush = document.getElementById("replay-push-btn");
-  const pushCover = document.getElementById("push-cover");
   replayPush?.addEventListener("click", () => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    pushCover?.animate(
-      [{ opacity: 1 }, { opacity: 1, offset: 0.35 }, { opacity: 0 }],
-      { duration: 900, easing: "ease-out" }
-    );
+    document.querySelectorAll("#return-visits .alert .message").forEach((banner, i) => {
+      banner.animate(
+        [{ opacity: 0, transform: "translateY(-14px)" }, { opacity: 1, transform: "translateY(0)" }],
+        { duration: 430, delay: i * 160, fill: "backwards", easing: "ease-out" }
+      );
+    });
   });
 
   const replayNearby = document.getElementById("replay-nearby-btn");

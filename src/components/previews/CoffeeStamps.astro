@@ -1,0 +1,17 @@
+---
+import Icon from "../Icon.astro";
+const { bonus = false } = Astro.props;
+---
+<span class="stamps">
+  {Array.from({length: 10}, (_, i) => (
+    <span class:list={["stamp", bonus && i >= 7 && i < 9 && "bonus", bonus && i === 9 && "empty"]}>
+      <Icon name={i === 9 ? "Gift" : "Coffee"} size="6.5cqw" strokeWidth={1.6} />
+    </span>
+  ))}
+</span>
+<style>
+  .stamps { display:grid; grid-template-columns:repeat(5,1fr); background:#583825; gap:0.8cqw; padding:0.8cqw; margin-top:5cqw; }
+  .stamp { display:grid; place-items:center; aspect-ratio:1; background:linear-gradient(135deg,#fff4e1 50%,#eddec2 50%); color:#392015; }
+  .empty { color:#fff4e1; background:#190e07; }
+  .bonus { box-shadow: inset 0 0 0 1.1cqw #ffd569; }
+</style>

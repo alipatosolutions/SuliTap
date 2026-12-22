@@ -1,4 +1,9 @@
 ---
+import Messages from "./previews/Messages.astro";
+import Counter from "./previews/Counter.astro";
+import Rewards from "./previews/Rewards.astro";
+import Dashboard from "./previews/Dashboard.astro";
+
 /** Pixel bounds of each screen within the original PNG boards. */
 const screens = {
   reward: ["rewards", 1360, 128, "Panaderia Luz card with four stamps and one to go for free pan de coco."],
@@ -29,25 +34,44 @@ const boardWidth = 2644;
 
 <span
   class="app-screen relative block overflow-hidden w-full"
+  role="img" aria-label={alt}
+  data-board={board}
   style={{
     aspectRatio: `${width}/${height}`,
     borderRadius: `${100 * radius / width}% / ${100 * radius / height}%`,
+    "--source": `url(/app-preview/screens/${board}.png)`,
+    "--board-width": `${100 * boardWidth / width}%`,
+    "--board-x": `${-100 * x / width}%`,
+    "--board-y": `${-100 * y / height}%`,
   }}
 >
-  <img
-    src={`/app-preview/screens/${board}.png`}
-    alt={alt}
-    loading="lazy"
-    decoding="async"
-    draggable="false"
-    class="absolute max-w-none h-auto select-none"
-    style={{ width: `${100 * boardWidth / width}%`, top: `${-100 * y / height}%`, left: `${-100 * x / width}%` }}
-  />
+  <span class="detail">
+    {name === "reward" || name === "birthday" ? <Rewards birthday={name === "birthday"} />
+      : name === "alert" || name === "inbox" || name === "choices" || name === "offer" ? <Messages name={name} />
+      : name === "scan" || name === "pin" || name === "stamp" || name === "redeem" ? <Counter name={name} />
+      : <Dashboard name={name} />}
+  </span>
 </span>
 
 <style>
-  /* Keep the original pixels and improve small type when scaled down. */
-  .app-screen {
-    filter: contrast(1.035);
+  .app-screen { container-type:inline-size; background:#e9edf0; }
+  .detail {
+    display:block;
+    height:100%;
+    text-align:left;
+    color:#17191c;
+    font:500 4.35cqw/1.32 var(--font-sans);
+    letter-spacing:-0.015em;
+    -webkit-font-smoothing:auto;
   }
+  .app-screen.original .detail { visibility:hidden; }
+  .app-screen.original::after {
+    content:"";
+    position:absolute;
+    inset:var(--board-y) auto auto var(--board-x);
+    width:var(--board-width);
+    aspect-ratio:2644/1030;
+    background:var(--source) center / 100% 100%;
+  }
+  .app-screen.original[data-board="admin"]::after { aspect-ratio:2644/814; }
 </style>

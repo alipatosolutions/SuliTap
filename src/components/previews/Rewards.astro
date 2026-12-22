@@ -1,0 +1,64 @@
+---
+import Icon from "../Icon.astro";
+import CoffeeStamps from "./CoffeeStamps.astro";
+const { birthday = false } = Astro.props;
+const seal = Array.from({length:40}, (_,i) => {
+  const r = i % 2 ? 43 : 49;
+  return [50 + r * Math.cos(i * Math.PI / 20), 50 + r * Math.sin(i * Math.PI / 20)].join(",");
+}).join(" ");
+---
+<span class:list={["rewards", { birthday }]}>
+  <b class="back"><Icon name="ChevronLeft" size="1.3em" />{birthday ? "My cards" : "Panaderia Luz"}</b>
+  {birthday ? (
+    <>
+      <span class="greeting">Happy<br/>birthday, Ana<span>From Kapihan Nene</span></span>
+      <strong>Two stamps, on us</strong>
+      <span class="note">We added them to your card this morning. You don’t need to do anything.</span>
+      <CoffeeStamps bonus />
+    </>
+  ) : (
+    <>
+      <img src="/app-preview/card-panaderia.jpg" loading="lazy" alt="Panaderia Luz · Ana Reyes" width="1148" height="700" />
+      <strong>One stamp from a treat</strong>
+      <span class="note">A small reward halfway, then the big one at the end.</span>
+      <span class="seals">
+        {Array.from({length:10}, (_,i) => (
+          <span class:list={["seal", {filled:i < 4, gift:i % 5 === 4}]}>
+            <svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full" aria-hidden="true">
+              <polygon points={seal} fill={i < 4 ? "currentColor" : "none"} stroke="currentColor" stroke-width="2"/>
+            </svg>
+            {i % 5 === 4 ? <Icon name="Gift" size="6cqw" strokeWidth={1.5}/> :
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="6cqw" height="6cqw" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="4"/><path d="m8 8 3 4m3-4 3 4"/>
+              </svg>}
+          </span>
+        ))}
+      </span>
+      <span class="milestone"><span><b>Stamp 5</b><span class="note">Free pan de coco</span></span><b>1 to go</b></span>
+      <span class="milestone"><span><b>Stamp 10</b><span class="note">Free dozen pandesal</span></span><b>6 to go</b></span>
+    </>
+  )}
+  <b class="action">{birthday ? "See my card" : "Show my code"}</b>
+</span>
+<style>
+  .rewards { --paper:#f4dfa1; --dark:#102b1e; display:flex; flex-direction:column; background:var(--dark); color:var(--paper); height:100%; padding:6cqw; }
+  .birthday { --paper:#fcebd0; --dark:#2d1a10; }
+  .back { display:flex; align-items:center; gap:1.4cqw; margin:1cqw 0 5cqw; }
+  img,.greeting { width:100%; aspect-ratio:1.59; object-fit:cover; border-radius:3cqw; box-shadow:0 2cqw 4cqw #0003; border:1px solid #ffffff50; margin-bottom:4cqw; }
+  strong,.greeting { font:bold 7.25cqw/1.1 Georgia,serif; letter-spacing:-0.025em; }
+  .greeting {
+    display:flex; flex-direction:column; justify-content:space-between; padding:4.5cqw;
+    background:linear-gradient(145deg,#132d1b 14%,transparent 75%),url('/app-preview/card-panaderia.jpg') center bottom/100% auto;
+    background-size:cover,100% 150%; font-size:8.2cqw;
+  }
+  .greeting span { font-size:4.8cqw; text-shadow:0 1px 2px #132d1b; }
+  .note { display:block; font-size:4.1cqw; color:color-mix(in srgb,var(--paper) 89%,var(--dark)); margin-top:1cqw; }
+  .seals { display:grid; grid-template-columns:repeat(5,1fr); gap:3cqw; margin:5cqw 0 4cqw; }
+  .seal { display:grid; place-items:center; position:relative; aspect-ratio:1; color:#e9b955; }
+  .seal :global(svg:last-child) { position:relative; opacity:0.45; }
+  .filled :global(svg:last-child) { color:var(--dark); opacity:1; }
+  .gift :global(svg:last-child) { color:var(--paper); opacity:1; }
+  .milestone { display:flex; align-items:center; justify-content:space-between; padding:3cqw 0; }
+  .milestone + .milestone { border-top:1px solid #f4dfa145; }
+  .action { margin-top:auto; text-align:center; padding:3.6cqw; border-radius:3.6cqw; color:var(--dark); background:var(--paper); }
+</style>

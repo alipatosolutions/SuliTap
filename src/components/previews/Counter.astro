@@ -1,0 +1,98 @@
+---
+import Icon from "../Icon.astro";
+import CoffeeStamps from "./CoffeeStamps.astro";
+interface Props { name:"pin"|"scan"|"stamp"|"redeem" }
+const {name} = Astro.props;
+const redeem = name === "redeem";
+---
+<span class:list={["counter", name]}>
+  {name === "pin" ? (
+    <>
+      <strong>Kapihan Nene</strong>
+      <span class="secondary">Enter your staff PIN</span>
+      <span class="digits">{[0,1,2,3].map(i => <b>{i < 2 ? "•" : ""}</b>)}</span>
+      <span class="keys">{[1,2,3,4,5,6,7,8,9,"",0,"erase"].map(n => (
+        <b>{n === "erase" ? <Icon name="Delete" size="1em" /> : n}</b>
+      ))}</span>
+    </>
+  ) : name === "scan" ? (
+    <>
+      <strong>Scan the<br/>customer’s code</strong>
+      <span class="secondary">Signed in as Jo</span>
+      <span class="scanner">
+        <span class="target"></span>
+        <span class="code">
+          <span><b>Kapihan<br/>Nene</b><span>Ten visits<br/>Ana Reyes<br/>New code in 45s</span></span>
+          <img src="/qr/qr-kapihan.svg" width="120" height="120" alt="Kapihan Nene sample code"/>
+        </span>
+      </span>
+      <b class="action">Find by mobile number</b>
+      <b class="action outline-btn">Sign out</b>
+    </>
+  ) : (
+    <>
+      <b class="back"><Icon name="ChevronLeft" size="1.3em" />Scan</b>
+      <strong>{redeem ? "Marco has a reward" : "Ana Reyes"}</strong>
+      <span class="coffee-card">
+        <img src="/app-preview/card-kapihan.jpg" loading="lazy" width="1148" height="700" alt="Kapihan Nene" />
+        {redeem && <b>Marco Lim</b>}
+      </span>
+      <b class="sub">{redeem ? "Free brewed coffee" : "Add stamps"}</b>
+      {redeem ? (
+        <>
+          <span class="secondary">Any size, hot only. Hand it over first, then tap the button.</span>
+          <CoffeeStamps />
+        </>
+      ) : (
+        <>
+          <span class="count">
+            <span><b>Ten visits</b><span class="secondary">7 of 10</span></span>
+            <b>−</b><b>1</b><b>+</b>
+          </span>
+          <span class="secondary">Ana showed the code for this event, so the stamp goes only here.</span>
+        </>
+      )}
+      <span class="actions">
+        <b class="action">{redeem ? "Reward given" : "Add 1 stamp"}</b>
+        <b class="action outline-btn">{redeem ? "Save it for later" : "Cancel"}</b>
+      </span>
+    </>
+  )}
+</span>
+<style>
+  .counter { display:flex; flex-direction:column; height:100%; color:#17191c; background:#e9edf0; padding:6cqw; }
+  strong, .sub { font:800 7.45cqw/1.1 var(--font-display); letter-spacing:-0.025em; }
+  .sub { font-size:5.6cqw; }
+  .secondary { display:block; margin-top:1cqw; color:#424e5b; font-size:4.1cqw; }
+  .pin { text-align:center; padding-top:13cqw; }
+  .pin .secondary { margin-top:2.4cqw; }
+  .digits { display:flex; justify-content:center; gap:3cqw; margin-top:4cqw; }
+  .digits b, .keys b { display:grid; place-items:center; height:16cqw; font-size:6.4cqw; border-radius:3.6cqw; background:white; }
+  .digits b { width:13.5cqw; border:1px solid #818a94; }
+  .keys { margin-top:auto; display:grid; grid-template-columns:repeat(3,1fr); gap:2.6cqw; }
+  .keys b:empty { visibility:hidden; }
+  .scanner { position:relative; display:grid; place-items:center; flex:1; border-radius:5.5cqw; background:radial-gradient(ellipse at 50% 42%,#444c54,#151719); margin:4cqw 0; }
+  .target {
+    position:absolute; inset:14% 9%;
+    background:linear-gradient(to right,white 10cqw,transparent 10cqw calc(100% - 10cqw),white 0) top/100% 1cqw,
+      linear-gradient(to right,white 10cqw,transparent 10cqw calc(100% - 10cqw),white 0) bottom/100% 1cqw,
+      linear-gradient(to bottom,white 10cqw,transparent 10cqw calc(100% - 10cqw),white 0) left/1cqw 100%,
+      linear-gradient(to bottom,white 10cqw,transparent 10cqw calc(100% - 10cqw),white 0) right/1cqw 100%;
+    background-repeat:no-repeat;
+  }
+  .code { display:flex; width:62cqw; padding:2.6cqw; border:1px solid #ffffff45; border-radius:3cqw; box-shadow:0 2cqw 6cqw #0004; background:linear-gradient(135deg,#7a5a47,#210e06); color:#f8dfb1; }
+  .code > span { display:flex; flex-direction:column; justify-content:space-between; flex:1; font-size:2.7cqw; line-height:1.4; }
+  .code b { font:bold 4cqw/1 Georgia,serif; }
+  .code img { width:54%; border-radius:2cqw; background:white; padding:1cqw; }
+  .back { display:flex; align-items:center; gap:1cqw; margin:1cqw 0 5cqw; }
+  .coffee-card { position:relative; margin:4cqw 0; overflow:hidden; border-radius:3cqw; box-shadow:0 2cqw 4cqw #0003; }
+  .coffee-card img { width:100%; }
+  .coffee-card b { position:absolute; inset:auto 0 0 auto; width:40%; height:21%; background:#351d10; color:#fce2b6; border-radius:3cqw 0 0; text-align:center; font:bold 5.4cqw/11cqw Georgia,serif; }
+  .count { display:flex; align-items:center; gap:3.5cqw; margin:4cqw 0 3cqw; border-radius:4cqw; padding:4cqw; background:white; }
+  .count span:first-child { margin-right:auto; }
+  .count > b { font-size:5cqw; }
+  .count > b:first-of-type,.count > b:last-child { display:grid; place-items:center; background:#e9edf0; width:11cqw; aspect-ratio:1; border-radius:3cqw; }
+  .actions { margin:auto -6cqw -6cqw; padding:3cqw 6cqw 6cqw; background:white; }
+  .action { display:block; text-align:center; padding:3.4cqw; border-radius:3.6cqw; background:#17191c; color:white; }
+  .outline-btn { margin-top:2.6cqw; color:#17191c; background:transparent; border:1px solid #48515c; }
+</style>
