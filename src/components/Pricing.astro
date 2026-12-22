@@ -1,48 +1,6 @@
 ---
 import Icon from "./Icon.astro";
-
-const plans = [
-  {
-    id: "starter",
-    name: "Starter",
-    who: "One shop with regulars",
-    monthly: "₱299",
-    annual: "₱2,990",
-    note: "14-day free trial · Less than ₱10 a day",
-    noteAnnual: "14-day free trial · 2 months free",
-    features: [
-      "14-day free trial included",
-      "Unlimited members*",
-      "2 stamp cards at once",
-      "Owner + 3 staff",
-      "Custom card design",
-      "Reminders and trends",
-      "Priority support",
-    ],
-    cta: "Start 14-day free trial",
-    featured: true,
-  },
-  {
-    id: "growth",
-    name: "Growth",
-    who: "Up to 3 branches",
-    monthly: "₱799",
-    annual: "₱7,990",
-    note: "14-day free trial · Per brand, not per branch",
-    noteAnnual: "14-day free trial · 2 months free",
-    features: [
-      "14-day free trial included",
-      "Everything in Starter",
-      "5 stamp cards at once",
-      "Owner + 10 staff",
-      "Branch reports",
-      "Campaigns",
-      "Assisted setup & onboarding",
-    ],
-    cta: "Start 14-day free trial",
-    featured: false,
-  },
-];
+import { plans } from "../data/shopInfo";
 ---
 
 <section id="pricing" class="py-24 lg:py-32 bg-mint border-y border-line">
@@ -137,7 +95,7 @@ const plans = [
         </p>
       </div>
       <a
-        href="#pilot"
+        href="/demo/"
         data-magnetic="0.2"
         class="btn-sheen shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-emerald hover:bg-emerald-dark text-white text-sm font-bold group"
       >

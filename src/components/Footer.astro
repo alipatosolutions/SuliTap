@@ -1,43 +1,81 @@
 ---
-import Icon from "./Icon.astro";
 import SuliTapLogo from "./SuliTapLogo.astro";
+
+const industries = [
+  "Coffee shops",
+  "Barbershops",
+  "Hair and beauty salons",
+  "Restaurants and food stalls",
+  "Milk tea shops",
+  "Bakeries",
+  "Nail salons and nail spas",
+  "Lash, brow and waxing studios",
+  "Spas and massage",
+  "Gyms and fitness studios",
+  "Laundry shops",
+  "Water refilling stations",
+  "Car washes",
+];
 ---
 
-<footer class="bg-forest text-white">
-  <div data-reveal="up" class="max-w-7xl mx-auto px-6 pt-16 pb-10">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 mb-14">
-      <div class="md:col-span-5">
-        <a href="#" class="inline-flex items-center gap-3 mb-5 group">
-          <span class="w-10 h-10 rounded-xl bg-white flex items-center justify-center shadow-sm" aria-hidden="true">
-            <SuliTapLogo
-              size={28}
-              class="shrink-0 group-hover:scale-105 transition-transform duration-500 ease-out"
-            />
-          </span>
-          <span class="font-display text-3xl font-extrabold tracking-tight text-white">SuliTap</span>
+<footer id="industries" class="scroll-mt-20 bg-forest-deep text-white">
+  <div class="max-w-7xl mx-auto px-6 pt-14 lg:pt-16 pb-9">
+    <div class="grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-[1fr_1.15fr_1.15fr_1fr] md:gap-x-8 lg:grid-cols-[1.55fr_1fr_2.6fr_1fr] xl:gap-x-12 text-sm sm:text-[15px] leading-relaxed font-medium">
+      <div class="col-span-full lg:col-span-1">
+        <a href="#" class="inline-flex items-center gap-2 font-display text-3xl font-extrabold tracking-tight">
+          <SuliTapLogo size={34} color="currentColor" />
+          SuliTap
         </a>
-        <p class="text-white/75 max-w-sm">Digital stamp cards for Philippine shops. Set up for you, opened in the browser.</p>
+        <p class="mt-5 text-base text-white/75 max-w-xs">
+          Digital stamp cards for Philippine businesses. Your customers open them in their browser.
+        </p>
       </div>
-      <div class="md:col-span-3">
-        <h4 class="font-bold mb-4 text-lime">Explore</h4>
-        <ul class="space-y-2.5 text-white/75">
-          <li><a href="#cards" class="hover:text-white transition-colors">Cards</a></li>
-          <li><a href="#live-demo" class="hover:text-white transition-colors">Try it</a></li>
-          <li><a href="#app-screens" class="hover:text-white transition-colors">App tour</a></li>
-          <li><a href="#pricing" class="hover:text-white transition-colors">Pricing</a></li>
+
+      <div>
+        <h2 class="mb-5 font-bold text-lime">Product</h2>
+        <ul class="space-y-3">
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#cards">Stamp cards</a></li>
+          <li><a href="#live-demo">Live demo</a></li>
+          <li><a href="#app-screens">App tour</a></li>
+          <li><a href="#return-visits">Customer alerts</a></li>
+          <li><a href="#pricing">Pricing</a></li>
         </ul>
       </div>
-      <div class="md:col-span-4">
-        <h4 class="font-bold mb-4 text-lime">Talk to us</h4>
-        <a href="mailto:hello@sulitap.ph" class="inline-flex items-center gap-2 font-display text-2xl font-bold text-lime hover:text-white transition-colors">
-          <Icon name="Mail" size={20} /> hello@sulitap.ph
-        </a>
-        <p class="text-sm text-white/60 mt-3">We never sell customer data.</p>
+
+      <div class="col-span-2 lg:col-span-1 max-md:order-last">
+        <h2 class="mb-5 font-bold text-lime">Industries</h2>
+        <ul class="columns-2 gap-5 md:gap-8 xl:gap-12">
+          {industries.map((industry) => (
+            <li class="break-inside-avoid pb-3">{industry}</li>
+          ))}
+          <li class="break-inside-avoid"><a href="#pilot">Other businesses</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="mb-5 font-bold text-lime">Support</h2>
+        <ul class="space-y-3">
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#pilot">Start free trial</a></li>
+          <li><a href="/demo/">Book a demo</a></li>
+          <li><a href="mailto:hello@sulitap.ph">hello@sulitap.ph</a></li>
+        </ul>
       </div>
     </div>
-    <div class="pt-8 border-t border-white/15 flex flex-col md:flex-row justify-between gap-3 text-xs text-white/60">
+
+    <div class="mt-12 pt-7 border-t border-white/20 flex flex-col sm:flex-row justify-between gap-3 text-xs text-white/70">
       <p>© 2026 SuliTap. Sample shops are fictional.</p>
-      <p>Made for Philippine shops</p>
+      <p>We never sell customer data.</p>
     </div>
   </div>
 </footer>
+
+<style>
+  li a:hover,
+  li a:focus-visible {
+    color: var(--color-lime);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>

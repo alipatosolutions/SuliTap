@@ -1,0 +1,217 @@
+---
+import Icon from "./Icon.astro";
+import SuliTapLogo from "./SuliTapLogo.astro";
+
+const suggestions = ["How does it work?", "Pricing", "Free trial", "Card setup", "Payment methods"];
+const demoLink = Astro.url.pathname.startsWith("/demo") ? "#schedule" : "/demo/";
+---
+
+<button
+  type="button"
+  id="chat-launcher"
+  popovertarget="sulitap-chat"
+  aria-label="Open SuliTap chat"
+  class="fixed bottom-4 right-4 z-40 grid size-13 sm:size-15 place-items-center rounded-full bg-emerald text-white ring-2 ring-white shadow-[0_6px_24px_#043f2e40] hover:bg-emerald-dark cursor-pointer motion-safe:transition-colors"
+>
+  <Icon name="MessageCircle" size={27} strokeWidth={2.2} />
+</button>
+
+<aside id="sulitap-chat" popover="auto" aria-labelledby="chat-title" data-lenis-prevent
+  class="fixed inset-auto m-0 overflow-hidden rounded-3xl bg-white text-ink shadow-[0_12px_60px_#043f2e38] ring-1 ring-forest/10">
+  <header class="flex items-center gap-3 bg-forest px-5 py-4 text-white">
+    <span class="grid size-10 place-items-center rounded-full bg-lime text-forest">
+      <SuliTapLogo size={25} color="currentColor" />
+    </span>
+    <div class="flex-1">
+      <h2 id="chat-title" class="font-display text-xl font-extrabold tracking-tight leading-tight">SuliTap</h2>
+      <p class="text-xs font-medium text-mint">Automated assistant</p>
+    </div>
+    <button type="button" aria-label="Close chat" popovertarget="sulitap-chat" popovertargetaction="hide"
+      class="grid size-10 place-items-center rounded-full cursor-pointer hover:bg-white/15">
+      <Icon name="X" size={21} />
+    </button>
+  </header>
+
+  <div id="chat-history" role="log" aria-label="Conversation" aria-relevant="additions"
+    class="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain bg-mint p-4 text-sm leading-relaxed">
+    <p class="reply">Hi! What would you like to know about SuliTap?</p>
+    <div class="flex flex-wrap gap-2 pb-1">
+      {suggestions.map((topic) => (
+        <button type="button" class="cursor-pointer rounded-full border border-emerald/40 bg-white px-3 py-2 text-[13px] font-semibold text-forest hover:bg-lime">
+          {topic}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="border-t border-line px-4 pt-3 pb-4">
+    <form class="flex items-center gap-2 rounded-full border border-line-mint p-1.5 pl-4 focus-within:border-emerald">
+      <input maxlength="400" autocomplete="off" enterkeyhint="send" aria-label="Ask SuliTap" placeholder="Type a question…"
+        class="min-w-0 flex-1 text-base placeholder:text-ink-dim focus:outline-none" />
+      <button type="submit" aria-label="Send message" disabled
+        class="grid size-10 place-items-center rounded-full bg-emerald text-white cursor-pointer hover:bg-emerald-dark disabled:bg-mint disabled:text-forest/50 disabled:cursor-default">
+        <Icon name="ArrowUp" size={20} strokeWidth={2.5} />
+      </button>
+    </form>
+    <div class="mt-3 flex justify-around text-xs font-bold text-forest">
+      <a href="mailto:hello@sulitap.ph?subject=SuliTap%20question" class="inline-flex items-center gap-1.5 hover:underline">
+        <Icon name="Mail" size={15} /> Email our team
+      </a>
+      <a href={demoLink} data-book-demo class="inline-flex items-center gap-1.5 hover:underline">
+        <Icon name="Calendar" size={15} /> Book a demo
+      </a>
+    </div>
+  </div>
+</aside>
+
+<style>
+  #chat-launcher, #sulitap-chat {
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+  #chat-launcher:has(+ #sulitap-chat:popover-open) {
+    pointer-events: none;
+    opacity: 0;
+  }
+  #sulitap-chat:popover-open {
+    display: flex;
+    flex-direction: column;
+    width: min(380px, 100vw - 2rem);
+    height: min(520px, var(--visible-height, 100dvh) - 2rem);
+    bottom: max(1rem, env(safe-area-inset-bottom), var(--keyboard-offset, 0px));
+  }
+  #chat-history :global(p) {
+    width: fit-content;
+    max-width: 92%;
+    padding: 0.75rem 1rem;
+    overflow-wrap: anywhere;
+  }
+  #chat-history :global(.reply) {
+    background: white;
+    border-radius: 1rem 1rem 1rem 0.25rem;
+    box-shadow: 0 1px 4px #043f2e10;
+  }
+  #chat-history :global(.question) {
+    margin-left: auto;
+    background: var(--color-forest);
+    color: white;
+    border-radius: 1rem 1rem 0.25rem 1rem;
+  }
+</style>
+
+<script>
+  import { faqs, plans } from "../data/shopInfo";
+
+  const chat = document.querySelector<HTMLElement>("#sulitap-chat")!;
+  const conversation = chat.querySelector<HTMLElement>("#chat-history")!;
+  const form = chat.querySelector("form")!;
+  const input = form.querySelector("input")!;
+  const send = form.querySelector("button")!;
+  const booking = chat.querySelector<HTMLAnchorElement>("[data-book-demo]")!;
+  booking.addEventListener("click", () => chat.hidePopover());
+  const [starter, growth] = plans;
+
+  // Mobile keyboards can shrink the visible viewport without resizing the page.
+  function fitChat() {
+    const viewport = window.visualViewport;
+    if (!viewport || !chat.matches(":popover-open")) return;
+    const keyboard = window.innerHeight - viewport.height - viewport.offsetTop;
+    chat.style.setProperty("--visible-height", viewport.height + "px");
+    chat.style.setProperty("--keyboard-offset", keyboard + 16 + "px");
+  }
+  chat.addEventListener("toggle", fitChat);
+  window.visualViewport?.addEventListener("resize", fitChat);
+  window.visualViewport?.addEventListener("scroll", fitChat);
+
+  const answers = [
+    {
+      match: /\b(demo|book|booking|schedule|calendly|walkthrough|appointment)\b/,
+      text: "Choose a date and time for a 30-minute walkthrough with our team. We’ll show you how a stamp card could work for your business.",
+      link: { label: "Pick a time", href: booking.href },
+    },
+    {
+      match: /\b(contact|email|human|agent|support|person|your team|talk|help desk)\b/,
+      text: "Email us at hello@sulitap.ph. Our team replies within one working day.",
+      link: { label: "Email our team", href: "mailto:hello@sulitap.ph" },
+    },
+    { match: /\b(forgot|forget|forgets|forgotten|lost|without|no|walang)\b.*\b(phone|mobile|cellphone)\b/, text: faqs.phone.a },
+    { match: /\b(privacy|private|customer data|other shops|other stores|customer list)\b/, text: faqs.privacy.a },
+    { match: /\b(fake|fraud|secure|security|cheat|cheating|screenshots?|pin)\b/, text: faqs.security.a },
+    { match: /\b(cancel|stop|quit|cancellation|end my subscription)\b/, text: "You can cancel anytime. " + faqs.cancel.a },
+    {
+      match: /\b(set ?up fee|setup cost|credit card required|need a credit card)\b/,
+      text: "Setup is free. You can start a 14-day trial without a credit card.",
+    },
+    {
+      match: /\b(how many|number of|limit)\b.*\b(staff|employees|cards?|cashiers)\b/,
+      text: "Starter includes the owner, 3 staff and 2 active stamp cards. Growth includes the owner, 10 staff and 5 active cards.",
+      link: { label: "Compare plans", href: "/#pricing" },
+    },
+    { match: /\b(apps?|download|install|wallet|android|iphone|browser)\b/, text: faqs.app.a },
+    {
+      match: /\b(pric(e|es|ing)|costs?|plans?|how much|magkano|monthly|annual|annually|yearly|fees?|rates?|starter|growth|branches)\b/,
+      text: `${starter.name} is ${starter.monthly}/month or ${starter.annual}/year for one shop. ${growth.name} covers up to three branches for ${growth.monthly}/month or ${growth.annual}/year. Both include a 14-day free trial.`,
+      link: { label: "Compare plans", href: "/#pricing" },
+    },
+    {
+      match: /\b(trial|free|sign up|signup|start|started|register|subscribe|subukan)\b/,
+      text: "Try either plan free for 14 days. There’s no setup fee or credit card required upfront. Email us with your business name to get started.",
+      link: { label: "Request a trial", href: "mailto:hello@sulitap.ph?subject=Start%20a%20SuliTap%20trial" },
+    },
+    { match: /\b(pay|payments?|gcash|maya|visa|mastercard|credit card)\b/, text: "You can pay for your plan with GCash, Maya, Visa or Mastercard." },
+    {
+      match: /\b(industries|business types?|types? of business|cafes?|coffee shops?|restaurants?|food stalls?|salons?|barbershops?|laundry|gyms?|fitness|car wash(?:es)?|bakeries|bakery|milk tea|spas?|lash|brow|waxing|massage|water refilling)\b/,
+      text: "SuliTap works for food, beauty, fitness and service businesses. You choose what earns a stamp and which reward your regulars get.",
+      link: { label: "See industries", href: "/#industries" },
+    },
+    { match: /\b(set (?:it )?up|setup|design|custom|customize|training|onboarding|logo|menu)\b/, text: faqs.setup.a },
+    {
+      match: /\b(work|works|paano|what is sulitap|qr|scan|cards?|stamps?|rewards?|loyalty|redeem)\b/,
+      text: "Customers scan your counter QR to join. On each visit, staff scan the customer’s code to add a stamp. When the card fills up, the customer can claim your reward.",
+      link: { label: "Try the live card", href: "/#live-demo" },
+    },
+    { match: /^(hi|hey|hello|kumusta|kamusta|help)\b/, text: "Hi! Ask me about pricing, setup, stamp cards or booking a demo." },
+    { match: /\b(thanks|thank you|salamat)\b/, text: "You’re welcome!" },
+  ];
+
+  function addMessage(text: string, type: "question" | "reply") {
+    const message = document.createElement("p");
+    message.className = type;
+    message.textContent = text;
+    conversation.append(message);
+    return message;
+  }
+
+  function ask(question: string) {
+    const normalized = question.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[^a-z0-9]+/g, " ").trim();
+    const answer = answers.find(({ match }) => match.test(normalized));
+    addMessage(question, "question");
+    const response = addMessage(answer?.text ?? "I’m unsure about that. I can help with pricing, setup and rewards. For anything else, email our team below.", "reply");
+    if (answer?.link) {
+      const link = document.createElement("a");
+      link.href = answer.link.href;
+      link.textContent = answer.link.label;
+      link.className = "mt-2 block w-fit font-bold text-emerald-dark underline underline-offset-4";
+      response.append(link);
+      link.addEventListener("click", () => chat.hidePopover());
+    }
+    conversation.scrollTop = conversation.scrollHeight;
+  }
+
+  conversation.querySelectorAll("button").forEach((topic) => {
+    topic.addEventListener("click", () => ask(topic.textContent.trim()));
+  });
+
+  input.addEventListener("input", () => {
+    send.disabled = !input.value.trim();
+  });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const question = input.value.trim();
+    if (!question) return;
+    ask(question);
+    input.value = "";
+    send.disabled = true;
+    input.focus({ preventScroll: true });
+  });
+</script>

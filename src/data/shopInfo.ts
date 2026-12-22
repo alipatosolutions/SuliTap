@@ -1,0 +1,51 @@
+export const plans = [
+  {
+    id: "starter",
+    name: "Starter",
+    who: "One shop with regulars",
+    monthly: "₱299",
+    annual: "₱2,990",
+    note: "14-day free trial · Less than ₱10 a day",
+    noteAnnual: "14-day free trial · 2 months free",
+    features: [
+      "14-day free trial included",
+      "Unlimited members*",
+      "2 stamp cards at once",
+      "Owner + 3 staff",
+      "Custom card design",
+      "Reminders and trends",
+      "Priority support",
+    ],
+    cta: "Start 14-day free trial",
+    featured: true,
+  },
+  {
+    id: "growth",
+    name: "Growth",
+    who: "Up to 3 branches",
+    monthly: "₱799",
+    annual: "₱7,990",
+    note: "14-day free trial · Per brand, not per branch",
+    noteAnnual: "14-day free trial · 2 months free",
+    features: [
+      "14-day free trial included",
+      "Everything in Starter",
+      "5 stamp cards at once",
+      "Owner + 10 staff",
+      "Branch reports",
+      "Campaigns",
+      "Assisted setup & onboarding",
+    ],
+    cta: "Start 14-day free trial",
+    featured: false,
+  },
+];
+
+export const faqs = {
+  app: { q: "Do customers need to download an app?", a: "No. The card opens in Chrome or Safari when they scan your counter QR. They can add it to their Home Screen for alerts, but they don't have to." },
+  privacy: { q: "Will customers see other shops?", a: "No. Customers only see the shops they joined, and each shop's customer list is kept separate from every other shop." },
+  security: { q: "How do you stop fake stamps?", a: "The QR code changes every 45 seconds and works once, so screenshots don't work. A double tap counts once, and every cashier signs in with their own PIN." },
+  setup: { q: "Do you really set it up for me?", a: "Yes. We design your card, add your menu, prepare your counter QR and train your staff." },
+  phone: { q: "What if a customer forgets their phone?", a: "Staff can look them up by mobile number, but only if they already joined your shop." },
+  cancel: { q: "What happens if I stop?", a: "Rewards your customers already earned are not deleted. They can still use them under the terms you set." },
+};

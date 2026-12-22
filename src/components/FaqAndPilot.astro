@@ -1,14 +1,6 @@
 ---
 import Icon from "./Icon.astro";
-
-const faqs = [
-  { q: "Do customers need to download an app?", a: "No. The card opens in Chrome or Safari when they scan your counter QR. They can add it to their Home Screen for alerts, but they don't have to." },
-  { q: "Will customers see other shops?", a: "No. Customers only see the shops they joined, and each shop's customer list is kept separate from every other shop." },
-  { q: "How do you stop fake stamps?", a: "The QR code changes every 45 seconds and works once, so screenshots don't work. A double tap counts once, and every cashier signs in with their own PIN." },
-  { q: "Do you really set it up for me?", a: "Yes. We design your card, add your menu, prepare your counter QR and train your staff." },
-  { q: "What if a customer forgets their phone?", a: "Staff can look them up by mobile number, but only if they already joined your shop." },
-  { q: "What happens if I stop?", a: "Rewards your customers already earned are not deleted. They can still use them under the terms you set." },
-];
+import { faqs } from "../data/shopInfo";
 ---
 
 <section id="faq" class="py-24 lg:py-32 max-w-7xl mx-auto px-6">
@@ -20,7 +12,7 @@ const faqs = [
 
     <!-- Smooth CSS Grid-Row Animated Accordion -->
     <div data-stagger-group data-stagger-delay="0.06" class="lg:col-span-8 divide-y divide-line border-y border-line">
-      {faqs.map((f, i) => (
+      {Object.values(faqs).map((f, i) => (
         <div data-stagger-item class:list={["faq-item py-6", i === 0 && "is-open"]}>
           <button
             type="button"
@@ -54,12 +46,12 @@ const faqs = [
         Ready for your shop's own stamp card?
       </h2>
       <p data-reveal="up" class="text-base sm:text-lg text-mint/90 mb-9 max-w-xl mx-auto leading-relaxed">
-        Chat directly with our team or book a quick walkthrough. We'll show you a sample card designed for your shop.
+        Ask our assistant a question or book a walkthrough with our team. We'll show you a sample card designed for your shop.
       </p>
 
       <div data-reveal="up" class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
         <a
-          href="mailto:hello@sulitap.ph?subject=Book%20a%20SuliTap%20Demo"
+          href="/demo/"
           data-magnetic="0.22"
           class="btn-sheen w-full sm:w-auto px-8 py-4 rounded-full bg-lime hover:bg-white text-ink text-base font-bold inline-flex items-center justify-center gap-2.5 shadow-lg group"
         >
@@ -67,14 +59,15 @@ const faqs = [
           Book a demo
           <Icon name="ArrowRight" size={17} strokeWidth={2.4} class="group-hover:translate-x-1 transition-transform" />
         </a>
-        <a
-          href="mailto:hello@sulitap.ph?subject=Chat%20with%20SuliTap"
+        <button
+          type="button"
+          popovertarget="sulitap-chat"
           data-magnetic="0.22"
           class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/12 hover:bg-white/20 border border-white/25 text-white text-base font-bold inline-flex items-center justify-center gap-2.5 transition-all hover:-translate-y-0.5"
         >
           <Icon name="MessageCircle" size={18} strokeWidth={2.2} class="text-lime" />
           Chat with us
-        </a>
+        </button>
       </div>
 
       <p class="mt-6 text-xs text-mint/85">

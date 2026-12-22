@@ -1,0 +1,37 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SuliTapLogo from "../components/SuliTapLogo.astro";
+import Icon from "../components/Icon.astro";
+
+const eventUrl = import.meta.env.PUBLIC_CALENDLY_URL?.trim() || "https://calendly.com/michael-alipatosolutions/30min";
+const calendar = new URL(eventUrl);
+calendar.searchParams.set("primary_color", "047857");
+---
+
+<Layout title="Book a demo | SuliTap" description="Book a walkthrough of SuliTap digital stamp cards for your business.">
+  <header class="border-b border-line bg-white">
+    <nav aria-label="Demo page" class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between h-[72px]">
+      <a href="/" class="inline-flex items-center gap-2 font-display font-extrabold text-2xl text-emerald">
+        <SuliTapLogo size={34} /> SuliTap
+      </a>
+      <a href="/" class="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:underline">
+        <Icon name="ArrowLeft" size={16} /> Back to home
+      </a>
+    </nav>
+  </header>
+  <main class="min-h-[calc(100svh-72px)] bg-mint">
+    <div class="max-w-6xl mx-auto pt-10 pb-16 sm:pt-16">
+      <div class="px-5 sm:px-8 mb-7">
+        <h1 class="font-display text-4xl sm:text-6xl font-extrabold tracking-tight text-forest">Book a SuliTap demo</h1>
+        <p class="mt-3 max-w-xl text-base sm:text-lg leading-relaxed text-ink-muted">
+          See how customers join your stamp card, earn stamps and claim rewards at your counter.
+        </p>
+      </div>
+      <section id="schedule" aria-label="Schedule your demo" class="sm:mx-8">
+        <div class="calendly-inline-widget w-full h-[800px] bg-white sm:rounded-2xl overflow-hidden" data-url={calendar.href} data-resize="true"></div>
+        <script is:inline async src="https://assets.calendly.com/assets/external/widget.js"></script>
+        <a href={eventUrl} class="inline-block mx-5 sm:mx-0 mt-5 text-sm font-semibold text-forest underline underline-offset-4">Open schedule on Calendly</a>
+      </section>
+    </div>
+  </main>
+</Layout>
