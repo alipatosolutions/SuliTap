@@ -15,7 +15,7 @@ const slots = [{ id: "day", label: "Day", icon: "CalendarDays" }, { id: "time", 
       <p class="lead">Meet our team on a video call, from your phone or computer. We show you how a card would work for your shop and answer your questions.</p>
 
       <div class="pass" data-pass>
-        <p class="who"><b data-pass-name>Your SuliTap demo</b><span>Pick, press Next, done</span></p>
+        <p class="who"><b data-pass-name>Your SuliTap demo</b><span data-pass-note>Pick, press Next, done</span></p>
         <ol>
           {slots.map((s) => (
             <li data-slot={s.id}><span class="spot"><i><Icon name={s.icon} size={30} strokeWidth={2.2} /></i></span><b data-slot-text>{s.label}</b></li>
@@ -26,6 +26,7 @@ const slots = [{ id: "day", label: "Day", icon: "CalendarDays" }, { id: "time", 
     </div>
 
     <div class="panel" data-panel>
+      <div data-view="pick">
       <h3 class="h3">Select a date and time</h3>
       <div class="cal">
         <div class="month">
@@ -44,7 +45,16 @@ const slots = [{ id: "day", label: "Day", icon: "CalendarDays" }, { id: "time", 
         </div>
       </div>
       <noscript><p class="nojs"><a class="btn" href={eventUrl}>Choose a time on Calendly</a></p></noscript>
-      <p class="hint">Next opens Calendly with your time filled in. Add your name and email there to finish.</p>
+      <p class="hint">Press Next, then add your name and email.</p>
+      </div>
+      <div data-view="form" class="waits" inert>
+        <div class="chosen">
+          <h3 class="h3" tabindex="-1" data-chosen></h3>
+          <button type="button" class="btn btn-sm btn-line" data-back><Icon name="ArrowLeft" size={17} /> <span data-back-text>Change time</span></button>
+        </div>
+        <div class="frame" data-frame><p>Opening the form. This can take a few seconds.</p></div>
+        <p class="hint">Bookings run on Calendly. <a data-direct target="_blank" rel="noopener">Form not showing? Open it here</a></p>
+      </div>
     </div>
   </div>
 </section>
@@ -68,7 +78,7 @@ const slots = [{ id: "day", label: "Day", icon: "CalendarDays" }, { id: "time", 
   .free { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding: 16px 26px 18px; border-top: 2px dashed #ffffff52; }
   .free b { font: 700 1.7rem/1.15 var(--font-display); letter-spacing: -.035em; color: var(--color-lime); }
 
-  .panel { container-type: inline-size; padding: clamp(20px, 2.4vw, 38px); border-radius: 28px; background: #fff; box-shadow: 0 0 0 1px var(--color-line), 0 40px 60px -50px #043f2e80; }
+  .panel { position: relative; container-type: inline-size; padding: clamp(20px, 2.4vw, 38px); border-radius: 28px; background: #fff; box-shadow: 0 0 0 1px var(--color-line), 0 40px 60px -50px #043f2e80; }
   .cal { display: grid; gap: 30px; margin-top: 20px; }
   .nav { display: flex; align-items: center; justify-content: space-between; }
   .nav b { font: 700 1.32rem/1.1 var(--font-display); letter-spacing: -.025em; }
@@ -99,6 +109,14 @@ const slots = [{ id: "day", label: "Day", icon: "CalendarDays" }, { id: "time", 
   .times :global(.pick a:hover) { background: var(--color-forest-deep); }
   .hint { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--color-line); color: var(--color-ink-muted); }
   .nojs { margin-top: 18px; }
+  /* The form loads here unseen. Fully hidden frames are slowed down by the browser. */
+  .waits { position: absolute; inset: 0; z-index: -1; padding: inherit; overflow: hidden; opacity: 0; pointer-events: none; }
+  .chosen { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+  .chosen h3 { outline: 0; }
+  .frame { position: relative; min-height: 560px; margin: 16px -10px 0; }
+  .frame p { position: absolute; inset: 0 0 auto; padding-top: 110px; text-align: center; color: var(--color-ink-dim); }
+  .frame :global(iframe) { position: relative; display: block; width: 100%; height: 700px; border: 0; border-radius: 18px; }
+  .hint a { display: inline-block; padding-block: 10px; font-weight: 600; color: var(--color-emerald); text-decoration: underline; text-underline-offset: 3px; }
   @container (width >= 540px) {
     .cal { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(24px, 5cqw, 44px); }
     .side { position: relative; }
@@ -120,7 +138,7 @@ const slots = [{ id: "day", label: "Day", icon: "CalendarDays" }, { id: "time", 
 
 <script>
   import { hours, every, daysOff, notice, daysAhead } from "../data/demo";
-  import { land, hop } from "../scripts/touch";
+  import { land, hop, still } from "../scripts/touch";
 
   const root = document.querySelector<HTMLElement>("#demo")!;
   const $ = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
@@ -137,7 +155,8 @@ const slots = [{ id: "day", label: "Day", icon: "CalendarDays" }, { id: "time", 
     if (open && t >= today && t <= last && !daysOff.includes(key(t))) for (let m = open[0]; m <= open[1]; m += every) if (t + m * 6e4 >= now + notice * 6e4) out.push(m);
     return out;
   };
-  let day = 0, month = 0;
+  const frame = $("[data-frame]"), panel = $("[data-panel]");
+  let day = 0, month = 0, booked = false, form: HTMLIFrameElement | null = null;
 
   const stamp = (id: string, text: string | null, label: string) => {
     const li = $(`[data-slot=${id}]`);
@@ -171,13 +190,59 @@ const slots = [{ id: "day", label: "Day", icon: "CalendarDays" }, { id: "time", 
     url.searchParams.set("primary_color", "047857");
     const pick = document.createElement("div"), at = document.createElement("span"), next = document.createElement("a");
     pick.className = "pick"; pick.dataset.at = String(m); at.textContent = clock(m); next.href = url.href; next.textContent = "Next";
-    next.setAttribute("aria-label", `Next: book ${say(day, { weekday: "long", month: "long", day: "numeric" })} at ${clock(m)} on Calendly`);
+    next.setAttribute("aria-label", `Next: book ${say(day, { weekday: "long", month: "long", day: "numeric" })} at ${clock(m)}`);
     pick.append(at, next);
     b.replaceWith(pick);
     next.focus({ preventScroll: true });
+    load(url.href);
     land(next, 1.12);
     stamp("day", say(day, { weekday: "short", month: "short", day: "numeric" }), "Day");
     stamp("time", clock(m), "Time");
+  };
+  const show = (view: string) => {
+    root.querySelectorAll<HTMLElement>("[data-view]").forEach((v) => {
+      const on = v.dataset.view === view;
+      if (v.dataset.view === "form") { v.classList.toggle("waits", !on); v.inert = !on; } else v.hidden = !on;
+    });
+    const top = panel.getBoundingClientRect().top;
+    if (top >= 76 && top < innerHeight * 0.5) return;
+    const y = scrollY + top - 92;
+    window.__sulitapScrollTo ? window.__sulitapScrollTo(y) : scrollTo({ top: y, behavior: still ? "auto" : "smooth" });
+  };
+  // Calendly's form takes a while to load, so it starts as soon as a time is chosen and waits out of sight.
+  const load = (href: string) => {
+    const url = new URL(href);
+    $<HTMLAnchorElement>("[data-direct]").href = url.href;
+    url.searchParams.set("embed_type", "Inline");
+    url.searchParams.set("embed_domain", location.hostname);
+    url.searchParams.set("hide_event_type_details", "1");
+    if (form?.src === url.href) return;
+    form?.remove();
+    form = document.createElement("iframe");
+    form.title = "Your name and email";
+    form.src = url.href;
+    frame.append(form);
+  };
+  // The first touch of the calendar already fetches Calendly's files.
+  ["pointerenter", "pointerdown", "focusin"].forEach((n) => panel.addEventListener(n, () => { if (!form && !booked) load(root.dataset.event!); }));
+  // Next puts the form where the calendar was.
+  const openForm = (next: HTMLAnchorElement) => {
+    $("[data-chosen]").textContent = `${say(day, { weekday: "long", month: "long", day: "numeric" })}, ${clock(Number(next.parentElement!.dataset.at)).replace(" ", "\u00a0")}`;
+    load(next.href);
+    show("form");
+    $("[data-chosen]").focus({ preventScroll: true });
+  };
+  const closeForm = () => {
+    form?.remove(); form = null;
+    if (booked) {
+      booked = false;
+      stamp("you", null, "Your name"); $("[data-pass-note]").textContent = "Pick, press Next, done"; $("[data-back-text]").textContent = "Change time";
+      pickDay(day);
+    }
+    show("pick");
+    const next = times.querySelector<HTMLAnchorElement>(".pick a");
+    if (next) load(next.href);
+    (next ?? days.querySelector<HTMLElement>('[aria-pressed="true"]'))?.focus({ preventScroll: true });
   };
   const drawMonth = (by = 0) => {
     month = first(month, by);
@@ -199,9 +264,30 @@ const slots = [{ id: "day", label: "Day", icon: "CalendarDays" }, { id: "time", 
   };
 
   days.addEventListener("click", (e) => { const b = (e.target as Element).closest<HTMLElement>("[data-day]"); if (b) pickDay(Number(b.dataset.day)); });
-  times.addEventListener("click", (e) => { const b = (e.target as Element).closest<HTMLElement>("[data-time]"); if (b) pickTime(b); });
+  times.addEventListener("click", (e) => { const b = (e.target as Element).closest<HTMLElement>("[data-time]"); if (b) return pickTime(b);
+    // Ctrl, Shift or Cmd still open it in a new tab.
+    const next = (e.target as Element).closest<HTMLAnchorElement>(".pick a");
+    if (next && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); openForm(next); }
+  });
+  $("[data-back]").addEventListener("click", closeForm);
+  // Calendly tells the page how tall its form is, and when the booking went through.
+  addEventListener("message", (e) => {
+    if (!form || e.source !== form.contentWindow || e.origin !== "https://calendly.com") return;
+    if (e.data?.event === "calendly.page_height") {
+      const h = parseInt(e.data.payload?.height);
+      if (h > 200) form.style.height = `${Math.min(1600, Math.max(520, h))}px`;
+    }
+    // The form's own back arrow leads to our calendar too.
+    if (e.data?.event === "calendly.event_type_viewed" && !booked && !$("[data-view=form]").inert) closeForm();
+    if (e.data?.event === "calendly.event_scheduled" && !$("[data-view=form]").inert) {
+      booked = true;
+      stamp("you", "Booked", "Your name");
+      $("[data-pass-note]").textContent = "You're booked"; $("[data-back-text]").textContent = "Book another time";
+      window.__sulitapCelebrate?.(panel, true);
+    }
+  });
   steps.forEach((s) => s.addEventListener("click", () => drawMonth(Number(s.dataset.step))));
-  new IntersectionObserver(([e]) => root.classList.toggle("is-near", e.isIntersecting)).observe($("[data-panel]"));
+  new IntersectionObserver(([e]) => root.classList.toggle("is-near", e.isIntersecting)).observe(panel);
 
   // Opens on the first free day, with its times showing.
   let start = today;
