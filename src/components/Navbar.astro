@@ -1,6 +1,6 @@
 ---
 import Icon from "./Icon.astro";
-import PerkliLogo from "./PerkliLogo.astro";
+import SuliTapLogo from "./SuliTapLogo.astro";
 
 const navLinks = [
   { href: "#cards", label: "Cards" },
@@ -12,47 +12,48 @@ const navLinks = [
 ];
 ---
 
-<nav id="site-nav" class="fixed top-0 inset-x-0 z-50 bg-canvas/85 backdrop-blur-md border-b border-line">
-  <div class="max-w-7xl mx-auto px-6 h-[72px] flex items-center justify-between">
-    <a href="#" class="flex items-center gap-2.5 group">
-      <PerkliLogo
+<nav id="site-nav" class="fixed top-0 inset-x-0 z-50 bg-canvas/95 backdrop-blur-md border-b border-line">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between">
+    <a href="#" class="flex items-center gap-1.5 group">
+      <SuliTapLogo
         size={34}
-        class="shrink-0 group-hover:rotate-45 group-hover:scale-105 transition-transform duration-500 ease-out"
+        class="shrink-0 group-hover:scale-105 transition-transform duration-500 ease-out"
       />
-      <span class="font-display text-2xl font-extrabold tracking-tight leading-none text-plum-deep">perkli</span>
+      <span class="font-display text-xl min-[360px]:text-2xl font-extrabold tracking-tight leading-none text-emerald">SuliTap</span>
     </a>
 
     <div
       id="nav-pill-group"
+      data-flip-group
       class="hidden lg:flex relative items-center gap-1 text-sm font-semibold text-ink-muted"
     >
       <span
         data-flip-indicator
-        class="pointer-events-none absolute top-0 left-0 rounded-full bg-lavender-soft border border-lavender/35 opacity-0 z-0"
+        class="pointer-events-none absolute top-0 left-0 rounded-full bg-emerald opacity-0 z-0"
       ></span>
       {navLinks.map((link) => (
         <a
           href={link.href}
-          class="relative z-10 px-3.5 py-1.5 rounded-full hover:text-plum transition-colors"
+          class="relative z-10 px-3.5 py-1.5 rounded-full hover:text-forest aria-[current=location]:text-white transition-colors"
         >
           {link.label}
         </a>
       ))}
     </div>
 
-    <div class="flex items-center gap-3">
+    <div class="flex items-center gap-2 sm:gap-3">
       <a
         href="#pilot"
         data-magnetic="0.22"
-        class="btn-sheen inline-flex items-center gap-2 text-sm font-bold bg-plum hover:bg-plum-dark text-white px-5 py-2.5 rounded-full shadow-sm group"
+        class="btn-sheen inline-flex items-center gap-2 text-xs sm:text-sm font-bold bg-emerald hover:bg-emerald-dark text-white px-3 sm:px-5 py-2.5 whitespace-nowrap rounded-full shadow-sm group"
       >
         Start free trial
-        <Icon name="ArrowRight" size={15} strokeWidth={2.4} class="group-hover:translate-x-0.5 transition-transform" />
+        <Icon name="ArrowRight" size={15} strokeWidth={2.4} class="max-sm:hidden! group-hover:translate-x-0.5 transition-transform" />
       </a>
       <button
         id="mobile-menu-toggle"
         type="button"
-        class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-line bg-white text-plum-deep hover:bg-cream-soft transition-all active:scale-95"
+        class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-line bg-white text-ink hover:bg-mint transition-all active:scale-95"
         aria-label="Toggle navigation menu"
         aria-expanded="false"
       >
@@ -65,7 +66,7 @@ const navLinks = [
   <div class="h-[2.5px] w-full bg-transparent overflow-hidden pointer-events-none">
     <div
       id="scroll-progress"
-      class="h-full w-full origin-left bg-gradient-to-r from-plum via-lavender to-sage"
+      class="h-full w-full origin-left bg-gradient-to-r from-emerald via-emerald-300 to-lime"
       style="transform: scaleX(0);"
     ></div>
   </div>
@@ -73,11 +74,11 @@ const navLinks = [
   <div id="mobile-menu" class="hidden lg:hidden border-t border-line bg-canvas/98 backdrop-blur-md px-6 py-5 animate-panel-enter">
     <div class="flex flex-col gap-3 text-base font-semibold text-ink-muted">
       {navLinks.map((link) => (
-        <a href={link.href} class="mobile-nav-link py-1.5 hover:text-plum transition-colors">{link.label}</a>
+        <a href={link.href} class="mobile-nav-link py-1.5 hover:text-forest aria-[current=location]:text-emerald transition-colors">{link.label}</a>
       ))}
       <a
         href="#pilot"
-        class="mobile-nav-link btn-sheen mt-2 py-3 text-center rounded-full bg-plum text-white font-bold"
+        class="mobile-nav-link btn-sheen mt-2 py-3 text-center rounded-full bg-emerald text-white font-bold"
       >
         Start 14-day free trial
       </a>

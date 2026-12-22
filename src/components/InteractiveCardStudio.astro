@@ -7,98 +7,97 @@ import Icon from "./Icon.astro";
   <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
     <defs>
       <filter id="st-shadow" x="-25%" y="-25%" width="150%" height="160%">
-        <feDropShadow dx="0" dy="2.2" stdDeviation="1.5" flood-color="#072540" flood-opacity="0.34" />
+        <feDropShadow dx="0" dy="2.2" stdDeviation="1.5" flood-color="#043F2E" flood-opacity="0.34" />
       </filter>
 
       <!-- Linis Laundry: 3D Fresh Cotton Shirt & Iridescent Soap Bubble Glint -->
       <linearGradient id="st-shirt-3d" x1="0.15" y1="0" x2="0.85" y2="1">
         <stop offset="0%" stop-color="#ffffff" />
-        <stop offset="58%" stop-color="#eef7ff" />
-        <stop offset="100%" stop-color="#b4dcfa" />
+        <stop offset="58%" stop-color="#F0FDF4" />
+        <stop offset="100%" stop-color="#A7F3D0" />
       </linearGradient>
       <radialGradient id="st-bubble-rim" cx="30%" cy="24%" r="72%">
         <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72" />
-        <stop offset="42%" stop-color="#7cd4ff" stop-opacity="0.16" />
-        <stop offset="80%" stop-color="#13538c" stop-opacity="0.08" />
-        <stop offset="100%" stop-color="#c4b5fd" stop-opacity="0.6" />
+        <stop offset="42%" stop-color="#6EE7B7" stop-opacity="0.16" />
+        <stop offset="80%" stop-color="#065F46" stop-opacity="0.08" />
+        <stop offset="100%" stop-color="#D9F99D" stop-opacity="0.6" />
       </radialGradient>
 
-      <!-- 3D Violet-Sapphire Prize Gift Box -->
+      <!-- Reward gift box -->
       <linearGradient id="st-gift-box" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stop-color="#ffffff" />
-        <stop offset="50%" stop-color="#d8efff" />
-        <stop offset="100%" stop-color="#7ec0f5" />
+        <stop offset="50%" stop-color="#F0FDF4" />
+        <stop offset="100%" stop-color="#6EE7B7" />
       </linearGradient>
       <linearGradient id="st-gift-lid" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#ffffff" />
-        <stop offset="100%" stop-color="#a8d8fc" />
+        <stop offset="100%" stop-color="#A7F3D0" />
       </linearGradient>
       <linearGradient id="st-gift-ribbon" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#9A7BFF" />
-        <stop offset="50%" stop-color="#6A45F5" />
-        <stop offset="100%" stop-color="#3E21B5" />
+        <stop offset="0%" stop-color="#34D399" />
+        <stop offset="50%" stop-color="#059669" />
+        <stop offset="100%" stop-color="#065F46" />
       </linearGradient>
     </defs>
   </svg>
 
   <!-- Centered Section Heading -->
   <div class="text-center max-w-2xl mx-auto mb-12">
-    <p class="text-xs font-bold uppercase tracking-[0.16em] text-plum mb-4">Try it</p>
-    <h2 data-split-heading class="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-[-0.04em] leading-[0.95] text-plum-deep">
+    <p class="text-xs font-bold uppercase tracking-[0.16em] text-emerald-dark mb-4">Try it</p>
+    <h2 data-split-heading class="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-[-0.04em] leading-[0.95] text-forest">
       Flip a card.<br />Add a stamp.
     </h2>
     <p data-reveal="up" class="text-lg text-ink-muted mt-5">
-      Tap <strong class="text-plum-deep">Show my code</strong> to flip Linis Laundry's 10-stamp card to its live 45-second QR, then scan as cashier.
+      Tap <strong class="text-ink">Show my code</strong> to flip Linis Laundry's 10-stamp card to its live 45-second QR, then scan as cashier.
     </p>
   </div>
 
-  <!-- Single Centered Violet Showcase Stage with Cool Icy-Blue Linis Laundry Phone -->
-  <div data-reveal="scale" class="max-w-[660px] mx-auto rounded-[36px] plum-band text-white p-6 sm:p-10 relative overflow-hidden shadow-[0_28px_70px_-22px_rgba(28,18,64,0.45)]">
-    <div class="absolute -top-24 -right-24 w-80 h-80 bg-sky-300/25 rounded-full blur-[100px] pointer-events-none"></div>
-    <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-sage/20 rounded-full blur-[100px] pointer-events-none"></div>
+  <!-- Linis Laundry demo -->
+  <div data-reveal="scale" class="max-w-[660px] mx-auto rounded-[36px] forest-band text-white p-3 min-[360px]:p-6 sm:p-10 relative overflow-hidden shadow-[0_28px_70px_-22px_rgba(4,63,46,0.45)]">
+    <div class="absolute -top-24 -right-24 w-80 h-80 bg-emerald-300/25 rounded-full blur-[100px] pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-lime/20 rounded-full blur-[100px] pointer-events-none"></div>
 
     <!-- Top Stage Bar: URL + Customer / Staff Toggle -->
     <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 mb-7">
-      <div class="flex items-center gap-2 text-xs font-mono text-cream/90">
-        <span class="w-2 h-2 rounded-full bg-sage"></span>
-        <span>perkli.ph/linis-laundry</span>
+      <div class="flex items-center gap-2 text-xs font-mono text-mint/90">
+        <span class="w-2 h-2 rounded-full bg-lime"></span>
+        <span>sulitap.ph/linis-laundry</span>
       </div>
       <div id="studio-view-group" data-flip-group class="relative inline-flex rounded-full bg-black/25 border border-white/15 p-1">
         <span data-flip-indicator class="pointer-events-none absolute top-0 left-0 rounded-full bg-white shadow-xs z-0"></span>
-        <button type="button" id="view-customer-btn" data-flip-active="true" class="view-btn relative z-10 px-4 py-1.5 rounded-full text-xs font-bold transition-colors text-plum-deep cursor-pointer">Customer</button>
+        <button type="button" id="view-customer-btn" data-flip-active="true" class="view-btn relative z-10 px-4 py-1.5 rounded-full text-xs font-bold transition-colors text-ink cursor-pointer">Customer</button>
         <button type="button" id="view-staff-btn" data-flip-active="false" class="view-btn relative z-10 px-4 py-1.5 rounded-full text-xs font-bold transition-colors text-white/75 hover:text-white cursor-pointer">Staff</button>
       </div>
     </div>
 
-    <!-- Centered Single Card: Customer View (Icy Sky-Blue Linis Laundry Theme) -->
+    <!-- Centered Single Card: Customer View -->
     <div id="studio-customer-view" class="relative z-10">
       <div
         id="studio-phone-shell"
-        class="rounded-[30px] p-5 sm:p-6 shadow-[0_30px_60px_-20px_rgba(12,24,64,0.55)] max-w-[368px] mx-auto ring-1 ring-white/40"
-        style="background-color:#e2f1fc;color:#0f3c63;"
+        class="rounded-[30px] p-5 sm:p-6 shadow-[0_30px_60px_-20px_rgba(4,63,46,0.55)] max-w-[368px] mx-auto ring-1 ring-white/40 bg-mint text-ink"
       >
-        <div class="flex items-center justify-between text-[11px] text-[#3a658a] mb-3.5">
+        <div class="flex items-center justify-between text-[11px] text-ink-muted mb-3.5">
           <span class="font-medium">&lsaquo; My stamps</span>
-          <span class="font-bold px-2.5 py-0.5 rounded-full bg-white/75 text-[#0f3c63]">Ten washes</span>
+          <span class="font-bold px-2.5 py-0.5 rounded-full bg-white/75 text-forest">Ten washes</span>
         </div>
 
         <div class="card-flip-scene mb-4">
           <div id="studio-flip-card" class="card-flip-inner w-full aspect-[1.64/1]">
-            <div class="card-flip-face absolute inset-0 rounded-2xl overflow-hidden shadow-[0_14px_28px_-10px_rgba(15,60,99,0.32)] ring-1 ring-black/[0.06]">
+            <div class="card-flip-face absolute inset-0 rounded-2xl overflow-hidden shadow-[0_14px_28px_-10px_rgba(6,95,70,0.32)] ring-1 ring-black/[0.06]">
               <img src="/app-preview/card-linis.jpg" alt="Linis Laundry soap bubbles loyalty card" width="1148" height="700" class="w-full h-full object-cover block" />
             </div>
-            <div class="card-flip-face card-flip-back absolute inset-0 rounded-2xl p-4 flex items-center justify-between gap-3 text-white shadow-lg" style="background:linear-gradient(145deg,#134b7a 0%,#0b2f50 100%);">
+            <div class="card-flip-face card-flip-back absolute inset-0 rounded-2xl p-2 min-[390px]:p-4 flex items-center justify-between gap-2 text-white shadow-lg forest-band">
               <div class="flex flex-col justify-between h-full min-w-0 py-0.5">
                 <div>
                   <p class="text-sm font-bold leading-tight truncate">Linis<br />Laundry</p>
                 </div>
                 <div class="text-[11px]">
-                  <p class="text-[10px] text-sky-200/80 truncate">Ten washes</p>
+                  <p class="text-[10px] text-lime/80 truncate">Ten washes</p>
                   <p class="font-semibold">Ana Reyes</p>
-                  <p class="font-mono text-[10px] text-sky-200/85">New code in <span id="studio-qr-timer">45</span>s</p>
+                  <p class="font-mono text-[10px] text-lime/85">New code in <span id="studio-qr-timer">45</span>s</p>
                 </div>
               </div>
-              <div class="w-[108px] h-[108px] rounded-xl bg-white p-1.5 shrink-0 shadow-sm overflow-hidden">
+              <div class="w-[46%] max-w-[108px] aspect-square rounded-xl bg-white p-1.5 shrink-0 shadow-sm overflow-hidden">
                 <img
                   id="studio-qr-img"
                   src="/qr/qr-linis.svg"
@@ -112,38 +111,38 @@ import Icon from "./Icon.astro";
           </div>
         </div>
 
-        <h3 id="studio-headline" class="font-display text-2xl font-extrabold tracking-tight leading-tight text-[#0f3c63]">Three more to go</h3>
-        <p id="studio-subcopy" class="text-xs text-[#3a658a] mt-0.5 mb-4">Then your next 7 kg wash is free.</p>
+        <h3 id="studio-headline" class="font-display text-2xl font-extrabold tracking-tight leading-tight text-forest">Three more to go</h3>
+        <p id="studio-subcopy" class="text-xs text-ink-muted mt-0.5 mb-4">Then your next 7 kg wash is free.</p>
 
         <!-- Fixed 10-Stamp Grid (5 x 2) with 3D Iridescent Bubble & Shirt Medallions -->
         <div id="studio-stamps-grid" class="grid grid-cols-5 gap-2.5 mb-4"></div>
 
-        <div class="text-[10px] text-[#3a658a] mb-4 flex items-center justify-between gap-2">
+        <div class="text-[10px] text-ink-muted mb-4 flex items-center justify-between gap-2">
           <span class="truncate font-medium">One stamp for each load</span>
-          <span id="studio-counter-chip" class="font-mono font-bold text-[#0f3c63] shrink-0">7 of 10</span>
+          <span id="studio-counter-chip" class="font-mono font-bold text-forest shrink-0">7 of 10</span>
         </div>
 
-        <button id="studio-flip-btn" type="button" class="w-full py-3 rounded-xl font-bold text-sm cursor-pointer active:scale-[0.98] transition-all shadow-sm hover:brightness-110" style="background-color:#0f3c63;color:#ffffff;">
+        <button id="studio-flip-btn" type="button" class="w-full py-3 rounded-xl font-bold text-sm cursor-pointer active:scale-[0.98] transition-all shadow-sm bg-emerald hover:bg-emerald-dark text-white">
           Show my code
         </button>
 
-        <div class="mt-4 pt-2.5 border-t border-[#0f3c63]/12 grid grid-cols-5 text-center text-[9px] font-medium text-[#3a658a]">
-          <span>Shop</span><span>Services</span><span class="font-bold text-[#0f3c63]">My code</span>
-          <span class="underline underline-offset-4 font-bold text-[#0f3c63]">Stamps</span><span>Reviews</span>
+        <div class="mt-4 pt-2.5 border-t border-forest/12 grid grid-cols-5 text-center text-[9px] font-medium text-ink-muted">
+          <span>Shop</span><span>Services</span><span class="font-bold text-forest">My code</span>
+          <span class="underline underline-offset-4 font-bold text-forest">Stamps</span><span>Reviews</span>
         </div>
       </div>
     </div>
 
     <!-- Centered Single Card: Staff View -->
     <div id="studio-staff-view" class="hidden relative z-10">
-      <div class="rounded-[30px] bg-[#f5f7fb] p-5 sm:p-6 max-w-[368px] mx-auto text-zinc-900 shadow-[0_30px_60px_-20px_rgba(12,24,64,0.5)]">
+      <div class="rounded-[30px] bg-mint p-5 sm:p-6 max-w-[368px] mx-auto text-ink shadow-[0_30px_60px_-20px_rgba(4,63,46,0.5)]">
         <div class="flex items-center justify-between text-[11px] text-zinc-500 mb-3">
           <span>&lsaquo; Scan</span>
           <span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-black/[0.06]">Signed in as Jo</span>
         </div>
         <div class="flex items-center justify-between mb-3">
           <h3 class="font-display text-xl font-extrabold tracking-tight">Ana Reyes</h3>
-          <span id="staff-status-badge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">7 of 10</span>
+          <span id="staff-status-badge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-forest">7 of 10</span>
         </div>
         <div class="rounded-xl overflow-hidden shadow-md mb-4 aspect-[1.64/1] ring-1 ring-black/[0.06]">
           <img src="/app-preview/card-linis.jpg" alt="Linis Laundry card on staff screen" width="1148" height="700" class="w-full h-full object-cover block" />
@@ -160,7 +159,7 @@ import Icon from "./Icon.astro";
           </div>
         </div>
         <p class="text-[10px] text-zinc-500 mb-4">Ana showed the code for this event, so the stamp goes only here.</p>
-        <button id="staff-award-btn" type="button" class="w-full py-3 rounded-xl bg-plum hover:bg-plum-dark text-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors">
+        <button id="staff-award-btn" type="button" class="w-full py-3 rounded-xl bg-emerald hover:bg-emerald-dark text-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors">
           <Icon name="CheckCircle2" size={16} />
           <span id="staff-award-label">Add 1 stamp</span>
         </button>
@@ -173,7 +172,7 @@ import Icon from "./Icon.astro";
         id="studio-stamp-btn"
         type="button"
         data-magnetic="0.2"
-        class="btn-sheen flex-1 px-6 py-3.5 rounded-full bg-white hover:bg-cream text-plum-deep text-sm font-bold flex items-center justify-center gap-2 cursor-pointer shadow-md"
+        class="btn-sheen flex-1 px-6 py-3.5 rounded-full bg-emerald hover:bg-emerald-dark text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer shadow-md"
       >
         <Icon name="ScanLine" size={17} strokeWidth={2.4} />
         <span id="studio-stamp-btn-label">Scan and add 1 stamp</span>
@@ -184,7 +183,7 @@ import Icon from "./Icon.astro";
           type="button"
           class="flex-1 sm:flex-initial px-4 py-3.5 rounded-full bg-white/12 hover:bg-white/20 text-white text-sm font-bold transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap border border-white/15"
         >
-          <Icon name="ShieldCheck" size={15} class="text-sage" /> Tap twice
+          <Icon name="ShieldCheck" size={15} class="text-lime" /> Tap twice
         </button>
         <button
           id="studio-reset-btn"
@@ -199,8 +198,8 @@ import Icon from "./Icon.astro";
 
     <!-- Compact Live Stamp History Strip -->
     <div class="relative z-10 mt-6 pt-4 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-      <div id="studio-ledger" class="font-mono text-[11px] text-cream/95 truncate">
-        <span class="text-sage font-semibold">READY</span> · Flip the card or scan a stamp
+      <div id="studio-ledger" class="font-mono text-[11px] text-mint/95 truncate">
+        <span class="text-lime font-semibold">READY</span> · Flip the card or scan a stamp
       </div>
       <span class="font-mono text-[10px] text-white/65 shrink-0">Linis Laundry · 10 stamps · Staff: Jo</span>
     </div>
@@ -221,19 +220,19 @@ import Icon from "./Icon.astro";
   };
 
   const bubbleTileStyle =
-    "background:radial-gradient(circle at 30% 24%,#6ec8ff 0%,#1d74c0 48%,#0c3b68 100%);box-shadow:0 5px 12px -3px rgba(11,59,105,0.45),0 1.5px 2px rgba(255,255,255,0.75) inset,0 -2px 5px rgba(7,35,64,0.45) inset;";
+    "background:radial-gradient(circle at 30% 24%,#6EE7B7 0%,#059669 48%,#065F46 100%);box-shadow:0 5px 12px -3px rgba(6,95,70,0.45),0 1.5px 2px rgba(255,255,255,0.75) inset,0 -2px 5px rgba(4,63,46,0.45) inset;";
   const emptyWellStyle =
-    "background:rgba(255,255,255,0.58);border:1.5px solid rgba(15,60,99,0.24);box-shadow:inset 0 2px 5px rgba(15,60,99,0.12),0 1px 0 rgba(255,255,255,0.8);color:#3a658a;";
+    "background:rgba(255,255,255,0.58);border:1.5px solid rgba(6,95,70,0.24);box-shadow:inset 0 2px 5px rgba(6,95,70,0.12),0 1px 0 rgba(255,255,255,0.8);color:#4B5563;";
   const rewardStyle =
-    "background:radial-gradient(circle at 30% 24%,#a996fa 0%,#6A45F5 52%,#371c9e 100%);box-shadow:0 6px 15px -2px rgba(106,69,245,0.55),inset 0 1.5px 2px rgba(255,255,255,0.82),inset 0 -2px 4px rgba(34,14,110,0.45);";
+    "background:radial-gradient(circle at 30% 24%,#F0FDF4 0%,var(--color-lime) 52%,#84CC16 100%);box-shadow:0 6px 15px -2px rgba(5,150,105,0.55),inset 0 1.5px 2px rgba(255,255,255,0.82),inset 0 -2px 4px rgba(6,95,70,0.45);";
 
   const shirt3DSvg = `<svg width="34" height="34" viewBox="0 0 36 36" fill="none">
     <circle cx="18" cy="18" r="16" fill="url(#st-bubble-rim)"/>
     <path d="M8.5 11.5A11.8 11.8 0 0 1 18.2 6.2" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.75"/>
     <g filter="url(#st-shadow)">
       <path d="M27.4 10.6L22.2 8.2C21.2 10.2 19.7 11.1 18 11.1C16.3 11.1 14.8 10.2 13.8 8.2L8.6 10.6C7.8 11 7.4 11.9 7.6 12.8L8.6 16.5C8.8 17.2 9.5 17.6 10.2 17.6H12V26.4C12 27.4 12.8 28.2 13.8 28.2H22.2C23.2 28.2 24 27.4 24 26.4V17.6H25.8C26.5 17.6 27.2 17.2 27.4 16.5L28.4 12.8C28.6 11.9 28.2 11 27.4 10.6Z" fill="url(#st-shirt-3d)"/>
-      <path d="M13.8 8.2C14.8 10.2 16.3 11.1 18 11.1C19.7 11.1 21.2 10.2 22.2 8.2C20.9 8.7 19.5 9 18 9C16.5 9 15.1 8.7 13.8 8.2Z" fill="#7cb8e8"/>
-      <path d="M12.2 14.5V26.6" stroke="#c3e2fb" stroke-width="0.9" opacity="0.7"/>
+      <path d="M13.8 8.2C14.8 10.2 16.3 11.1 18 11.1C19.7 11.1 21.2 10.2 22.2 8.2C20.9 8.7 19.5 9 18 9C16.5 9 15.1 8.7 13.8 8.2Z" fill="#6EE7B7"/>
+      <path d="M12.2 14.5V26.6" stroke="#A7F3D0" stroke-width="0.9" opacity="0.7"/>
     </g>
     <path d="M26.5 21.5L27.3 23.6L29.4 24.4L27.3 25.2L26.5 27.3L25.7 25.2L23.6 24.4L25.7 23.6L26.5 21.5Z" fill="#ffffff" opacity="0.95"/>
   </svg>`;
@@ -241,8 +240,8 @@ import Icon from "./Icon.astro";
   const shirtEmptySvg = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>`;
 
   const giftLockedSvg = `<svg width="22" height="22" viewBox="0 0 36 36" fill="none">
-    <rect x="7" y="15.5" width="22" height="13.5" rx="2.6" fill="url(#st-gift-box)" stroke="#0f3c63" stroke-opacity="0.25" stroke-width="0.8"/>
-    <rect x="5.5" y="11" width="25" height="5.5" rx="2" fill="url(#st-gift-lid)" stroke="#0f3c63" stroke-opacity="0.25" stroke-width="0.8"/>
+    <rect x="7" y="15.5" width="22" height="13.5" rx="2.6" fill="url(#st-gift-box)" stroke="#065F46" stroke-opacity="0.25" stroke-width="0.8"/>
+    <rect x="5.5" y="11" width="25" height="5.5" rx="2" fill="url(#st-gift-lid)" stroke="#065F46" stroke-opacity="0.25" stroke-width="0.8"/>
     <rect x="16" y="11" width="4" height="18" fill="url(#st-gift-ribbon)"/>
     <path d="M18 11C15.5 7.2 11 6.8 11 9.4C11 11 14.5 11.2 18 11Z" fill="url(#st-gift-ribbon)"/>
     <path d="M18 11C20.5 7.2 25 6.8 25 9.4C25 11 21.5 11.2 18 11Z" fill="url(#st-gift-ribbon)"/>
@@ -254,7 +253,7 @@ import Icon from "./Icon.astro";
     <rect x="15.8" y="11" width="4.4" height="18.5" fill="url(#st-gift-ribbon)"/>
     <path d="M18 11.2C15.2 6.4 9.8 6.2 9.8 9.4C9.8 11.3 14.2 11.5 18 11.2Z" fill="url(#st-gift-ribbon)" stroke="#ffffff" stroke-width="0.6"/>
     <path d="M18 11.2C20.8 6.4 26.2 6.2 26.2 9.4C26.2 11.3 21.8 11.5 18 11.2Z" fill="url(#st-gift-ribbon)" stroke="#ffffff" stroke-width="0.6"/>
-    <circle cx="18" cy="11" r="2.1" fill="#EDE8FF"/>
+    <circle cx="18" cy="11" r="2.1" fill="#D9F99D"/>
     <path d="M29 5L29.7 7.1L31.8 7.8L29.7 8.5L29 10.6L28.3 8.5L26.2 7.8L28.3 7.1L29 5Z" fill="#ffffff"/>
   </svg>`;
 
@@ -268,11 +267,11 @@ import Icon from "./Icon.astro";
   function syncStudioQR() {
     const qrEl = $("studio-qr-img") as HTMLImageElement | null;
     if (!qrEl) return;
-    const payload = `https://perkli.ph/linis-laundry?scan=${state.lastScanId}`;
+    const payload = `https://sulitap.ph/linis-laundry?scan=${state.lastScanId}`;
     if (payload === lastQrPayload) return;
     lastQrPayload = payload;
-    if (typeof window.__perkliMakeQR === "function") {
-      window.__perkliMakeQR(payload).then((url) => {
+    if (typeof window.__sulitapMakeQR === "function") {
+      window.__sulitapMakeQR(payload).then((url) => {
         qrEl.src = url;
       }).catch(() => {
         qrEl.src = "/qr/qr-linis.svg";
@@ -323,8 +322,8 @@ import Icon from "./Icon.astro";
     const sb = $("staff-status-badge")!;
     sb.textContent = full ? "Reward ready" : `${state.stamps} of ${GOAL}`;
     sb.className = full
-      ? "text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-plum text-white"
-      : "text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
+      ? "text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-lime text-forest"
+      : "text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-forest";
     $("staff-progress-label")!.textContent = full
       ? `Hand over: ${REWARD}`
       : `${state.stamps} of ${GOAL} stamps`;
@@ -342,28 +341,29 @@ import Icon from "./Icon.astro";
     if (state.stamps >= GOAL) {
       state.stamps = 0;
       state.isFlipped = false;
-      log("GIVEN", "text-cream", `${id} · ${REWARD} · new card started`);
+      log("GIVEN", "text-lime", `${id} · ${REWARD} · new card started`);
       render();
     } else {
       state.stamps += 1;
       const done = state.stamps === GOAL;
       log(
         done ? "READY" : "STAMP",
-        "text-sage",
+        "text-lime",
         `${id} · stamp ${state.stamps} of ${GOAL}${done ? " · reward unlocked" : ""}`
       );
       render(state.stamps);
       if (done) {
-        window.__perkliCelebrate?.(originEl || $("studio-stamp-btn"));
+        window.__sulitapCelebrate?.(originEl || $("studio-stamp-btn"));
       }
     }
   }
 
   $("studio-flip-btn")?.addEventListener("click", () => {
     state.isFlipped = !state.isFlipped;
+    if (state.isFlipped) syncStudioQR();
     log(
       state.isFlipped ? "CODE" : "CARD",
-      "text-cream",
+      "text-lime",
       state.isFlipped ? "Card flipped to its 45s QR" : "Card flipped back"
     );
     render();
@@ -372,7 +372,7 @@ import Icon from "./Icon.astro";
   $("studio-stamp-btn")?.addEventListener("click", () => award($("studio-stamp-btn")));
   $("staff-award-btn")?.addEventListener("click", () => award($("staff-award-btn")));
   $("studio-dup-btn")?.addEventListener("click", () =>
-    log("BLOCKED", "text-cream", `${state.lastScanId} sent again · counted once · no extra stamp`)
+    log("BLOCKED", "text-lime", `${state.lastScanId} sent again · counted once · no extra stamp`)
   );
   $("studio-reset-btn")?.addEventListener("click", () => {
     state.stamps = 7;
@@ -382,7 +382,7 @@ import Icon from "./Icon.astro";
   });
 
   const viewGroup = $("studio-view-group");
-  const onCls = "view-btn relative z-10 px-4 py-1.5 rounded-full text-xs font-bold transition-colors text-plum-deep cursor-pointer";
+  const onCls = "view-btn relative z-10 px-4 py-1.5 rounded-full text-xs font-bold transition-colors text-ink cursor-pointer";
   const offCls = "view-btn relative z-10 px-4 py-1.5 rounded-full text-xs font-bold transition-colors text-white/75 hover:text-white cursor-pointer";
 
   $("view-customer-btn")?.addEventListener("click", () => {
@@ -397,7 +397,7 @@ import Icon from "./Icon.astro";
     sBtn.className = offCls;
     cBtn.setAttribute("data-flip-active", "true");
     sBtn.setAttribute("data-flip-active", "false");
-    window.__perkliFlipIndicator?.(viewGroup, cBtn);
+    window.__sulitapFlipIndicator?.(viewGroup, cBtn);
   });
 
   $("view-staff-btn")?.addEventListener("click", () => {
@@ -412,7 +412,7 @@ import Icon from "./Icon.astro";
     cBtn.className = offCls;
     sBtn.setAttribute("data-flip-active", "true");
     cBtn.setAttribute("data-flip-active", "false");
-    window.__perkliFlipIndicator?.(viewGroup, sBtn);
+    window.__sulitapFlipIndicator?.(viewGroup, sBtn);
   });
 
   setInterval(() => {

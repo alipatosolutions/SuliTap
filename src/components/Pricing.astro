@@ -45,19 +45,19 @@ const plans = [
 ];
 ---
 
-<section id="pricing" class="py-24 lg:py-32 bg-cream-soft border-y border-line">
+<section id="pricing" class="py-24 lg:py-32 bg-mint border-y border-line">
   <div class="max-w-7xl mx-auto px-6">
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
       <div>
-        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-plum/20 text-xs font-bold uppercase tracking-[0.14em] text-plum mb-4 shadow-2xs">
-          <span class="w-1.5 h-1.5 rounded-full bg-plum"></span>
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-lime text-xs font-bold uppercase tracking-[0.14em] text-forest mb-4 shadow-2xs">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald"></span>
           14-day free trial on every plan
         </div>
-        <h2 data-split-heading class="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-[-0.04em] leading-[0.95] text-plum-deep">
+        <h2 data-split-heading class="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-[-0.04em] leading-[0.95] text-forest">
           Simple peso plans.
         </h2>
         <p data-reveal="up" class="text-lg text-ink-muted mt-4 max-w-xl">
-          Try Perkli free for 14 days with zero setup fee and no credit card upfront.
+          Try SuliTap free for 14 days with zero setup fee and no credit card upfront.
           Pay via GCash or Maya only if your regulars keep coming back.
         </p>
       </div>
@@ -68,10 +68,10 @@ const plans = [
       >
         <span
           data-flip-indicator
-          class="pointer-events-none absolute top-0 left-0 rounded-full bg-plum shadow-xs z-0"
+          class="pointer-events-none absolute top-0 left-0 rounded-full bg-emerald shadow-xs z-0"
         ></span>
         <button type="button" data-billing="monthly" data-flip-active="true" class="billing-btn relative z-10 px-5 py-2 rounded-full text-sm font-bold text-white transition-colors cursor-pointer">Monthly</button>
-        <button type="button" data-billing="annual" data-flip-active="false" class="billing-btn relative z-10 px-5 py-2 rounded-full text-sm font-bold text-ink-muted hover:text-plum-deep transition-colors cursor-pointer">Yearly <span class="opacity-75">(−2 mo)</span></button>
+        <button type="button" data-billing="annual" data-flip-active="false" class="billing-btn relative z-10 px-5 py-2 rounded-full text-sm font-bold text-ink-muted hover:text-ink transition-colors cursor-pointer">Yearly <span class="opacity-75">(−2 mo)</span></button>
       </div>
     </div>
 
@@ -83,27 +83,27 @@ const plans = [
           class:list={[
             "rounded-[32px] p-8 sm:p-9 flex flex-col justify-between relative overflow-hidden transition-transform duration-300",
             p.featured
-              ? "spotlight-card-dark plum-band text-white shadow-[0_28px_65px_-20px_rgba(75,43,201,0.45)] md:-translate-y-2 hover:md:-translate-y-3"
+              ? "spotlight-card-dark forest-band text-white shadow-[0_28px_65px_-20px_rgba(6,95,70,0.45)] md:-translate-y-2 hover:md:-translate-y-3"
               : "spotlight-card bg-white border border-line shadow-2xs hover:-translate-y-1 hover:shadow-lg",
           ]}
         >
           {p.featured && (
-            <span class="absolute top-6 right-6 text-[11px] font-bold uppercase tracking-wider bg-cream text-plum-deep px-3 py-1 rounded-full">
+            <span class="absolute top-6 right-6 text-[11px] font-bold uppercase tracking-wider bg-lime text-ink px-3 py-1 rounded-full">
               Most popular
             </span>
           )}
           <div>
-            <h3 class={`font-display text-3xl font-extrabold ${p.featured ? "text-white" : "text-plum-deep"}`}>{p.name}</h3>
+            <h3 class={`font-display text-3xl font-extrabold ${p.featured ? "text-white" : "text-ink"}`}>{p.name}</h3>
             <p class={p.featured ? "text-white/75 mt-1" : "text-ink-muted mt-1"}>{p.who}</p>
             <p class="mt-7 flex items-baseline gap-1.5">
-              <span class={`price font-display text-6xl font-extrabold tracking-tight ${p.featured ? "text-white" : "text-plum-deep"}`} data-monthly={p.monthly} data-annual={p.annual}>{p.monthly}</span>
+              <span class={`price font-display text-6xl font-extrabold tracking-tight ${p.featured ? "text-white" : "text-ink"}`} data-monthly={p.monthly} data-annual={p.annual}>{p.monthly}</span>
               <span class={`period text-sm font-semibold ${p.featured ? "text-white/70" : "text-ink-dim"}`}>/month</span>
             </p>
-            <p class={`note text-sm font-semibold mt-1.5 ${p.featured ? "text-sage" : "text-plum"}`} data-monthly={p.note} data-annual={p.noteAnnual}>{p.note}</p>
+            <p class={`note text-sm font-semibold mt-1.5 ${p.featured ? "text-lime" : "text-emerald-dark"}`} data-monthly={p.note} data-annual={p.noteAnnual}>{p.note}</p>
             <ul class="mt-8 space-y-3">
               {p.features.map((f) => (
                 <li class={`flex items-center gap-3 font-medium ${p.featured ? "text-white/95" : "text-ink"}`}>
-                  <Icon name="Check" size={17} strokeWidth={2.6} class={p.featured ? "text-sage" : "text-mint"} />
+                  <Icon name="Check" size={17} strokeWidth={2.6} class={p.featured ? "text-lime" : "text-emerald"} />
                   <span>{f}</span>
                 </li>
               ))}
@@ -115,8 +115,8 @@ const plans = [
             class:list={[
               "mt-9 inline-flex w-full items-center justify-center rounded-full h-13 py-3.5 font-bold transition-all",
               p.featured
-                ? "btn-sheen bg-white text-plum-deep hover:bg-cream shadow-sm"
-                : "bg-lavender-soft text-plum-deep hover:bg-cream border border-plum/15 hover:-translate-y-0.5",
+                ? "btn-sheen bg-emerald text-white hover:bg-emerald-dark shadow-sm"
+                : "bg-emerald text-white hover:bg-emerald-dark hover:-translate-y-0.5",
             ]}
           >
             {p.cta}
@@ -128,8 +128,8 @@ const plans = [
     <!-- Concierge Done-For-You Callout -->
     <div data-reveal="up" class="max-w-4xl mx-auto mt-8 rounded-[28px] bg-white border border-line p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5 shadow-2xs">
       <div>
-        <p class="text-xs font-bold uppercase tracking-[0.14em] text-plum mb-1">Prefer us to set it up with you?</p>
-        <p class="text-base font-bold text-plum-deep">
+        <p class="text-xs font-bold uppercase tracking-[0.14em] text-emerald-dark mb-1">Prefer us to set it up with you?</p>
+        <p class="text-base font-bold text-ink">
           We design your first card, enter your menu, prepare your counter QR stand, and train your staff.
         </p>
         <p class="text-xs text-ink-muted mt-1">
@@ -139,7 +139,7 @@ const plans = [
       <a
         href="#pilot"
         data-magnetic="0.2"
-        class="btn-sheen shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-plum hover:bg-plum-dark text-white text-sm font-bold group"
+        class="btn-sheen shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-emerald hover:bg-emerald-dark text-white text-sm font-bold group"
       >
         Book a demo
         <Icon name="ArrowRight" size={15} strokeWidth={2.4} class="group-hover:translate-x-0.5 transition-transform" />
@@ -160,9 +160,9 @@ const plans = [
         b.setAttribute("data-flip-active", String(on));
         b.classList.toggle("text-white", on);
         b.classList.toggle("text-ink-muted", !on);
-        b.classList.toggle("hover:text-plum-deep", !on);
+        b.classList.toggle("hover:text-ink", !on);
       });
-      window.__perkliFlipIndicator?.(billingGroup, btn);
+      window.__sulitapFlipIndicator?.(billingGroup, btn);
       document.querySelectorAll<HTMLElement>(".price, .note").forEach((el) => {
         el.textContent = el.dataset[mode] || "";
         if (el.classList.contains("price")) {

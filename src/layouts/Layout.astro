@@ -7,7 +7,7 @@ interface Props {
 }
 
 const {
-  title = "Perkli — Digital Stamp Cards for Philippine Shops",
+  title = "SuliTap — Digital Stamp Cards for Philippine Shops",
   description = "Custom-designed digital loyalty stamp cards for cafés, milk tea shops, salons, bakeries, laundries, and barbershops in the Philippines. Opens in the browser, set up for you — 14-day free trial, then from ₱299/month.",
 } = Astro.props;
 ---
@@ -23,7 +23,7 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#FAF9FF" />
+    <meta name="theme-color" content="#F0FDF4" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,7 +33,7 @@ const {
     />
   </head>
   <body
-    class="bg-canvas text-ink font-sans antialiased selection:bg-cream selection:text-plum-deep overflow-x-hidden"
+    class="bg-canvas text-ink font-sans antialiased selection:bg-lime selection:text-ink overflow-x-hidden"
   >
     <slot />
     <script>

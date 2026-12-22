@@ -1,0 +1,53 @@
+---
+/** Pixel bounds of each screen within the original PNG boards. */
+const screens = {
+  reward: ["rewards", 1360, 128, "Panaderia Luz card with four stamps and one to go for free pan de coco."],
+  birthday: ["rewards", 484, 128, "Birthday greeting from Kapihan Nene with two bonus stamps."],
+  inbox: ["messages", 48, 110, "Messages about rewards, double stamps and upcoming treats from four shops."],
+  alert: ["messages", 486, 110, "Lock screen with a free milk tea alert and a double stamp offer."],
+  offer: ["messages", 500, 852, "Kapihan Nene · Double stamps from 2 to 5 PM today."],
+  choices: ["messages", 1800, 110, "Message preferences with phone alerts, texts and individual shop switches."],
+  pin: ["counter", 36, 102, "Kapihan Nene staff sign-in with a four-digit PIN keypad."],
+  scan: ["counter", 474, 102, "Staff scanner reading a member’s QR code, with a phone number lookup option."],
+  stamp: ["counter", 912, 102, "Ana’s card at seven visits with controls to add one stamp."],
+  redeem: ["counter", 2226, 102, "Marco’s completed ten-stamp card and free brewed coffee reward."],
+  overview: ["admin", 40, 128, "Kapihan Nene dashboard with weekly stamp counts, events and recent activity."],
+  items: ["admin", 916, 128, "Shop hours, menu prices and a mobile preview for Kapihan Nene."],
+  design: ["admin", 1792, 128, "Card editor with a live preview, material swatches and lettering options."],
+} as const;
+
+interface Props {
+  name: keyof typeof screens;
+}
+const { name } = Astro.props;
+const [board, x, y, alt] = screens[name];
+const desktop = board === "admin";
+const [width, height, radius] = desktop ? [828, 580, 24]
+  : name === "offer" ? [362, 68, 18] : [390, 844, 40];
+const boardWidth = 2644;
+---
+
+<span
+  class="app-screen relative block overflow-hidden w-full"
+  style={{
+    aspectRatio: `${width}/${height}`,
+    borderRadius: `${100 * radius / width}% / ${100 * radius / height}%`,
+  }}
+>
+  <img
+    src={`/app-preview/screens/${board}.png`}
+    alt={alt}
+    loading="lazy"
+    decoding="async"
+    draggable="false"
+    class="absolute max-w-none h-auto select-none"
+    style={{ width: `${100 * boardWidth / width}%`, top: `${-100 * y / height}%`, left: `${-100 * x / width}%` }}
+  />
+</span>
+
+<style>
+  /* Keep the original pixels and improve small type when scaled down. */
+  .app-screen {
+    filter: contrast(1.035);
+  }
+</style>

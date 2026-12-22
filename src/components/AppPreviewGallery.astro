@@ -1,803 +1,315 @@
 ---
 import Icon from "./Icon.astro";
+import AppScreen from "./AppScreen.astro";
 
 const tabs = [
+  { id: "customer", label: "Customer", short: "Customer", icon: "Smartphone" },
+  { id: "staff", label: "At the counter", short: "Staff", icon: "ScanLine" },
+  { id: "owner", label: "Owner studio", short: "Owner", icon: "BarChart3" },
+];
+
+const tours = [
   {
     id: "customer",
-    label: "Customer",
-    icon: "Smartphone",
-    title: "The shop, the card, and the code in one place.",
-    points: [
-      "Shop page with 24-hour details, directions and services",
-      "Clear stamp progress and reward rules on every visit",
-      "Tap Show my code to flip the card to its live 45s QR",
+    title: "See how close you are to a reward.",
+    intro: "Customers can see what they’ve earned and choose which shops can send them offers.",
+    screens: [
+      { name: "reward", label: "Stamp progress" },
+      { name: "inbox", label: "Shop messages" },
+      { name: "alert", label: "Reward alerts" },
+      { name: "choices", label: "Message choices" },
     ],
   },
   {
     id: "staff",
-    label: "At the counter",
-    icon: "ScanLine",
-    title: "PIN in, scan, add the stamp. Done.",
-    points: [
-      "Every cashier signs in with their own 4-digit PIN",
-      "Simple stepper and a clear Stamp added screen",
-      "Find a regular by number if they forgot their phone",
+    title: "Scan a card and add a stamp.",
+    intro: "Staff sign in with their PIN, scan a customer’s code and check for rewards at the counter.",
+    screens: [
+      { name: "pin", label: "Staff sign-in" },
+      { name: "scan", label: "Scan a card" },
+      { name: "stamp", label: "Add stamps" },
+      { name: "redeem", label: "Give a reward" },
     ],
   },
-  {
-    id: "owner",
-    label: "Owner studio",
-    icon: "BarChart3",
-    title: "We set it up. You can change anything later.",
-    points: [
-      "Weekly stamps and a log of what staff did",
-      "Edit services and prices beside a live phone preview",
-      "Pick the card material and lettering anytime",
-    ],
-  },
-];
+] as const;
 
-const weeklyBars = [
-  { val: 164, pct: 66 },
-  { val: 178, pct: 72 },
-  { val: 185, pct: 75 },
-  { val: 179, pct: 73 },
-  { val: 198, pct: 81 },
-  { val: 212, pct: 87 },
-  { val: 224, pct: 92 },
-  { val: 238, pct: 100, current: true },
-];
+const dashboard = [
+  { name: "overview", label: "Overview", info: "Track weekly stamps, active cards and recent changes at your shop." },
+  { name: "items", label: "Page and items", info: "Update hours, photos and prices while checking what customers will see." },
+  { name: "design", label: "Card design", info: "Try a different material on the sample card." },
+] as const;
 
-const ownerMaterials = [
-  { name: "Bubbles", img: "/app-preview/card-linis.jpg" },
-  { name: "Pearls", img: "/app-preview/card-perlas.jpg" },
-  { name: "Rose gold", img: "/app-preview/card-ganda.jpg" },
-  { name: "Gold foil", img: "/app-preview/card-panaderia.jpg" },
-  { name: "Capiz shell", img: "/app-preview/card-kapihan.jpg" },
+const materials = [
+  { name: "Capiz shell", shop: "kapihan" },
+  { name: "Gold foil", shop: "panaderia" },
+  { name: "Rose gold", shop: "ganda" },
+  { name: "Pearls", shop: "perlas" },
+  { name: "Bubbles", shop: "linis" },
 ];
 ---
 
-<section id="app-screens" class="py-24 lg:py-32 plum-band text-white relative overflow-hidden">
-  <div class="absolute -top-32 right-[-10%] w-[560px] h-[560px] rounded-full bg-sky-300/20 blur-[130px] pointer-events-none"></div>
-  <div class="absolute -bottom-32 left-[-8%] w-[480px] h-[480px] rounded-full bg-sage/15 blur-[130px] pointer-events-none"></div>
-
-  <div class="relative max-w-7xl mx-auto px-6">
-    <!-- Header + Main Role Tabs -->
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+<section id="app-screens" class="py-20 lg:py-24 forest-band text-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-9">
       <div>
-        <p class="text-xs font-bold uppercase tracking-[0.16em] text-cream mb-4">App tour</p>
+        <p class="text-xs font-bold uppercase tracking-[0.16em] text-lime mb-4">App tour</p>
         <h2 data-split-heading class="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-[-0.04em] leading-[0.95]">
           Built for real counters.
         </h2>
       </div>
-      <div
-        id="gallery-tabs-group"
-        data-flip-group
-        class="relative inline-flex rounded-full bg-black/25 border border-white/15 p-1.5 self-start lg:self-end"
-        role="tablist"
-      >
-        <span
-          data-flip-indicator
-          class="pointer-events-none absolute top-0 left-0 rounded-full bg-white shadow-sm z-0"
-        ></span>
-        {tabs.map((t, i) => (
-          <button
-            type="button"
-            role="tab"
-            data-gallery-tab={t.id}
-            aria-selected={i === 0 ? "true" : "false"}
-            class:list={[
-              "gallery-tab-btn relative z-10 inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-sm font-bold transition-colors cursor-pointer",
-              i === 0 ? "text-plum-deep" : "text-white/75 hover:text-white",
-            ]}
-          >
-            <Icon name={t.icon} size={15} />
-            <span>{t.label}</span>
+      <div id="gallery-tabs-group" data-flip-group role="tablist" aria-label="App views"
+        class="relative inline-flex shrink-0 w-full sm:w-auto rounded-full bg-black/25 border border-white/15 p-1.5 self-start lg:self-end">
+        <span data-flip-indicator class="pointer-events-none absolute top-0 left-0 rounded-full bg-emerald shadow-sm"></span>
+        {tabs.map((tab, i) => (
+          <button type="button" role="tab" id={`tab-${tab.id}`} data-gallery-tab={tab.id}
+            aria-controls={`tour-${tab.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}
+            class="relative flex flex-auto items-center justify-center gap-1 sm:gap-2 px-1 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white/80 hover:text-white aria-selected:text-white transition-colors cursor-pointer">
+            <Icon name={tab.icon} size={15} />
+            <span class="sm:hidden">{tab.short}</span>
+            <span class="hidden sm:inline">{tab.label}</span>
           </button>
         ))}
       </div>
     </div>
 
-    <!-- ================================================================
-         TAB 1: CUSTOMER — 4 RAZOR-SHARP RETINA LINIS LAUNDRY SCREENS
-    ================================================================= -->
-    <div data-gallery-panel="customer" data-reveal="scale" class="gallery-panel">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
-        <h3 class="lg:col-span-5 font-display text-3xl sm:text-4xl font-bold tracking-tight leading-tight text-white">
-          {tabs[0].title}
-        </h3>
-        <ul class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {tabs[0].points.map((p) => (
-            <li data-spotlight-card class="spotlight-card-dark rounded-2xl bg-white/10 border border-white/15 p-4 text-sm text-cream/95 leading-relaxed flex gap-2.5">
-              <Icon name="Check" size={16} strokeWidth={2.6} class="text-sage mt-0.5" />
-              <span>{p}</span>
-            </li>
+    {tours.map((tour, i) => (
+      <div role="tabpanel" id={`tour-${tour.id}`} aria-labelledby={`tab-${tour.id}`} data-gallery-panel={tour.id} hidden={i !== 0}>
+        <div class="tour-intro">
+          <h3>{tour.title}</h3>
+          <p>{tour.intro}</p>
+        </div>
+        <div class="screen-row no-scrollbar" data-screen-row>
+          {tour.screens.map((screen) => (
+            <button type="button" data-enlarge={screen.label} aria-label={`Enlarge ${screen.label}`} aria-haspopup="dialog"
+              class="group cursor-zoom-in snap-center">
+              <AppScreen name={screen.name} />
+              <span class="mt-4 flex items-center justify-center gap-2 font-semibold text-sm text-mint group-hover:text-lime">
+                {screen.label}
+                <Icon name="ZoomIn" size={15} class="text-lime" />
+              </span>
+            </button>
           ))}
-        </ul>
-      </div>
-
-      <div class="rounded-[30px] bg-white/[0.08] border border-white/15 p-5 sm:p-7 backdrop-blur-sm">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <!-- Screen 1: Linis Laundry Shop Page -->
-          <div class="flex flex-col">
-            <div class="rounded-[28px] bg-[#e2f1fc] text-[#0f3c63] p-4 border border-white/50 shadow-2xl flex-1 flex flex-col justify-between min-h-[430px]">
-              <div>
-                <p class="text-[10px] font-medium text-[#3a658a] mb-2.5">&lsaquo; My cards</p>
-                <div class="rounded-xl overflow-hidden aspect-[1.64/1] shadow-md mb-3 ring-1 ring-black/[0.06]">
-                  <img src="/app-preview/card-linis.jpg" alt="Linis Laundry soap bubble card" width="1148" height="700" class="w-full h-full object-cover block" />
-                </div>
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <div class="min-w-0">
-                    <p class="text-[11px] font-bold leading-tight text-[#0f3c63]">Open 24 hours</p>
-                    <p class="text-[9.5px] text-[#3a658a] truncate">77 Taft Ave, Manila</p>
-                  </div>
-                  <span class="shrink-0 text-[9.5px] font-bold px-2.5 py-1 rounded-full border border-[#0f3c63]/25 text-[#0f3c63] bg-white/50">
-                    Directions
-                  </span>
-                </div>
-
-                <!-- Active stamp event card -->
-                <div class="rounded-xl bg-white/80 border border-[#0f3c63]/10 px-3 py-2.5 mb-3.5 flex items-center justify-between shadow-2xs">
-                  <div>
-                    <p class="text-[10.5px] font-bold text-[#0f3c63]">Eight washes</p>
-                    <p class="text-[9px] text-[#3a658a]">Free 7 kg wash</p>
-                  </div>
-                  <span class="font-mono text-[10px] text-[#0f3c63] font-bold">3 of 8 &rsaquo;</span>
-                </div>
-
-                <p class="text-[10.5px] font-extrabold text-[#0f3c63] mb-1.5">Popular services</p>
-                <div class="divide-y divide-[#0f3c63]/10 text-[10px]">
-                  <div class="py-2 flex items-center justify-between gap-2">
-                    <div class="min-w-0">
-                      <p class="font-bold text-[#0f3c63]">Wash and dry</p>
-                      <p class="text-[9px] text-[#3a658a] truncate">Up to 7 kg, 2 hours</p>
-                    </div>
-                    <span class="font-mono font-bold text-[#0f3c63]">₱160</span>
-                  </div>
-                  <div class="py-2 flex items-center justify-between gap-2">
-                    <div class="min-w-0">
-                      <p class="font-bold text-[#0f3c63]">Wash, dry and fold</p>
-                      <p class="text-[9px] text-[#3a658a] truncate">Up to 7 kg, same day</p>
-                    </div>
-                    <span class="font-mono font-bold text-[#0f3c63]">₱210</span>
-                  </div>
-                </div>
-              </div>
-              <div class="mt-4 pt-2.5 border-t border-[#0f3c63]/12 grid grid-cols-5 items-center text-center text-[8.5px] text-[#3a658a]">
-                <span class="text-[#0f3c63] font-bold underline underline-offset-4">Shop</span>
-                <span>Services</span>
-                <span class="bg-[#0f3c63] text-white font-bold rounded-md py-1">My code</span>
-                <span>Stamps</span>
-                <span>Reviews</span>
-              </div>
-            </div>
-            <p class="text-xs font-bold text-cream mt-3 text-center">Shop page</p>
-          </div>
-
-          <!-- Screen 2: Linis Laundry Services & Prices -->
-          <div class="flex flex-col">
-            <div class="rounded-[28px] bg-[#e2f1fc] text-[#0f3c63] p-4 border border-white/50 shadow-2xl flex-1 flex flex-col justify-between min-h-[430px]">
-              <div>
-                <p class="text-[10px] font-medium text-[#3a658a] mb-2">&lsaquo; My cards</p>
-                <p class="font-display text-lg font-extrabold tracking-tight text-[#0f3c63] mb-3">Services</p>
-
-                <p class="text-[10px] font-bold uppercase tracking-wider text-[#3a658a] mb-1.5">Wash</p>
-                <div class="divide-y divide-[#0f3c63]/10 mb-4">
-                  <div class="py-2.5 flex items-center justify-between gap-2">
-                    <div class="min-w-0">
-                      <p class="text-[11px] font-bold text-[#0f3c63]">Wash and dry</p>
-                      <p class="text-[9.5px] text-[#3a658a] truncate">Up to 7 kg, 2 hours</p>
-                    </div>
-                    <span class="font-mono text-[11px] font-bold text-[#0f3c63]">₱160</span>
-                  </div>
-                  <div class="py-2.5 flex items-center justify-between gap-2">
-                    <div class="min-w-0">
-                      <p class="text-[11px] font-bold text-[#0f3c63]">Wash, dry and fold</p>
-                      <p class="text-[9.5px] text-[#3a658a] truncate">Up to 7 kg, same day</p>
-                    </div>
-                    <span class="font-mono text-[11px] font-bold text-[#0f3c63]">₱210</span>
-                  </div>
-                </div>
-
-                <p class="text-[10px] font-bold uppercase tracking-wider text-[#3a658a] mb-1.5">Special care</p>
-                <div class="divide-y divide-[#0f3c63]/10">
-                  <div class="py-2.5 flex items-center justify-between gap-2">
-                    <div class="min-w-0">
-                      <p class="text-[11px] font-bold text-[#0f3c63]">Comforter</p>
-                      <p class="text-[9.5px] text-[#3a658a] truncate">One piece, next day</p>
-                    </div>
-                    <span class="font-mono text-[11px] font-bold text-[#0f3c63]">₱250</span>
-                  </div>
-                  <div class="py-2.5 flex items-center justify-between gap-2">
-                    <div class="min-w-0">
-                      <p class="text-[11px] font-bold text-[#0f3c63]">Shoes</p>
-                      <p class="text-[9.5px] text-[#3a658a] truncate">One pair, 2 days</p>
-                    </div>
-                    <span class="font-mono text-[11px] font-bold text-[#0f3c63]">₱180</span>
-                  </div>
-                </div>
-              </div>
-              <div class="mt-4 pt-2.5 border-t border-[#0f3c63]/12 grid grid-cols-5 items-center text-center text-[8.5px] text-[#3a658a]">
-                <span>Shop</span>
-                <span class="text-[#0f3c63] font-bold underline underline-offset-4">Services</span>
-                <span class="bg-[#0f3c63] text-white font-bold rounded-md py-1">My code</span>
-                <span>Stamps</span>
-                <span>Reviews</span>
-              </div>
-            </div>
-            <p class="text-xs font-bold text-cream mt-3 text-center">Services &amp; prices</p>
-          </div>
-
-          <!-- Screen 3: Eight washes stamp card -->
-          <div class="flex flex-col">
-            <div class="rounded-[28px] bg-[#e2f1fc] text-[#0f3c63] p-4 border border-white/50 shadow-2xl flex-1 flex flex-col justify-between min-h-[430px]">
-              <div>
-                <div class="flex items-center justify-between mb-2.5">
-                  <span class="text-[10px] font-medium text-[#3a658a]">&lsaquo; My stamps</span>
-                  <span class="px-2 py-0.5 rounded-full bg-white/80 text-[#0f3c63] text-[9px] font-bold">Eight washes</span>
-                </div>
-                <div class="rounded-xl overflow-hidden aspect-[1.64/1] shadow-md mb-3.5 ring-1 ring-black/[0.06]">
-                  <img src="/app-preview/card-linis.jpg" alt="Linis Laundry card" width="1148" height="700" class="w-full h-full object-cover block" />
-                </div>
-                <p class="font-display text-base font-extrabold leading-tight text-[#0f3c63]">Five more to go</p>
-                <p class="text-[10px] text-[#3a658a] mb-3.5">Then your next 7 kg wash is free.</p>
-
-                <div class="grid grid-cols-4 gap-2 mb-3.5">
-                  {[1,2,3,4,5,6,7,8].map((n) => (
-                    <div class:list={[
-                      "aspect-square rounded-full flex items-center justify-center",
-                      n <= 3
-                        ? "bg-gradient-to-br from-[#2b84d1] to-[#0d3e6b] text-white shadow-sm"
-                        : "bg-white/65 border border-[#0f3c63]/25 text-[#3a658a]",
-                    ]}>
-                      {n === 8 ? <Icon name="Gift" size={13} /> : <Icon name="Shirt" size={13} />}
-                    </div>
-                  ))}
-                </div>
-                <p class="text-[9.5px] font-semibold text-[#0f3c63]">One stamp for each load</p>
-                <p class="text-[9px] text-[#3a658a]">Last stamp: October 18</p>
-              </div>
-              <div class="mt-4 py-2.5 rounded-xl bg-[#0f3c63] text-white text-center text-[11px] font-bold shadow-xs">
-                Show my code
-              </div>
-            </div>
-            <p class="text-xs font-bold text-cream mt-3 text-center">Eight washes card</p>
-          </div>
-
-          <!-- Screen 4: Code Side (Card Flipped) -->
-          <div class="flex flex-col">
-            <div class="rounded-[28px] bg-[#e2f1fc] text-[#0f3c63] p-4 border border-white/50 shadow-2xl flex-1 flex flex-col justify-between min-h-[430px]">
-              <div>
-                <div class="flex items-center justify-between mb-2.5">
-                  <span class="text-[10px] font-medium text-[#3a658a]">&lsaquo; My stamps</span>
-                  <span class="px-2 py-0.5 rounded-full bg-white/80 text-[#0f3c63] text-[9px] font-bold">Eight washes</span>
-                </div>
-                <!-- Flipped Sapphire Code Side Card -->
-                <div class="rounded-xl aspect-[1.64/1] bg-gradient-to-br from-[#134b7a] to-[#0b2f50] p-3 flex items-center justify-between gap-2 shadow-md mb-3.5 text-white">
-                  <div class="flex flex-col justify-between h-full min-w-0">
-                    <div>
-                      <p class="text-[11px] font-bold leading-tight">Linis<br />Laundry</p>
-                    </div>
-                    <div>
-                      <p class="text-[9px] text-sky-200/80">Eight washes</p>
-                      <p class="text-[9.5px] font-bold text-white">Ana Reyes</p>
-                      <p class="font-mono text-[8.5px] text-sky-200">New code in 45s</p>
-                    </div>
-                  </div>
-                  <div class="w-[82px] h-[82px] rounded-lg bg-white p-1 shrink-0 overflow-hidden shadow-xs">
-                    <img
-                      src="/qr/qr-linis.svg"
-                      alt="Scannable Linis Laundry QR code"
-                      width="82"
-                      height="82"
-                      class="w-full h-full object-contain block"
-                    />
-                  </div>
-                </div>
-                <p class="font-display text-base font-extrabold leading-tight text-[#0f3c63]">Five more to go</p>
-                <p class="text-[10px] text-[#3a658a] mb-3.5">Staff scan this to add your stamp.</p>
-
-                <div class="grid grid-cols-4 gap-2 mb-3.5">
-                  {[1,2,3,4,5,6,7,8].map((n) => (
-                    <div class:list={[
-                      "aspect-square rounded-full flex items-center justify-center",
-                      n <= 3
-                        ? "bg-gradient-to-br from-[#2b84d1] to-[#0d3e6b] text-white shadow-sm"
-                        : "bg-white/65 border border-[#0f3c63]/25 text-[#3a658a]",
-                    ]}>
-                      {n === 8 ? <Icon name="Gift" size={13} /> : <Icon name="Shirt" size={13} />}
-                    </div>
-                  ))}
-                </div>
-                <p class="text-[9.5px] font-semibold text-[#0f3c63]">Expires automatically · Single-use</p>
-              </div>
-              <div class="mt-4 py-2.5 rounded-xl bg-[#0f3c63] text-white text-center text-[11px] font-bold shadow-xs">
-                Hide my code
-              </div>
-            </div>
-            <p class="text-xs font-bold text-cream mt-3 text-center">Card flipped (code side)</p>
-          </div>
+        </div>
+        <div class="flex items-center justify-center gap-5 mt-5 lg:hidden">
+          <button type="button" class="step" data-step="-1" aria-label="Previous screen" disabled><Icon name="ArrowLeft" /></button>
+          <span class="text-sm font-mono text-mint" data-progress>1 / {tour.screens.length}</span>
+          <button type="button" class="step" data-step="1" aria-label="Next screen"><Icon name="ArrowRight" /></button>
         </div>
       </div>
-    </div>
+    ))}
 
-    <!-- ================================================================
-         TAB 2: AT THE COUNTER — 4 RAZOR-SHARP RETINA STAFF SCREENS
-    ================================================================= -->
-    <div data-gallery-panel="staff" class="gallery-panel hidden">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
-        <h3 class="lg:col-span-5 font-display text-3xl sm:text-4xl font-bold tracking-tight leading-tight text-white">
-          {tabs[1].title}
-        </h3>
-        <ul class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {tabs[1].points.map((p) => (
-            <li data-spotlight-card class="spotlight-card-dark rounded-2xl bg-white/10 border border-white/15 p-4 text-sm text-cream/95 leading-relaxed flex gap-2.5">
-              <Icon name="Check" size={16} strokeWidth={2.6} class="text-sage mt-0.5" />
-              <span>{p}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div class="rounded-[30px] bg-white/[0.08] border border-white/15 p-5 sm:p-7 backdrop-blur-sm">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <!-- Staff 1: PIN Sign In -->
-          <div class="flex flex-col">
-            <div class="rounded-[28px] bg-[#f4f6fa] text-zinc-900 p-4 border border-white/30 shadow-2xl flex-1 flex flex-col justify-between min-h-[430px]">
-              <div class="text-center pt-4">
-                <p class="font-display text-base font-extrabold text-plum-deep">Linis Laundry</p>
-                <p class="text-[11px] text-zinc-500 mt-0.5 mb-5">Enter your staff PIN</p>
-                <div class="flex justify-center gap-2.5 mb-6">
-                  <span class="w-10 h-11 rounded-xl bg-white border border-zinc-300 flex items-center justify-center text-lg font-extrabold">•</span>
-                  <span class="w-10 h-11 rounded-xl bg-white border border-zinc-300 flex items-center justify-center text-lg font-extrabold">•</span>
-                  <span class="w-10 h-11 rounded-xl bg-white border-2 border-plum flex items-center justify-center"></span>
-                  <span class="w-10 h-11 rounded-xl bg-white border border-zinc-300 flex items-center justify-center"></span>
-                </div>
-              </div>
-              <div class="grid grid-cols-3 gap-2">
-                {["1","2","3","4","5","6","7","8","9","","0","⌫"].map((k) => (
-                  <div class:list={[
-                    "h-10 rounded-xl flex items-center justify-center text-sm font-bold",
-                    k ? "bg-white border border-zinc-200 text-zinc-900 shadow-2xs" : "",
-                  ]}>
-                    {k}
-                  </div>
-                ))}
-              </div>
-            </div>
-            <p class="text-xs font-bold text-cream mt-3 text-center">Staff PIN sign in</p>
+    <div role="tabpanel" id="tour-owner" aria-labelledby="tab-owner" data-gallery-panel="owner" hidden>
+      <div class="grid lg:grid-cols-[1fr_minmax(0,2.2fr)] gap-6 lg:gap-10">
+        <div>
+          <h3 class="font-display font-bold text-3xl tracking-tight mb-6">Manage your shop.</h3>
+          <div class="flex flex-wrap lg:flex-col items-start gap-2">
+            {dashboard.map((item, i) => (
+              <button type="button" class="owner-sub-btn rounded-xl text-xs sm:text-sm font-bold py-3 px-3 sm:px-4 cursor-pointer hover:bg-white/10 aria-pressed:bg-lime aria-pressed:text-forest"
+                data-owner-sub={item.name} aria-pressed={i === 0 ? "true" : "false"}>{item.label}</button>
+            ))}
           </div>
-
-          <!-- Staff 2: Camera Scanner -->
-          <div class="flex flex-col">
-            <div class="rounded-[28px] bg-[#f4f6fa] text-zinc-900 p-4 border border-white/30 shadow-2xl flex-1 flex flex-col justify-between min-h-[430px]">
-              <div>
-                <p class="font-display text-base font-extrabold leading-tight text-plum-deep">Scan the customer's code</p>
-                <p class="text-[10.5px] text-zinc-500 mt-0.5 mb-3">Signed in as Jo</p>
-                <div class="rounded-2xl bg-[#131826] p-4 h-[230px] flex items-center justify-center relative">
-                  <!-- Corner viewfinders -->
-                  <span class="absolute top-3.5 left-3.5 w-4 h-4 border-t-2 border-l-2 border-white/70 rounded-tl"></span>
-                  <span class="absolute top-3.5 right-3.5 w-4 h-4 border-t-2 border-r-2 border-white/70 rounded-tr"></span>
-                  <span class="absolute bottom-3.5 left-3.5 w-4 h-4 border-b-2 border-l-2 border-white/70 rounded-bl"></span>
-                  <span class="absolute bottom-3.5 right-3.5 w-4 h-4 border-b-2 border-r-2 border-white/70 rounded-br"></span>
-                  <!-- Mini flipped Linis Laundry sapphire card in viewfinder -->
-                  <div class="w-40 rounded-xl bg-gradient-to-br from-[#134b7a] to-[#0b2f50] p-2.5 flex items-center justify-between gap-2 shadow-xl border border-sky-200/20">
-                    <div class="text-left">
-                      <p class="text-[8.5px] font-bold text-white leading-tight">Linis<br />Laundry</p>
-                      <p class="text-[7px] text-sky-200 mt-2">Ana Reyes</p>
-                    </div>
-                    <div class="w-16 h-16 rounded-md bg-white p-1 shrink-0 overflow-hidden shadow-xs">
-                      <img
-                        src="/qr/qr-linis.svg"
-                        alt="Scannable customer QR code in scanner viewfinder"
-                        width="64"
-                        height="64"
-                        class="w-full h-full object-contain block"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="space-y-1.5 mt-3">
-                <div class="py-2 rounded-xl bg-plum text-white text-center text-[11px] font-bold">Find by mobile number</div>
-                <div class="py-2 rounded-xl bg-white border border-zinc-300 text-zinc-700 text-center text-[11px] font-semibold">Sign out</div>
-              </div>
+          <p class="mt-5 text-sm sm:text-base text-mint/90 leading-relaxed" id="owner-info" aria-live="polite">{dashboard[0].info}</p>
+          <div id="material-picker" hidden>
+            <div class="flex gap-2 mt-4">
+              {materials.map((m, i) => (
+                <button type="button" data-owner-mat={m.shop} title={m.name} aria-pressed={i === 0 ? "true" : "false"}
+                  class="rounded-lg overflow-hidden border-2 border-transparent hover:border-white/60 aria-pressed:border-lime cursor-pointer">
+                  <img src={`/app-preview/card-${m.shop}.jpg`} loading="lazy" alt={m.name} width="68" height="43" />
+                </button>
+              ))}
             </div>
-            <p class="text-xs font-bold text-cream mt-3 text-center">Scan the customer</p>
-          </div>
-
-          <!-- Staff 3: Add Stamps Stepper -->
-          <div class="flex flex-col">
-            <div class="rounded-[28px] bg-[#f4f6fa] text-zinc-900 p-4 border border-white/30 shadow-2xl flex-1 flex flex-col justify-between min-h-[430px]">
-              <div>
-                <p class="text-[10px] text-zinc-500 mb-1">&lsaquo; Scan</p>
-                <p class="font-display text-base font-extrabold text-plum-deep mb-2.5">Ana Reyes</p>
-                <div class="rounded-xl overflow-hidden aspect-[1.64/1] shadow-md mb-3.5 ring-1 ring-black/[0.08]">
-                  <img src="/app-preview/card-linis.jpg" alt="Ana Reyes Linis Laundry card" width="1148" height="700" class="w-full h-full object-cover block" />
-                </div>
-                <p class="text-[11px] font-bold text-zinc-900 mb-1.5">Add stamps</p>
-                <div class="rounded-xl bg-white border border-zinc-200 p-3 flex items-center justify-between mb-2">
-                  <div>
-                    <p class="text-[11px] font-bold">Eight washes</p>
-                    <p class="text-[10px] text-zinc-500">3 of 8</p>
-                  </div>
-                  <div class="inline-flex items-center gap-2">
-                    <span class="w-6 h-6 rounded-md bg-zinc-100 flex items-center justify-center font-bold text-xs">−</span>
-                    <span class="font-mono text-xs font-bold">1</span>
-                    <span class="w-6 h-6 rounded-md bg-zinc-100 flex items-center justify-center font-bold text-xs">+</span>
-                  </div>
-                </div>
-                <p class="text-[9.5px] text-zinc-500 leading-snug">
-                  Ana showed the code for this event, so the stamp goes only here.
-                </p>
-              </div>
-              <div class="space-y-1.5 mt-3">
-                <div class="py-2 rounded-xl bg-plum text-white text-center text-[11px] font-bold">Add 1 stamp</div>
-                <div class="py-2 rounded-xl bg-white border border-zinc-300 text-zinc-700 text-center text-[11px] font-semibold">Cancel</div>
-              </div>
-            </div>
-            <p class="text-xs font-bold text-cream mt-3 text-center">Add stamps</p>
-          </div>
-
-          <!-- Staff 4: Stamp Added -->
-          <div class="flex flex-col">
-            <div class="rounded-[28px] bg-[#f4f6fa] text-zinc-900 p-4 border border-white/30 shadow-2xl flex-1 flex flex-col justify-between min-h-[430px]">
-              <div class="text-center">
-                <div class="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center mx-auto mb-2 shadow-sm">
-                  <Icon name="Check" size={18} strokeWidth={3} />
-                </div>
-                <p class="font-display text-base font-extrabold text-plum-deep">Stamp added</p>
-                <p class="text-[10.5px] text-zinc-500 mb-3">Ana now has 4 of 8</p>
-                <div class="rounded-xl overflow-hidden aspect-[1.64/1] shadow-md mb-3.5 ring-1 ring-black/[0.08]">
-                  <img src="/app-preview/card-linis.jpg" alt="Linis Laundry card" width="1148" height="700" class="w-full h-full object-cover block" />
-                </div>
-                <div class="grid grid-cols-4 gap-2 mb-2">
-                  {[1,2,3,4,5,6,7,8].map((n) => (
-                    <div class:list={[
-                      "aspect-square rounded-full flex items-center justify-center",
-                      n <= 4
-                        ? "bg-gradient-to-br from-[#2b84d1] to-[#0d3e6b] text-white shadow-xs"
-                        : "bg-[#e2f1fc] border border-[#0f3c63]/20 text-[#3a658a]",
-                    ]}>
-                      {n === 8 ? <Icon name="Gift" size={12} /> : <Icon name="Shirt" size={12} />}
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div class="space-y-1.5 mt-3">
-                <div class="py-2 rounded-xl bg-plum text-white text-center text-[11px] font-bold">Scan next customer</div>
-                <div class="py-2 rounded-xl bg-white border border-zinc-300 text-zinc-700 text-center text-[11px] font-semibold">Undo last stamp</div>
-              </div>
-            </div>
-            <p class="text-xs font-bold text-cream mt-3 text-center">Instant confirmation</p>
           </div>
         </div>
-      </div>
-    </div>
-
-    <!-- ================================================================
-         TAB 3: OWNER STUDIO — INTERACTIVE RETINA DESKTOP DASHBOARD
-    ================================================================= -->
-    <div data-gallery-panel="owner" class="gallery-panel hidden">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
-        <h3 class="lg:col-span-5 font-display text-3xl sm:text-4xl font-bold tracking-tight leading-tight text-white">
-          {tabs[2].title}
-        </h3>
-        <ul class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {tabs[2].points.map((p) => (
-            <li data-spotlight-card class="spotlight-card-dark rounded-2xl bg-white/10 border border-white/15 p-4 text-sm text-cream/95 leading-relaxed flex gap-2.5">
-              <Icon name="Check" size={16} strokeWidth={2.6} class="text-sage mt-0.5" />
-              <span>{p}</span>
-            </li>
+        <div>
+          {dashboard.map((item, i) => (
+            <div data-owner-panel={item.name} data-info={item.info} hidden={i !== 0}>
+              <button type="button" data-enlarge={item.label} aria-label={`Enlarge ${item.label}`} aria-haspopup="dialog"
+                class="block w-full max-w-[828px] relative mx-auto cursor-zoom-in">
+                <span class="relative block" data-dashboard>
+                  <AppScreen name={item.name} />
+                  {item.name === "design" && (
+                    <img id="owner-design-preview" hidden src="/app-preview/card-kapihan.jpg" alt="Selected card material"
+                      class="absolute left-[25.48%] top-[33.97%] w-[28.02%] h-[25.52%] object-cover rounded-[4%]" />
+                  )}
+                </span>
+                <span class="flex items-center justify-center gap-2 text-sm font-semibold text-lime mt-4">
+                  <Icon name="ZoomIn" size={16} /> View full size
+                </span>
+              </button>
+            </div>
           ))}
-        </ul>
-      </div>
-
-      <!-- Crisp Retina Desktop App Shell -->
-      <div class="rounded-[28px] bg-[#f4f6fa] text-zinc-900 border border-white/30 shadow-2xl overflow-hidden">
-        <div class="grid grid-cols-1 md:grid-cols-12 min-h-[440px]">
-          <!-- Left Admin Sidebar -->
-          <aside class="hidden md:flex md:col-span-3 lg:col-span-2 bg-white border-r border-zinc-200 p-4 flex-col gap-1 text-xs font-semibold text-zinc-600">
-            <span class="px-3 py-2 rounded-xl flex items-center gap-2"><Icon name="Clock" size={14} /> Today</span>
-            <span class="px-3 py-2 rounded-xl bg-plum text-white flex items-center gap-2"><Icon name="Store" size={14} /> Shops</span>
-            <span class="px-3 py-2 rounded-xl flex items-center gap-2"><Icon name="TrendingUp" size={14} /> Activity</span>
-            <span class="px-3 py-2 rounded-xl flex items-center gap-2"><Icon name="CreditCard" size={14} /> Subscriptions</span>
-            <span class="px-3 py-2 rounded-xl flex items-center gap-2"><Icon name="Mail" size={14} /> Texts</span>
-            <span class="px-3 py-2 rounded-xl flex items-center gap-2"><Icon name="Users" size={14} /> Our team</span>
-          </aside>
-
-          <!-- Main Desktop Content -->
-          <div class="md:col-span-9 lg:col-span-10 p-5 sm:p-7 flex flex-col">
-            <!-- Shop Header -->
-            <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
-              <div class="flex items-center gap-3.5">
-                <img src="/app-preview/card-linis.jpg" alt="" width="110" height="67" class="w-16 h-10 rounded-lg object-cover border border-black/10 shadow-xs" />
-                <div>
-                  <p class="font-display text-xl font-extrabold text-plum-deep leading-tight">Linis Laundry</p>
-                  <p class="text-xs text-zinc-500">Ramon Lim, Taft Ave, Manila · Client since June 2026</p>
-                </div>
-              </div>
-              <div class="flex items-center gap-2 text-xs font-semibold">
-                <span class="px-3 py-1.5 rounded-lg bg-white border border-zinc-200 text-zinc-700">Message owner</span>
-                <span class="px-3 py-1.5 rounded-lg bg-white border border-zinc-200 text-plum-deep">See it as a customer</span>
-              </div>
-            </div>
-
-            <!-- Interactive Sub-Tabs inside Owner Studio -->
-            <div
-              id="owner-sub-group"
-              data-flip-group
-              class="relative flex items-center gap-2 border-b border-zinc-200 mb-6 overflow-x-auto no-scrollbar"
-            >
-              <span
-                data-flip-indicator="underline"
-                class="pointer-events-none absolute bottom-0 left-0 h-[2px] rounded-full bg-plum opacity-0 z-10"
-              ></span>
-              <button
-                type="button"
-                data-owner-sub="overview"
-                data-flip-active="true"
-                class="owner-sub-btn relative z-10 px-3.5 py-2 text-xs font-bold text-plum-deep transition-colors cursor-pointer whitespace-nowrap"
-              >
-                Overview
-              </button>
-              <button
-                type="button"
-                data-owner-sub="page"
-                data-flip-active="false"
-                class="owner-sub-btn relative z-10 px-3.5 py-2 text-xs font-semibold text-zinc-500 hover:text-plum-deep transition-colors cursor-pointer whitespace-nowrap"
-              >
-                Page and items
-              </button>
-              <button
-                type="button"
-                data-owner-sub="design"
-                data-flip-active="false"
-                class="owner-sub-btn relative z-10 px-3.5 py-2 text-xs font-semibold text-zinc-500 hover:text-plum-deep transition-colors cursor-pointer whitespace-nowrap"
-              >
-                Card design
-              </button>
-            </div>
-
-            <!-- Sub-panel 1: Overview -->
-            <div data-owner-panel="overview" class="owner-sub-panel grid grid-cols-1 lg:grid-cols-12 gap-5">
-              <div class="lg:col-span-7 space-y-4">
-                <div class="rounded-2xl bg-white border border-zinc-200 p-5">
-                  <div class="flex items-center justify-between mb-1">
-                    <p class="text-sm font-bold text-plum-deep">Stamps each week</p>
-                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Good</span>
-                  </div>
-                  <p class="text-xs text-zinc-500 mb-5">Stamps are going up and every staff member is active.</p>
-                  <div class="grid grid-cols-8 gap-2 items-end h-32">
-                    {weeklyBars.map((b) => (
-                      <div class="flex flex-col items-center gap-1 h-full justify-end">
-                        <span class="font-mono text-[10px] font-semibold text-zinc-500">{b.val}</span>
-                        <div
-                          class:list={[
-                            "w-full rounded-t-md",
-                            b.current ? "bg-plum" : "bg-lavender/45",
-                          ]}
-                          style={`height:${b.pct}%;`}
-                        ></div>
-                      </div>
-                    ))}
-                  </div>
-                  <div class="flex justify-between text-[10px] text-zinc-400 mt-2">
-                    <span>8 weeks ago</span>
-                    <span>Last 7 days</span>
-                  </div>
-                </div>
-
-                <div class="rounded-2xl bg-white border border-zinc-200 p-4 flex items-center justify-between">
-                  <div class="flex items-center gap-3">
-                    <img src="/app-preview/card-linis.jpg" alt="" width="64" height="40" class="w-11 h-7 rounded object-cover border border-black/10" />
-                    <div>
-                      <p class="text-xs font-bold text-plum-deep">Eight washes</p>
-                      <p class="text-[11px] text-zinc-500">8 stamps, free 7 kg wash</p>
-                    </div>
-                  </div>
-                  <span class="font-mono text-xs font-bold text-zinc-700">318 joined</span>
-                </div>
-              </div>
-
-              <div class="lg:col-span-5 space-y-4">
-                <div class="rounded-2xl bg-white border border-zinc-200 p-5">
-                  <p class="text-sm font-bold text-plum-deep mb-3">At a glance</p>
-                  <div class="space-y-2.5 text-xs">
-                    <div class="flex justify-between"><span class="text-zinc-500">Last stamp given</span><span class="font-semibold">3 minutes ago</span></div>
-                    <div class="flex justify-between"><span class="text-zinc-500">Card holders</span><span class="font-mono font-bold">318</span></div>
-                    <div class="flex justify-between"><span class="text-zinc-500">Staff</span><span class="font-mono font-bold">3</span></div>
-                    <div class="flex justify-between"><span class="text-zinc-500">Subscription</span><span class="font-semibold">Starter</span></div>
-                    <div class="flex justify-between items-center"><span class="text-zinc-500">Payment</span><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">Paid</span></div>
-                  </div>
-                </div>
-
-                <div class="rounded-2xl bg-white border border-zinc-200 p-5">
-                  <p class="text-sm font-bold text-plum-deep mb-3">What they did lately</p>
-                  <ul class="space-y-2.5 text-[11px] text-zinc-600">
-                    <li><strong class="text-zinc-900">Ramon, owner</strong> changed Comforter from ₱230 to ₱250 <span class="text-zinc-400">· 10:42 AM</span></li>
-                    <li><strong class="text-zinc-900">Jo, staff</strong> gave a free 7 kg wash <span class="text-zinc-400">· 9:15 AM</span></li>
-                    <li><strong class="text-zinc-900">Ramon, owner</strong> scheduled Rainy Day Double Stamps <span class="text-zinc-400">· Yesterday</span></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <!-- Sub-panel 2: Page and items -->
-            <div data-owner-panel="page" class="owner-sub-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
-              <div class="lg:col-span-8 space-y-4">
-                <div class="rounded-xl bg-lavender-soft border border-plum/20 px-4 py-2.5 text-xs font-medium text-plum-deep">
-                  You are editing Linis Laundry's page. Ramon will see what you changed.
-                </div>
-                <div class="rounded-2xl bg-white border border-zinc-200 p-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
-                  <div>
-                    <span class="block text-zinc-500 mb-1">Shop name</span>
-                    <div class="px-3 py-2 rounded-lg border border-zinc-200 bg-zinc-50 font-semibold">Linis Laundry</div>
-                  </div>
-                  <div>
-                    <span class="block text-zinc-500 mb-1">Opening hours</span>
-                    <div class="px-3 py-2 rounded-lg border border-zinc-200 bg-zinc-50 font-semibold">Open 24 hours</div>
-                  </div>
-                  <div class="sm:col-span-2">
-                    <span class="block text-zinc-500 mb-1">Address</span>
-                    <div class="px-3 py-2 rounded-lg border border-zinc-200 bg-zinc-50 font-semibold">77 Taft Ave, Manila</div>
-                  </div>
-                </div>
-                <div class="rounded-2xl bg-white border border-zinc-200 p-5">
-                  <div class="flex items-center justify-between mb-3">
-                    <span class="text-xs font-bold text-plum-deep">Services</span>
-                    <span class="px-2.5 py-1 rounded-lg bg-lavender-soft text-plum text-[11px] font-bold">Add service</span>
-                  </div>
-                  <div class="divide-y divide-zinc-100 text-xs">
-                    <div class="py-2 flex justify-between"><span class="font-semibold">Wash and dry <span class="text-zinc-400 font-normal">· Up to 7 kg, 2 hours</span></span><span class="font-mono font-bold">₱160</span></div>
-                    <div class="py-2 flex justify-between"><span class="font-semibold">Wash, dry and fold <span class="text-zinc-400 font-normal">· Up to 7 kg, same day</span></span><span class="font-mono font-bold">₱210</span></div>
-                    <div class="py-2 flex justify-between"><span class="font-semibold">Comforter <span class="text-zinc-400 font-normal">· One piece, next day</span></span><span class="font-mono font-bold">₱250</span></div>
-                  </div>
-                </div>
-              </div>
-              <div class="lg:col-span-4 rounded-2xl bg-[#e2f1fc] text-[#0f3c63] p-4 flex flex-col justify-between shadow-lg border border-[#0f3c63]/10">
-                <div>
-                  <p class="text-[9.5px] font-semibold text-[#3a658a] mb-2">Live mobile preview</p>
-                  <img src="/app-preview/card-linis.jpg" alt="" width="400" height="244" class="w-full rounded-xl mb-3 shadow ring-1 ring-black/[0.06]" />
-                  <p class="text-xs font-bold text-[#0f3c63]">Open 24 hours</p>
-                  <p class="text-[10px] text-[#3a658a] mb-3">77 Taft Ave, Manila</p>
-                  <div class="rounded-lg bg-white/85 text-[#0f3c63] border border-[#0f3c63]/12 px-2.5 py-2 text-[10px] font-bold flex items-center justify-between">
-                    <span>Eight washes · Free 7 kg wash</span>
-                    <span class="font-mono">3 of 8 &rsaquo;</span>
-                  </div>
-                </div>
-                <p class="text-[9.5px] text-[#3a658a] mt-4">Updates appear on customer phones right away.</p>
-              </div>
-            </div>
-
-            <!-- Sub-panel 3: Card design -->
-            <div data-owner-panel="design" class="owner-sub-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-              <div class="lg:col-span-6 rounded-2xl bg-[#1C1240] p-6 text-center">
-                <div class="rounded-2xl overflow-hidden aspect-[1.64/1] shadow-2xl border border-white/15 mb-3">
-                  <img id="owner-design-preview" src="/app-preview/card-linis.jpg" alt="Owner card studio live preview" width="1148" height="700" class="w-full h-full object-cover block transition-opacity duration-200" />
-                </div>
-                <p class="text-[11px] text-cream/75">Tap a material on the right to preview on the card.</p>
-              </div>
-              <div class="lg:col-span-6 space-y-4">
-                <div class="rounded-2xl bg-white border border-zinc-200 p-4">
-                  <p class="text-xs font-bold text-plum-deep mb-3">Material</p>
-                  <div class="grid grid-cols-5 gap-2">
-                    {ownerMaterials.map((m, idx) => (
-                      <button
-                        type="button"
-                        data-owner-mat={m.img}
-                        class:list={[
-                          "owner-mat-btn rounded-lg overflow-hidden border-2 transition-all cursor-pointer",
-                          idx === 0 ? "border-plum scale-[1.03]" : "border-zinc-200 hover:border-lavender",
-                        ]}
-                      >
-                        <img src={m.img} alt={m.name} width="160" height="98" class="w-full aspect-[1.64/1] object-cover block" />
-                        <span class="block py-1 text-[9px] font-bold text-zinc-700 truncate text-center">{m.name}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                <div class="rounded-2xl bg-white border border-zinc-200 p-4">
-                  <p class="text-xs font-bold text-plum-deep mb-2.5">Lettering</p>
-                  <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
-                    <span class="px-3 py-1 rounded-lg bg-plum text-white">Friendly</span>
-                    <span class="px-3 py-1 rounded-lg border border-zinc-200 text-zinc-700">Classic</span>
-                    <span class="px-3 py-1 rounded-lg border border-zinc-200 text-zinc-700">Strong</span>
-                    <span class="px-3 py-1 rounded-lg border border-zinc-200 text-zinc-700">Elegant</span>
-                    <span class="px-3 py-1 rounded-lg border border-zinc-200 text-zinc-700">Wide</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </div>
   </div>
+
+  <dialog id="screen-viewer" aria-labelledby="viewer-title" class="m-auto bg-transparent text-white" data-lenis-prevent>
+    <div class="flex items-center justify-between gap-3 pb-3">
+      <h3 class="text-base font-bold" id="viewer-title"></h3>
+      <form method="dialog"><button type="submit" class="step" aria-label="Close preview"><Icon name="X" /></button></form>
+    </div>
+    <p class="scroll-hint text-sm mb-3 text-mint">Swipe across to see the whole dashboard.</p>
+    <div class="overflow-auto overscroll-contain" id="viewer-content" tabindex="0"></div>
+  </dialog>
 </section>
 
+<style>
+  .tour-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    border-top: 1px solid rgb(255 255 255 / 18%);
+    padding-block: 1.65rem 2rem;
+  }
+  .tour-intro h3 {
+    font: 700 clamp(1.6rem, 2.5vw, 2.1rem)/1.1 var(--font-display);
+    letter-spacing: -0.025em;
+  }
+  .tour-intro p {
+    max-width: 30rem;
+    color: var(--color-mint);
+    line-height: 1.6;
+  }
+  .screen-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 2.5vw, 2.5rem);
+  }
+  .screen-row button:focus-visible {
+    outline-offset: -3px;
+    outline: 3px solid var(--color-lime);
+    border-radius: 10% / 5%;
+  }
+  .step {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid rgb(255 255 255 / 40%);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .step:hover { background: rgb(255 255 255 / 12%) }
+  .step:disabled { opacity: 0.35; cursor: default }
+  @media (width < 64rem) {
+    .tour-intro { flex-direction: column; align-items: start; gap: 0.65rem }
+    .screen-row {
+      --phone: min(73vw, 300px, 30svh);
+      margin-inline: -1.5rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      grid-template-columns: repeat(4, var(--phone));
+      padding-inline: calc((100% + 3rem - var(--phone)) / 2);
+    }
+  }
+  #screen-viewer {
+    width: min(390px, 94vw);
+    max-width: none;
+    max-height: none;
+  }
+  #screen-viewer.desktop { width: min(828px, 94vw) }
+  #screen-viewer::backdrop { background: rgb(3 26 20 / 92%) }
+  .scroll-hint { display: none }
+  @media (width < 881px) {
+    #screen-viewer.desktop .scroll-hint { display: block }
+    #screen-viewer.desktop #viewer-content { max-height: calc(100dvh - 8rem) }
+  }
+  #viewer-content { max-height: calc(100dvh - 5rem) }
+  #viewer-content :global([data-dashboard]) { width: 828px }
+  :global(html:has(#screen-viewer[open])) { overflow: hidden }
+</style>
+
 <script>
-  // Main App Tour role tabs with GSAP Flip sliding pill
-  const tabGroup = document.getElementById("gallery-tabs-group");
-  const ownerSubGroup = document.getElementById("owner-sub-group");
-  const tabBtns = document.querySelectorAll<HTMLButtonElement>(".gallery-tab-btn");
-  const panels = document.querySelectorAll<HTMLElement>(".gallery-panel");
-  tabBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = btn.getAttribute("data-gallery-tab");
-      tabBtns.forEach((b) => {
-        const active = b.getAttribute("data-gallery-tab") === target;
-        b.setAttribute("aria-selected", String(active));
-        b.classList.toggle("text-plum-deep", active);
-        b.classList.toggle("text-white/75", !active);
-        b.classList.toggle("hover:text-white", !active);
-      });
-      window.__perkliFlipIndicator?.(tabGroup, btn);
-      panels.forEach((p) => {
-        const match = p.getAttribute("data-gallery-panel") === target;
-        p.classList.toggle("hidden", !match);
-        if (match) {
-          p.classList.remove("animate-panel-enter");
-          void p.offsetWidth;
-          p.classList.add("animate-panel-enter");
-        }
-      });
-      if (target === "owner" && ownerSubGroup) {
-        requestAnimationFrame(() => {
-          const activeSub = ownerSubGroup.querySelector<HTMLElement>('[data-flip-active="true"]');
-          if (activeSub) window.__perkliFlipIndicator?.(ownerSubGroup, activeSub);
-        });
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  const group = document.getElementById("gallery-tabs-group")!;
+  const tabs = Array.from(group.querySelectorAll<HTMLButtonElement>("[data-gallery-tab]"));
+  const panels = document.querySelectorAll<HTMLElement>("[data-gallery-panel]");
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => {
+      for (const btn of tabs) {
+        btn.setAttribute("aria-selected", String(btn === tab));
+        btn.tabIndex = btn === tab ? 0 : -1;
       }
+      for (const panel of panels) {
+        panel.hidden = panel.dataset.galleryPanel !== tab.dataset.galleryTab;
+        panel.classList.toggle("animate-panel-enter", !panel.hidden);
+      }
+      window.__sulitapFlipIndicator?.(group, tab);
+      ScrollTrigger.refresh();
+    });
+    tab.addEventListener("keydown", (event) => {
+      const delta = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+      if (!delta) return;
+      event.preventDefault();
+      const next = tabs[(index + delta + tabs.length) % tabs.length];
+      next.focus();
+      next.click();
     });
   });
 
-  // Owner Studio internal sub-tabs with GSAP Flip sliding underline
-  const ownerBtns = document.querySelectorAll<HTMLButtonElement>(".owner-sub-btn");
-  const ownerPanels = document.querySelectorAll<HTMLElement>(".owner-sub-panel");
-  ownerBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = btn.dataset.ownerSub;
-      ownerBtns.forEach((b) => {
-        const active = b.dataset.ownerSub === target;
-        b.setAttribute("data-flip-active", String(active));
-        b.classList.toggle("text-plum-deep", active);
-        b.classList.toggle("font-bold", active);
-        b.classList.toggle("text-zinc-500", !active);
-        b.classList.toggle("hover:text-plum-deep", !active);
-        b.classList.toggle("font-semibold", !active);
+  document.querySelectorAll<HTMLElement>("[data-screen-row]").forEach((row) => {
+    const panel = row.parentElement!;
+    const steps = panel.querySelectorAll<HTMLButtonElement>("[data-step]");
+    const progress = panel.querySelector<HTMLElement>("[data-progress]")!;
+    const cards = Array.from(row.querySelectorAll("button"));
+    const stride = () => cards[1].offsetLeft - cards[0].offsetLeft;
+    const current = () => Math.round(row.scrollLeft / stride());
+    const update = () => {
+      if (!row.clientWidth) return;
+      const index = current();
+      progress.textContent = `${index + 1} / ${cards.length}`;
+      steps[0].disabled = index === 0;
+      steps[1].disabled = index === cards.length - 1;
+    };
+    steps.forEach((step) => step.addEventListener("click", () => {
+      row.scrollTo({
+        left: (current() + Number(step.dataset.step)) * stride(),
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
       });
-      window.__perkliFlipIndicator?.(ownerSubGroup, btn);
-      ownerPanels.forEach((p) => {
-        const match = p.dataset.ownerPanel === target;
-        p.classList.toggle("hidden", !match);
-        if (match) {
-          p.classList.remove("animate-panel-enter");
-          void p.offsetWidth;
-          p.classList.add("animate-panel-enter");
-        }
-      });
-    });
+    }));
+    row.addEventListener("scroll", update, { passive: true });
+    new ResizeObserver(update).observe(row);
   });
 
-  // Owner Card Design live material preview
-  const ownerMatBtns = document.querySelectorAll<HTMLButtonElement>(".owner-mat-btn");
-  const ownerPreview = document.getElementById("owner-design-preview") as HTMLImageElement | null;
-  ownerMatBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const src = btn.dataset.ownerMat;
-      if (ownerPreview && src) {
-        ownerPreview.style.opacity = "0.25";
-        setTimeout(() => {
-          ownerPreview.src = src;
-          ownerPreview.style.opacity = "1";
-        }, 110);
-      }
-      ownerMatBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle("border-plum", active);
-        b.classList.toggle("scale-[1.03]", active);
-        b.classList.toggle("border-zinc-200", !active);
-      });
+  const ownerButtons = document.querySelectorAll<HTMLButtonElement>("[data-owner-sub]");
+  ownerButtons.forEach((button) => button.addEventListener("click", () => {
+    ownerButtons.forEach((btn) => btn.setAttribute("aria-pressed", String(btn === button)));
+    document.querySelectorAll<HTMLElement>("[data-owner-panel]").forEach((panel) => {
+      panel.hidden = panel.dataset.ownerPanel !== button.dataset.ownerSub;
+      if (!panel.hidden) document.getElementById("owner-info")!.textContent = panel.dataset.info!;
+    });
+    document.getElementById("material-picker")!.hidden = button.dataset.ownerSub !== "design";
+    ScrollTrigger.refresh();
+  }));
+
+  const materialButtons = document.querySelectorAll<HTMLButtonElement>("[data-owner-mat]");
+  const preview = document.querySelector<HTMLImageElement>("#owner-design-preview")!;
+  materialButtons.forEach((button) => button.addEventListener("click", () => {
+    const image = button.querySelector("img")!;
+    preview.src = image.src;
+    preview.alt = image.alt;
+    preview.hidden = button.dataset.ownerMat === "kapihan";
+    materialButtons.forEach((btn) => btn.setAttribute("aria-pressed", String(btn === button)));
+  }));
+
+  const viewer = document.querySelector<HTMLDialogElement>("#screen-viewer")!;
+  const content = document.getElementById("viewer-content")!;
+  document.querySelectorAll<HTMLButtonElement>("[data-enlarge]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const screen = button.firstElementChild!.cloneNode(true) as HTMLElement;
+      screen.querySelector("[id]")?.removeAttribute("id");
+      content.replaceChildren(screen);
+      viewer.classList.toggle("desktop", screen.hasAttribute("data-dashboard"));
+      document.getElementById("viewer-title")!.textContent = button.dataset.enlarge!;
+      viewer.showModal();
+      content.scrollTo(0, 0);
     });
   });
+  viewer.addEventListener("click", (event) => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener("close", () => content.replaceChildren());
 </script>

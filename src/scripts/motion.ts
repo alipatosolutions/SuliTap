@@ -14,28 +14,28 @@ const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
 ).matches;
 
-// Expose ColorHunt-palette confetti celebration & GSAP Flip pill helper to inline Astro scripts
+// Shared helpers for the interactive demos
 declare global {
   interface Window {
-    __perkliCelebrate?: (originEl?: HTMLElement | null) => void;
-    __perkliFlipIndicator?: (
+    __sulitapCelebrate?: (originEl?: HTMLElement | null) => void;
+    __sulitapFlipIndicator?: (
       groupEl: HTMLElement | null,
       targetBtn: HTMLElement | null
     ) => void;
-    __perkliMakeQR?: (text: string) => Promise<string>;
+    __sulitapMakeQR?: (text: string) => Promise<string>;
   }
 }
 
-window.__perkliMakeQR = async (text: string) => {
+window.__sulitapMakeQR = async (text: string) => {
   return QRCode.toDataURL(text, {
     errorCorrectionLevel: "M",
     margin: 1,
     width: 240,
-    color: { dark: "#111113", light: "#FFFFFF" },
+    color: { dark: "#111827", light: "#FFFFFF" },
   });
 };
 
-window.__perkliCelebrate = (originEl?: HTMLElement | null) => {
+window.__sulitapCelebrate = (originEl?: HTMLElement | null) => {
   if (prefersReducedMotion) return;
   let origin = { x: 0.5, y: 0.55 };
   if (originEl) {
@@ -45,7 +45,7 @@ window.__perkliCelebrate = (originEl?: HTMLElement | null) => {
       y: Math.min(0.9, Math.max(0.1, (rect.top + rect.height / 2) / window.innerHeight)),
     };
   }
-  const palette = ["#6A45F5", "#A996FA", "#BFEBDD", "#EDE8FF", "#1F7A5C"];
+  const palette = ["#059669", "#065F46", "#D9F99D", "#34D399", "#10B981"];
   confetti({
     particleCount: 46,
     spread: 68,
@@ -97,7 +97,7 @@ function positionIndicator(indicator: HTMLElement, btn: HTMLElement, animate: bo
   });
 }
 
-window.__perkliFlipIndicator = (groupEl, targetBtn) => {
+window.__sulitapFlipIndicator = (groupEl, targetBtn) => {
   if (!groupEl || !targetBtn) return;
   const indicator = groupEl.querySelector<HTMLElement>("[data-flip-indicator]");
   if (!indicator) return;
@@ -109,7 +109,7 @@ function initFlipGroups() {
     document.querySelectorAll<HTMLElement>("[data-flip-group]").forEach((group) => {
       const indicator = group.querySelector<HTMLElement>("[data-flip-indicator]");
       const activeBtn = group.querySelector<HTMLElement>(
-        '[aria-selected="true"], [data-flip-active="true"]'
+        '[aria-selected="true"], [data-flip-active="true"], [aria-current="location"]'
       );
       if (indicator && activeBtn) {
         positionIndicator(indicator, activeBtn, false);
@@ -169,6 +169,19 @@ function initNavbarScrollAndSpy() {
   const navLinks = Array.from(
     document.querySelectorAll<HTMLAnchorElement>("#nav-pill-group a[href^='#']")
   );
+  const sectionLinks = document.querySelectorAll<HTMLAnchorElement>(
+    "#nav-pill-group a, #mobile-menu a"
+  );
+
+  function setActiveLink(active?: HTMLAnchorElement) {
+    sectionLinks.forEach((link) => {
+      if (link.hash === active?.hash) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+    if (!navIndicator) return;
+    if (active) positionIndicator(navIndicator, active, !prefersReducedMotion);
+    else gsap.to(navIndicator, { opacity: 0, duration: prefersReducedMotion ? 0 : 0.25, overwrite: true });
+  }
 
   const updateScroll = () => {
     const scrollY = window.scrollY || document.documentElement.scrollTop;
@@ -182,12 +195,6 @@ function initNavbarScrollAndSpy() {
     if (nav) {
       nav.classList.toggle("nav-scrolled", scrollY > 18);
     }
-
-    // Hide spy indicator near very top hero
-    if (navIndicator && scrollY < 260) {
-      gsap.to(navIndicator, { opacity: 0, duration: 0.25, overwrite: "auto" });
-      navLinks.forEach((l) => l.classList.remove("text-plum-deep"));
-    }
   };
 
   window.addEventListener("scroll", updateScroll, { passive: true });
@@ -195,23 +202,17 @@ function initNavbarScrollAndSpy() {
 
   // Scroll-spy active section pill using GSAP ScrollTrigger + Flip
   if (navGroup && navIndicator && navLinks.length) {
-    navLinks.forEach((link) => {
+    navLinks.forEach((link, index) => {
       const id = link.getAttribute("href");
       if (!id) return;
       const section = document.querySelector<HTMLElement>(id);
       if (!section) return;
 
-      const activate = () => {
-        navLinks.forEach((l) => l.classList.toggle("text-plum-deep", l === link));
-        positionIndicator(navIndicator, link, !prefersReducedMotion);
-      };
-
       ScrollTrigger.create({
         trigger: section,
         start: "top 42%",
-        end: "bottom 42%",
-        onEnter: activate,
-        onEnterBack: activate,
+        onEnter: () => setActiveLink(link),
+        onLeaveBack: () => setActiveLink(navLinks[index - 1]),
       });
     });
   }
@@ -221,7 +222,7 @@ function initSplitTextHeadings() {
   if (prefersReducedMotion) return;
 
   const runSplits = () => {
-    // Hero headline kinetic word reveal (preserves .plum-text gradient & reverts cleanly after reveal)
+    // Hero headline kinetic word reveal
     const heroHeading = document.querySelector<HTMLElement>("[data-split-hero]");
     if (heroHeading) {
       const split = SplitText.create(heroHeading, {
@@ -229,15 +230,6 @@ function initSplitTextHeadings() {
         mask: "words",
       });
 
-      heroHeading.querySelectorAll<HTMLElement>("[data-gradient-word]").forEach((s) => {
-        s.classList.remove("plum-text");
-      });
-
-      split.words.forEach((w) => {
-        if (w.closest("[data-gradient-word]")) {
-          w.classList.add("plum-text");
-        }
-      });
       (split.masks || []).forEach((m) => {
         const maskEl = m as HTMLElement;
         maskEl.style.paddingBottom = "0.1em";
@@ -252,12 +244,7 @@ function initSplitTextHeadings() {
         stagger: 0.055,
         ease: silkEase,
         clearProps: "transform,opacity,filter",
-        onComplete: () => {
-          split.revert();
-          heroHeading.querySelectorAll<HTMLElement>("[data-gradient-word]").forEach((s) => {
-            s.classList.add("plum-text");
-          });
-        },
+        onComplete: () => split.revert(),
       });
     }
 

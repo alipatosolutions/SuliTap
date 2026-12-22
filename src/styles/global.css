@@ -5,23 +5,19 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Perkli logo palette: violet 6A45F5, lavender A996FA, mint BFEBDD, mist EDE8FF */
-  --color-canvas: #FAF9FF;
-  --color-cream: #EDE8FF;
-  --color-cream-soft: #F5F2FF;
-  --color-sage: #BFEBDD;
-  --color-sage-soft: #EEF9F5;
-  --color-lavender: #A996FA;
-  --color-lavender-soft: #F1EDFF;
-  --color-plum: #6A45F5;
-  --color-plum-dark: #4F2FD0;
-  --color-plum-deep: #1C1240;
-  --color-ink: #1B1433;
-  --color-ink-muted: #575170;
-  --color-ink-dim: #8A85A3;
-  --color-line: #E6E2F2;
-  --color-line-sage: #D3EEE4;
-  --color-mint: #1F7A5C;
+  /* SuliTap */
+  --color-canvas: #FFFFFF;
+  --color-emerald: #059669;
+  --color-emerald-dark: #047857;
+  --color-forest: #065F46;
+  --color-forest-deep: #043F2E;
+  --color-lime: #D9F99D;
+  --color-mint: #F0FDF4;
+  --color-ink: #111827;
+  --color-ink-muted: #4B5563;
+  --color-ink-dim: #606B76;
+  --color-line: #E2ECE7;
+  --color-line-mint: #CCEAD9;
 
   --animate-fade-up: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
   --animate-float-gentle: floatGentle 7s ease-in-out infinite;
@@ -115,10 +111,10 @@ html.lenis body {
 
 @keyframes rewardPulse {
   0%, 100% {
-    box-shadow: 0 6px 16px -2px rgba(245, 184, 65, 0.55), 0 0 0 1px rgba(255, 232, 165, 0.8), inset 0 2px 2px rgba(255, 255, 255, 0.85);
+    box-shadow: 0 6px 16px -2px rgba(5, 150, 105, 0.55), 0 0 0 1px rgba(217, 249, 157, 0.8), inset 0 2px 2px rgba(255, 255, 255, 0.85);
   }
   50% {
-    box-shadow: 0 8px 24px 0px rgba(245, 184, 65, 0.85), 0 0 0 2.5px rgba(255, 238, 182, 0.95), inset 0 2px 3px rgba(255, 255, 255, 0.95);
+    box-shadow: 0 8px 24px 0px rgba(5, 150, 105, 0.85), 0 0 0 2.5px rgba(217, 249, 157, 0.95), inset 0 2px 3px rgba(255, 255, 255, 0.95);
   }
 }
 
@@ -244,9 +240,9 @@ html.lenis body {
 }
 
 #site-nav.nav-scrolled {
-  background: rgba(250, 249, 255, 0.94);
-  box-shadow: 0 12px 32px -18px rgba(28, 18, 64, 0.16);
-  border-color: rgba(106, 69, 245, 0.16);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 12px 32px -18px rgba(6, 95, 70, 0.16);
+  border-color: rgba(5, 150, 105, 0.18);
 }
 
 /* Tactile Glossy Sheen on Primary CTA Buttons */
@@ -317,8 +313,8 @@ html.lenis body {
   transition: opacity 0.35s ease;
   background: radial-gradient(
     340px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(106, 69, 245, 0.09),
-    rgba(191, 235, 221, 0.08) 45%,
+    rgba(5, 150, 105, 0.09),
+    rgba(217, 249, 157, 0.16) 45%,
     transparent 72%
   );
 }
@@ -342,8 +338,8 @@ html.lenis body {
   transition: opacity 0.35s ease;
   background: radial-gradient(
     360px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(237, 232, 255, 0.16),
-    rgba(191, 235, 221, 0.08) 45%,
+    rgba(217, 249, 157, 0.2),
+    rgba(5, 150, 105, 0.12) 45%,
     transparent 70%
   );
 }
@@ -393,8 +389,8 @@ html.lenis body {
 
 .faq-item.is-open .faq-chevron {
   transform: rotate(180deg);
-  background-color: #6A45F5;
-  border-color: #6A45F5;
+  background-color: var(--color-emerald);
+  border-color: var(--color-emerald);
   color: #ffffff;
 }
 
@@ -420,19 +416,19 @@ html.lenis body {
 
 /* Surfaces */
 .light-glass {
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(106, 69, 245, 0.14);
-  box-shadow: 0 20px 44px -14px rgba(28, 18, 64, 0.16);
+  border: 1px solid rgba(5, 150, 105, 0.16);
+  box-shadow: 0 20px 44px -14px rgba(6, 95, 70, 0.16);
 }
 
-.plum-band {
-  background: linear-gradient(155deg, #6A45F5 0%, #4B2BC9 55%, #2A1A73 100%);
+.forest-band {
+  background: linear-gradient(155deg, var(--color-forest), var(--color-forest-deep));
 }
 
-.plum-text {
-  background: linear-gradient(105deg, #6A45F5 0%, #8E6CFF 55%, #4F7CFF 100%);
+.brand-text {
+  background: linear-gradient(105deg, var(--color-emerald), var(--color-forest));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -472,40 +468,40 @@ html.lenis body {
 }
 
 /* Range slider */
-input[type="range"].perkli-slider {
+input[type="range"].sulitap-slider {
   -webkit-appearance: none;
   appearance: none;
   height: 7px;
   border-radius: 9999px;
-  background: #E7DFD3;
+  background: var(--color-line-mint);
   outline: none;
 }
 
-input[type="range"].perkli-slider::-webkit-slider-thumb {
+input[type="range"].sulitap-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: 22px;
   height: 22px;
   border-radius: 9999px;
-  background: #6A45F5;
-  border: 4px solid #FAF9FF;
-  box-shadow: 0 0 0 2px #6A45F5;
+  background: var(--color-emerald);
+  border: 4px solid #FFFFFF;
+  box-shadow: 0 0 0 2px var(--color-emerald);
   cursor: pointer;
   transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
 }
 
-input[type="range"].perkli-slider::-webkit-slider-thumb:hover {
+input[type="range"].sulitap-slider::-webkit-slider-thumb:hover {
   transform: scale(1.14);
-  box-shadow: 0 0 0 4px rgba(106, 69, 245, 0.22), 0 0 0 2px #6A45F5;
+  box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.22), 0 0 0 2px var(--color-emerald);
 }
 
-input[type="range"].perkli-slider::-moz-range-thumb {
+input[type="range"].sulitap-slider::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border-radius: 9999px;
-  background: #6A45F5;
-  border: 4px solid #FAF9FF;
-  box-shadow: 0 0 0 2px #6A45F5;
+  background: var(--color-emerald);
+  border: 4px solid #FFFFFF;
+  box-shadow: 0 0 0 2px var(--color-emerald);
   cursor: pointer;
 }
 
