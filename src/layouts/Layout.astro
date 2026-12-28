@@ -18,6 +18,9 @@ const {
   description = "Digital stamp cards for Philippine cafés, salons, gyms, car washes, water refilling stations and more. Every shop gets its own card design, set up by our team. From ₱399 a month.",
   demoHref = "#demo",
 } = Astro.props;
+
+const canonicalPath = Astro.url.pathname.replace(/\/?$/, "/");
+const canonicalUrl = Astro.site ? new URL(canonicalPath, Astro.site).href : undefined;
 ---
 
 <!doctype html>
@@ -28,8 +31,11 @@ const {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    <link rel="sitemap" href="/sitemap.xml" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#065F46" />
 

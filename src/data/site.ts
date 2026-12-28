@@ -19,5 +19,6 @@ const waiting = [
   { slug: "privacy", label: "Privacy", ready: false },
   { slug: "shop-data", label: "Shop data agreement", ready: false },
 ];
+export const readyPages = waiting.filter((p) => p.ready);
 export const draftPages = waiting.filter((p) => import.meta.env.DEV || p.ready);
 export const storiesOn = draftPages.some((p) => p.slug === "stories");
