@@ -9,7 +9,7 @@ import Stamp from "./Stamp.astro";
       <div class="controls">
         <div id="calc-plan" class="seg" data-flip-group role="group" aria-label="Plan">
           <span data-flip-indicator></span>
-          <button type="button" data-plan="299" data-flip-active="true" aria-pressed="true">Starter ₱299</button>
+          <button type="button" data-plan="399" data-flip-active="true" aria-pressed="true">Starter ₱399</button>
           <button type="button" data-plan="799" data-flip-active="false" aria-pressed="false">Growth ₱799</button>
         </div>
         <label for="profit">What you earn from one visit, after costs <output data-profit>₱70</output></label>
@@ -17,8 +17,8 @@ import Stamp from "./Stamp.astro";
       </div>
     </div>
     <div class="answer">
-      <p aria-live="polite"><strong data-visits>5</strong><span>extra <span data-word>visits</span> a month <span data-verb>cover</span> <span data-name>Starter</span>.</span></p>
-      <div class="dots" data-dots aria-hidden="true">{Array.from({ length: 40 }, (_, i) => <Stamp kind="sulitap" on={i < 5} />)}</div>
+      <p aria-live="polite"><strong data-visits>6</strong><span>extra <span data-word>visits</span> a month <span data-verb>cover</span> <span data-name>Starter</span>.</span></p>
+      <div class="dots" data-dots aria-hidden="true">{Array.from({ length: 40 }, (_, i) => <Stamp kind="sulitap" on={i < 6} />)}</div>
       <p class="fine">Plan price divided by what you earn per visit, rounded up. This is an example from your own number, not a promise of extra sales.</p>
     </div>
   </div>
@@ -63,7 +63,7 @@ import Stamp from "./Stamp.astro";
   const dots = [...root.querySelectorAll<HTMLElement>("[data-dots] .stamp")];
   const big = root.querySelector<HTMLElement>("[data-visits]")!;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let price = 299, last = 5;
+  let price = 399, last = 6;
   near(root.querySelector<HTMLElement>("[data-dots]")!, dots, 80);
   function update(roll = 14) {
     const profit = Number(slider.value), visits = Math.ceil(price / profit);

@@ -17,7 +17,7 @@ const rows: [string, string, string, string][] = [
   ["Menu or services page", "No", "Depends on the app", "Yes"],
   ["Pay with GCash or Maya", "Depends on the printer", "Depends on the app", "Yes"],
   ["Apple or Google Wallet card", "No", "Some have it", "Not yet"],
-  ["Free plan with no end date", "No", "Some have it", "No. 14 days free, then from ₱299 a month"],
+  ["Free plan with no end date", "No", "Some have it", "No. 14 days free, then from ₱399 a month"],
 ];
 ---
 
@@ -97,7 +97,7 @@ const rows: [string, string, string, string][] = [
     if (picked.shops === "more") return ["Let's talk first.", "Growth covers up to 3 branches. Book a call and tell us how your branches work.", true];
     if (picked.people === "few") return ["Paper is fine for now.", "With a small group you already know everyone. Come back when you start forgetting faces.", false];
     if (picked.design === "me") return ["A make-it-yourself app could work.", "If you enjoy designing, you may like that better. With SuliTap we design the card, and you make your own events and stamps.", true];
-    return picked.shops === "three" ? ["Yes. Growth fits you.", "₱799 a month for up to 3 branches, with a report for each. The first 14 days are free.", true] : ["Yes. Starter fits you.", "₱299 a month for one shop. We design the card and set it up with you. The first 14 days are free.", true];
+    return picked.shops === "three" ? ["Yes. Growth fits you.", "₱799 a month for up to 3 branches, with a report for each. The first 14 days are free.", true] : ["Yes. Starter fits you.", "₱399 a month for one shop. We design the card and set it up with you. The first 14 days are free.", true];
   };
   const render = () => {
     const n = Object.keys(picked).length, done = n === fields.length;

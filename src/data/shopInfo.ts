@@ -5,7 +5,7 @@ export const plans = [
     who: "One shop with regulars",
     monthly: "₱399",
     annual: "₱3,990",
-    note: "14-day free trial · Less than ₱10 a day",
+    note: "14-day free trial · Less than ₱14 a day",
     noteAnnual: "14-day free trial · 2 months free",
     features: [
       "Unlimited members*",
