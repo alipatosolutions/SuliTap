@@ -1,21 +1,21 @@
 ---
 import Icon from "./Icon.astro";
-import { eventUrl } from "../data/demo";
+import { eventUrl, embedUrl } from "../data/demo";
 
 interface Props { page?: boolean }
 const { page = false } = Astro.props;
 const Title = page ? "h1" : "h2";
-const slots = [{ id: "day", label: "Day", icon: "CalendarDays" }, { id: "time", label: "Time", icon: "Clock" }, { id: "you", label: "Your name", icon: "Check" }] as const;
+const slots = [{ id: "time", label: "Day and time", icon: "CalendarDays" }, { id: "you", label: "Your name", icon: "Check" }] as const;
 ---
 
-<section id="demo" class="book sec" data-event={eventUrl}>
+<section id="demo" class="book sec" data-embed={embedUrl}>
   <div class="wrap grid">
     <div class="copy">
       <Title class="h2" data-split={!page}>Book your <span class="keep">30-minute</span> demo.</Title>
       <p class="lead">Meet our team on a video call, from your phone or computer. We show you how a card would work for your shop and answer your questions.</p>
 
       <div class="pass" data-pass>
-        <p class="who"><b data-pass-name>Your SuliTap demo</b><span data-pass-note>Pick, press Next, done</span></p>
+        <p class="who"><b data-pass-name>Your SuliTap demo</b><span data-pass-note>Pick a time, add your name</span></p>
         <ol>
           {slots.map((s) => (
             <li data-slot={s.id}><span class="spot"><i><Icon name={s.icon} size={30} strokeWidth={2.2} /></i></span><b data-slot-text>{s.label}</b></li>
@@ -26,35 +26,12 @@ const slots = [{ id: "day", label: "Day", icon: "CalendarDays" }, { id: "time", 
     </div>
 
     <div class="panel" data-panel>
-      <div data-view="pick">
-      <h3 class="h3">Select a date and time</h3>
-      <div class="cal">
-        <div class="month">
-          <div class="nav">
-            <button type="button" data-step="-1" aria-label="Previous month"><Icon name="ChevronLeft" size={24} strokeWidth={2.4} /></button>
-            <b data-month aria-live="polite"></b>
-            <button type="button" data-step="1" aria-label="Next month"><Icon name="ChevronRight" size={24} strokeWidth={2.4} /></button>
-          </div>
-          <div class="week" aria-hidden="true">{["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => <span>{d}</span>)}</div>
-          <div class="days" role="group" aria-label="Day" data-days></div>
-          <p class="zone"><Icon name="Globe" size={19} /> <span>Philippine time <b data-now></b></span></p>
-        </div>
-        <div class="side">
-          <p class="on" data-on aria-live="polite"></p>
-          <div class="times" role="group" aria-label="Time" data-times data-lenis-prevent tabindex="-1"></div>
-        </div>
+      <div class="top">
+        <h3 class="h3">Select a date and time</h3>
+        <button type="button" class="btn btn-sm btn-line" data-again hidden>Book another time</button>
       </div>
-      <noscript><p class="nojs"><a class="btn" href={eventUrl}>Choose a time on Calendly</a></p></noscript>
-      <p class="hint">Press Next, then add your name and email.</p>
-      </div>
-      <div data-view="form" class="waits" inert>
-        <div class="chosen">
-          <h3 class="h3" tabindex="-1" data-chosen></h3>
-          <button type="button" class="btn btn-sm btn-line" data-back><Icon name="ArrowLeft" size={17} /> <span data-back-text>Change time</span></button>
-        </div>
-        <div class="frame" data-frame><p>Opening the form. This can take a few seconds.</p></div>
-        <p class="hint">Bookings run on Calendly. <a data-direct target="_blank" rel="noopener">Form not showing? Open it here</a></p>
-      </div>
+      <div class="frame" data-frame><p>Opening the calendar. This can take a few seconds.</p></div>
+      <p class="hint">Bookings run on Calendly. <a href={eventUrl} target="_blank" rel="noopener">Calendar not showing? Open it here</a></p>
     </div>
   </div>
 </section>
@@ -70,7 +47,7 @@ const slots = [{ id: "day", label: "Day", icon: "CalendarDays" }, { id: "time", 
   .who { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; padding: 24px 26px 0; }
   .who b { font: 700 1.5rem/1.1 var(--font-display); letter-spacing: -.03em; overflow-wrap: anywhere; }
   .who span { color: #CCEAD9; }
-  ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 20px 26px 24px; }
+  ol { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding: 20px 26px 24px; }
   li { display: grid; justify-items: center; gap: 9px; text-align: center; line-height: 1.2; }
   .spot { display: grid; width: 100%; max-width: 104px; aspect-ratio: 1; border-radius: 26%; box-shadow: inset 0 0 0 2px #ffffff52; }
   .spot i { display: grid; place-items: center; border-radius: inherit; color: #ffffff80; }
@@ -79,51 +56,12 @@ const slots = [{ id: "day", label: "Day", icon: "CalendarDays" }, { id: "time", 
   .free b { font: 700 1.7rem/1.15 var(--font-display); letter-spacing: -.035em; color: var(--color-lime); }
 
   .panel { position: relative; container-type: inline-size; padding: clamp(20px, 2.4vw, 38px); border-radius: 28px; background: #fff; box-shadow: 0 0 0 1px var(--color-line), 0 40px 60px -50px #043f2e80; }
-  .cal { display: grid; gap: 30px; margin-top: 20px; }
-  .nav { display: flex; align-items: center; justify-content: space-between; }
-  .nav b { font: 700 1.32rem/1.1 var(--font-display); letter-spacing: -.025em; }
-  .nav button { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; background: var(--color-paper); color: var(--color-emerald-dark); transition: background-color .2s, transform .35s var(--ease); }
-  .nav button:hover:enabled { background: var(--color-line-mint); }
-  .nav button:active:enabled { transform: scale(.9); }
-  .nav button:disabled { opacity: .35; cursor: default; }
-  .week, .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
-  .week { margin: 14px 0 6px; text-align: center; font-size: .88rem; font-weight: 600; color: var(--color-ink-dim); }
-  .days > :global(*) { position: relative; display: grid; place-items: center; height: 48px; border-radius: 26%/30%; font-weight: 500; color: #7C8B84; }
-  .days :global(button) { background: var(--color-line-mint); color: var(--color-emerald-dark); font-weight: 700; font-size: 1.06rem; transition: transform .35s var(--ease), background-color .2s, color .2s; }
-  .days :global(button:hover) { background: #A9DCC2; transform: translateY(-2px); }
-  .days :global([aria-pressed="true"]), .days :global([aria-pressed="true"]:hover) { background: var(--color-emerald-dark); color: #fff; transform: rotate(-5deg); }
-  .days :global([data-today])::after { content: ""; position: absolute; bottom: 5px; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
-  .zone { display: flex; align-items: center; gap: 9px; margin-top: 18px; color: var(--color-ink-muted); }
-  .zone b { font-weight: 600; }
-  .on { font: 700 1.32rem/1.1 var(--font-display); letter-spacing: -.025em; }
-  .times { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px; outline: 0; }
-  .times :global([data-time]) { height: 54px; border-radius: 15px; box-shadow: inset 0 0 0 1.5px var(--color-emerald); color: var(--color-emerald-dark); font-weight: 700; font-size: 1.05rem; transition: background-color .2s, color .2s; }
-  .times :global([data-time]:hover) { background: var(--color-line-mint); box-shadow: inset 0 0 0 2.5px var(--color-emerald); }
-  /* The chosen time splits in two: the time, and Next. */
-  .times :global(.pick) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; grid-column: 1 / -1; }
-  /* A time left alone on its row fills it. */
-  .times :global([data-time]:nth-child(odd):has(+ .pick)) { grid-column: 1 / -1; }
-  .times :global(.pick > *) { display: flex; align-items: center; justify-content: center; gap: 7px; height: 54px; border-radius: 15px; font-weight: 700; font-size: 1.05rem; }
-  .times :global(.pick span) { background: var(--color-line-mint); color: var(--color-forest-deep); }
-  .times :global(.pick a) { background: var(--color-emerald-dark); color: #fff; transition: background-color .2s; }
-  .times :global(.pick a:hover) { background: var(--color-forest-deep); }
   .hint { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--color-line); color: var(--color-ink-muted); }
-  .nojs { margin-top: 18px; }
-  /* The form loads here unseen. Fully hidden frames are slowed down by the browser. */
-  .waits { position: absolute; inset: 0; z-index: -1; padding: inherit; overflow: hidden; opacity: 0; pointer-events: none; }
-  .chosen { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
-  .chosen h3 { outline: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
   .frame { position: relative; min-height: 560px; margin: 16px -10px 0; }
   .frame p { position: absolute; inset: 0 0 auto; padding-top: 110px; text-align: center; color: var(--color-ink-dim); }
   .frame :global(iframe) { position: relative; display: block; width: 100%; height: 700px; border: 0; border-radius: 18px; }
   .hint a { display: inline-block; padding-block: 10px; font-weight: 600; color: var(--color-emerald); text-decoration: underline; text-underline-offset: 3px; }
-  @container (width >= 540px) {
-    .cal { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(24px, 5cqw, 44px); }
-    .side { position: relative; }
-    .on { display: flex; align-items: center; min-height: 48px; }
-    .times { position: absolute; inset: 62px -8px 0 0; grid-template-columns: minmax(0, 1fr); align-content: start; margin: 0; padding: 0 8px 4px 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #A9DCC2 transparent; }
-  }
-
   @media (width < 900px) {
     .grid { grid-template-columns: minmax(0, 1fr); }
     .pass { max-width: none; }
@@ -134,170 +72,78 @@ const slots = [{ id: "day", label: "Day", icon: "CalendarDays" }, { id: "time", 
     .spot :global(svg) { width: 24px; }
     .panel { margin-inline: -8px; border-radius: 24px; }
   }
-  /* One line, even for the longest day and month. */
-  .side .on { white-space: nowrap; font-size: clamp(.9rem, 2.35cqi, 1.15rem); letter-spacing: -.025em; }
 </style>
 
 <script>
-  import { hours, every, daysOff, notice, daysAhead } from "../data/demo";
-  import { land, hop, still } from "../scripts/touch";
+  import { land, still } from "../scripts/touch";
 
   const root = document.querySelector<HTMLElement>("#demo")!;
   const $ = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
-  const days = $("[data-days]"), times = $("[data-times]"), steps = [...root.querySelectorAll<HTMLButtonElement>("[data-step]")];
-  const DAY = 864e5, two = (n: number) => String(n).padStart(2, "0");
-  // Dates are handled as Philippine dates, wherever the visitor is.
-  const now = Date.now() + 8 * 36e5, today = Math.floor(now / DAY) * DAY, last = today + daysAhead * DAY;
-  const key = (t: number) => new Date(t).toISOString().slice(0, 10);
-  const say = (t: number, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-US", { timeZone: "UTC", ...o }).format(t);
-  const clock = (m: number) => `${Math.floor(m / 60) % 12 || 12}:${two(m % 60)} ${m < 720 ? "AM" : "PM"}`;
-  const first = (t: number, by = 0) => { const d = new Date(t); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + by, 1); };
-  const slotsOn = (t: number) => {
-    const open = hours[new Date(t).getUTCDay()], out: number[] = [];
-    if (open && t >= today && t <= last && !daysOff.includes(key(t))) for (let m = open[0]; m <= open[1]; m += every) if (t + m * 6e4 >= now + notice * 6e4) out.push(m);
-    return out;
-  };
-  const frame = $("[data-frame]"), panel = $("[data-panel]");
-  let day = 0, month = 0, booked = false, form: HTMLIFrameElement | null = null;
+  const frame = $("[data-frame]"), panel = $("[data-panel]"), heading = $(".top h3"), note = $("[data-pass-note]"), again = $("[data-again]");
+  const start = { heading: heading.textContent, note: note.textContent };
+  let form: HTMLIFrameElement | null = null;
 
-  const stamp = (id: string, text: string | null, label: string) => {
+  const stamp = (id: string, on: boolean) => {
     const li = $(`[data-slot=${id}]`);
-    li.classList.toggle("is-in", text !== null);
-    li.querySelector("[data-slot-text]")!.textContent = text ?? label;
-    if (text !== null) land(li.querySelector(".spot i"), 1.8);
+    if (li.classList.contains("is-in") === on) return;
+    li.classList.toggle("is-in", on);
+    if (on) land(li.querySelector(".spot i"), 1.8);
   };
-  const timeButton = (m: number) => {
-    const b = document.createElement("button");
-    b.type = "button"; b.dataset.time = String(m); b.textContent = clock(m);
-    return b;
+  const load = () => {
+    form?.remove();
+    const url = new URL(root.dataset.embed!);
+    url.searchParams.set("embed_domain", location.hostname);
+    form = document.createElement("iframe");
+    form.title = "Choose a day and time, then add your name and email";
+    form.src = url.href;
+    frame.append(form);
   };
-  const pickDay = (t: number, byUser = true) => {
-    day = t;
-    days.querySelectorAll<HTMLElement>("[data-day]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.day) === t)));
-    $("[data-on]").textContent = say(t, { weekday: "long", month: "long", day: "numeric" });
-    times.replaceChildren(...slotsOn(t).map(timeButton));
-    times.scrollTop = 0;
-    stamp("time", null, "Time");
-    if (!byUser) return;
-    stamp("day", say(t, { weekday: "short", month: "short", day: "numeric" }), "Day");
-    hop([...times.children].slice(0, 8), 22, 6);
-  };
-  const pickTime = (b: HTMLElement) => {
-    const m = Number(b.dataset.time), old = times.querySelector<HTMLElement>(".pick");
-    if (old) old.replaceWith(timeButton(Number(old.dataset.at)));
-    const url = new URL(`${root.dataset.event}/${key(day)}T${two(Math.floor(m / 60))}:${two(m % 60)}:00+08:00`);
-    url.searchParams.set("month", key(day).slice(0, 7));
-    url.searchParams.set("date", key(day));
-    url.searchParams.set("timezone", "Asia/Manila");
-    url.searchParams.set("primary_color", "047857");
-    const pick = document.createElement("div"), at = document.createElement("span"), next = document.createElement("a");
-    pick.className = "pick"; pick.dataset.at = String(m); at.textContent = clock(m); next.href = url.href; next.textContent = "Next";
-    next.setAttribute("aria-label", `Next: book ${say(day, { weekday: "long", month: "long", day: "numeric" })} at ${clock(m)}`);
-    pick.append(at, next);
-    b.replaceWith(pick);
-    next.focus({ preventScroll: true });
-    load(url.href);
-    land(next, 1.12);
-    stamp("day", say(day, { weekday: "short", month: "short", day: "numeric" }), "Day");
-    stamp("time", clock(m), "Time");
-  };
-  const show = (view: string) => {
-    root.querySelectorAll<HTMLElement>("[data-view]").forEach((v) => {
-      const on = v.dataset.view === view;
-      if (v.dataset.view === "form") { v.classList.toggle("waits", !on); v.inert = !on; } else v.hidden = !on;
-    });
+  // Each Calendly step has its own height, so the top of the panel is brought back into view.
+  const toTop = () => {
     const top = panel.getBoundingClientRect().top;
     if (top >= 76 && top < innerHeight * 0.5) return;
     const y = scrollY + top - 92;
     window.__sulitapScrollTo ? window.__sulitapScrollTo(y) : scrollTo({ top: y, behavior: still ? "auto" : "smooth" });
   };
-  // Calendly's form takes a while to load, so it starts as soon as a time is chosen and waits out of sight.
-  const load = (href: string) => {
-    const url = new URL(href);
-    $<HTMLAnchorElement>("[data-direct]").href = url.href;
-    url.searchParams.set("embed_type", "Inline");
-    url.searchParams.set("embed_domain", location.hostname);
-    url.searchParams.set("hide_event_type_details", "1");
-    if (form?.src === url.href) return;
-    form?.remove();
-    form = document.createElement("iframe");
-    form.title = "Your name and email";
-    form.src = url.href;
-    frame.append(form);
-  };
-  // The first touch of the calendar already fetches Calendly's files.
-  ["pointerenter", "pointerdown", "focusin"].forEach((n) => panel.addEventListener(n, () => { if (!form && !booked) load(root.dataset.event!); }));
-  // Next puts the form where the calendar was.
-  const openForm = (next: HTMLAnchorElement) => {
-    $("[data-chosen]").textContent = `${say(day, { weekday: "long", month: "long", day: "numeric" })}, ${clock(Number(next.parentElement!.dataset.at)).replace(" ", "\u00a0")}`;
-    load(next.href);
-    show("form");
-    $("[data-chosen]").focus({ preventScroll: true });
-  };
-  const closeForm = () => {
-    form?.remove(); form = null;
-    if (booked) {
-      booked = false;
-      stamp("you", null, "Your name"); $("[data-pass-note]").textContent = "Pick, press Next, done"; $("[data-back-text]").textContent = "Change time";
-      pickDay(day);
-    }
-    show("pick");
-    const next = times.querySelector<HTMLAnchorElement>(".pick a");
-    if (next) load(next.href);
-    (next ?? days.querySelector<HTMLElement>('[aria-pressed="true"]'))?.focus({ preventScroll: true });
-  };
-  const drawMonth = (by = 0) => {
-    month = first(month, by);
-    const count = new Date(first(month, 1) - DAY).getUTCDate();
-    $("[data-month]").textContent = say(month, { month: "long", year: "numeric" });
-    steps.forEach((s) => { const d = Number(s.dataset.step); s.disabled = d < 0 ? month <= first(today) : first(month, 1) > last; });
-    const blanks = Array.from({ length: new Date(month).getUTCDay() }, () => document.createElement("i"));
-    const cells = Array.from({ length: count }, (_, i) => {
-      const t = month + i * DAY, open = slotsOn(t).length > 0, el = document.createElement(open ? "button" : "span");
-      el.textContent = String(i + 1);
-      if (t === today) el.dataset.today = "";
-      if (open) { (el as HTMLButtonElement).type = "button"; el.dataset.day = String(t); el.setAttribute("aria-label", say(t, { weekday: "long", month: "long", day: "numeric" })); el.setAttribute("aria-pressed", String(t === day)); }
-      return el;
-    });
-    // Always six rows, so nothing below moves when the month changes.
-    const rest = Array.from({ length: 42 - blanks.length - count }, () => document.createElement("i"));
-    days.replaceChildren(...blanks, ...cells, ...rest);
-    if (by) hop(days.querySelectorAll("[data-day]"), 9, 5);
-  };
 
-  days.addEventListener("click", (e) => { const b = (e.target as Element).closest<HTMLElement>("[data-day]"); if (b) pickDay(Number(b.dataset.day)); });
-  times.addEventListener("click", (e) => { const b = (e.target as Element).closest<HTMLElement>("[data-time]"); if (b) return pickTime(b);
-    // Ctrl, Shift or Cmd still open it in a new tab.
-    const next = (e.target as Element).closest<HTMLAnchorElement>(".pick a");
-    if (next && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); openForm(next); }
-  });
-  $("[data-back]").addEventListener("click", closeForm);
-  // Calendly tells the page how tall its form is, and when the booking went through.
+  // Calendly says which step the visitor is on and how tall it is, but not the day or time chosen.
   addEventListener("message", (e) => {
     if (!form || e.source !== form.contentWindow || e.origin !== "https://calendly.com") return;
-    if (e.data?.event === "calendly.page_height") {
-      const h = parseInt(e.data.payload?.height);
-      if (h > 200) form.style.height = `${Math.min(1600, Math.max(520, h))}px`;
-    }
-    // The form's own back arrow leads to our calendar too.
-    if (e.data?.event === "calendly.event_type_viewed" && !booked && !$("[data-view=form]").inert) closeForm();
-    if (e.data?.event === "calendly.event_scheduled" && !$("[data-view=form]").inert) {
-      booked = true;
-      stamp("you", "Booked", "Your name");
-      $("[data-pass-note]").textContent = "You're booked"; $("[data-back-text]").textContent = "Book another time";
-      window.__sulitapCelebrate?.(panel, true);
+    switch (e.data?.event) {
+      case "calendly.page_height": {
+        const h = parseInt(e.data.payload?.height);
+        if (h > 200) form.style.height = `${Math.min(2600, Math.max(520, h))}px`;
+        break;
+      }
+      case "calendly.event_type_viewed":
+        stamp("time", false);
+        heading.textContent = start.heading;
+        break;
+      case "calendly.date_and_time_selected":
+        stamp("time", true);
+        heading.textContent = "Add your name and email";
+        toTop();
+        break;
+      case "calendly.event_scheduled":
+        stamp("time", true); stamp("you", true);
+        heading.textContent = note.textContent = "You're booked";
+        again.hidden = false;
+        toTop();
+        window.__sulitapCelebrate?.(panel, true);
     }
   });
-  steps.forEach((s) => s.addEventListener("click", () => drawMonth(Number(s.dataset.step))));
-  new IntersectionObserver(([e]) => root.classList.toggle("is-near", e.isIntersecting)).observe(panel);
+  again.addEventListener("click", () => {
+    stamp("time", false); stamp("you", false);
+    heading.textContent = start.heading; note.textContent = start.note;
+    again.hidden = true;
+    load();
+    form!.focus({ preventScroll: true });
+  });
 
-  // Opens on the first free day, with its times showing.
-  let start = today;
-  while (start < last && !slotsOn(start).length) start += DAY;
-  month = first(start);
-  drawMonth();
-  pickDay(start, false);
-  $("[data-now]").textContent = `(${clock(Math.floor((now % DAY) / 6e4))})`;
+  // Calendly is slow to open, so it starts loading shortly before the visitor gets here.
+  const early = new IntersectionObserver(([e]) => { if (e.isIntersecting) { early.disconnect(); load(); } }, { rootMargin: "1200px 0px" });
+  early.observe(panel);
+  new IntersectionObserver(([e]) => root.classList.toggle("is-near", e.isIntersecting)).observe(panel);
 
   // The name typed on the sample card above goes on the pass too. It is not sent anywhere.
   const shop = document.querySelector<HTMLInputElement>("#shop-name"), title = $("[data-pass-name]");
