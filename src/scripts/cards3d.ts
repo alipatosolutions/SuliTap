@@ -9,7 +9,7 @@ const REST = { x: 0.13, y: -0.32, z: 0.035 };
 
 const FINISH: Record<string, THREE.MeshPhysicalMaterialParameters> = {
   kapihan: { roughness: 0.28, bumpScale: 2.4 },
-  perlas: { roughness: 0.16, bumpScale: 1.6 },
+  rosal: { roughness: 0.34, clearcoat: 0.6, bumpScale: 1.6 },
   gupit: { roughness: 0.58, clearcoat: 0.35, bumpScale: 1.2 },
   panaderia: { roughness: 0.42, metalness: 0.25, clearcoat: 0.5, bumpScale: 2 },
   linis: { roughness: 0.12, bumpScale: 1.4 },

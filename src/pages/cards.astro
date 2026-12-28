@@ -4,21 +4,21 @@ import PageTop from "../components/PageTop.astro";
 import Icon from "../components/Icon.astro";
 import { cards, seasons } from "../data/cards";
 import { shopPages } from "../data/site";
-const kinds: Record<string, string> = { kapihan: "food", perlas: "food", panaderia: "food", gupit: "service", linis: "service", ganda: "service" };
-const order = ["kapihan", "perlas", "gupit", "ganda", "panaderia", "linis"];
+const kinds: Record<string, string> = { kapihan: "food", rosal: "service", panaderia: "food", gupit: "service", linis: "service", ganda: "service" };
+const order = ["kapihan", "rosal", "gupit", "ganda", "panaderia", "linis"];
 const wall = [
   ...order.map((id) => { const c = cards.find((x) => x.id === id)!; return { id, kind: kinds[id], name: c.name, about: `${c.type}, ${c.material.toLowerCase()}`, art: `card-${id}`, back: `back-${id}`, ink: "", stamps: c.goal, reward: c.reward, href: `/for/${shopPages.find((p) => p.id === id)!.slug}/` }; }),
   ...seasons.slice(1).map((s) => ({ id: s.id, kind: "season", name: s.name, about: `Kapihan Nene, ${s.when}`, art: s.art, back: "", ink: s.ink, stamps: s.stamps, reward: s.reward, href: "/calendar/" })),
 ];
 ---
 
-<Page title="Card gallery" description="Digital stamp cards designed for cafés, milk tea shops, barbershops, bakeries, laundry shops and nail studios. Yours is designed around your own shop.">
+<Page title="Card gallery" description="Digital stamp cards designed for cafés, flower shops, barbershops, bakeries, laundry shops and nail studios. Yours is designed around your own shop.">
   <PageTop slim title="Find a card that feels like your shop." text="Every SuliTap card is designed for one business. Yours starts with your own logo, colors and story." />
 
   <section class="wall">
     <div class="wrap">
       <div class="picks" role="group" aria-label="Kind of card">
-        {[["all", "All cards"], ["food", "Food and drinks"], ["service", "Services"], ["season", "Seasonal"]].map(([k, l], i) => <button type="button" data-kind={k} aria-pressed={i === 0 ? "true" : "false"}>{l}</button>)}
+        {[["all", "All cards"], ["food", "Food and drinks"], ["service", "Shops and services"], ["season", "Seasonal"]].map(([k, l], i) => <button type="button" data-kind={k} aria-pressed={i === 0 ? "true" : "false"}>{l}</button>)}
       </div>
       <p class="sr-only" aria-live="polite" data-count></p>
       <div class="grid" data-grid>

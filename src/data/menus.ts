@@ -11,14 +11,14 @@ export const menus: List[] = [
     { name: "Pastries", items: [
       { name: "Ensaymada", note: "Butter, sugar and cheese", price: "₱65", photo: "ensaymada" },
       { name: "Pan de coco", note: "Sweet coconut filling", price: "₱30", draft: true } ] } ] },
-  { shop: "perlas", word: "Menu", sections: [
-    { name: "Milk tea", items: [
-      { name: "Classic pearl", note: "Black tea, brown sugar pearls", price: "₱95" },
-      { name: "Wintermelon", note: "Caramel notes, light ice", price: "₱100" },
-      { name: "Ube cheese", note: "Purple yam, salty cream", price: "₱125" } ] },
-    { name: "Fruit tea", items: [
-      { name: "Calamansi green", note: "Jasmine tea, fresh calamansi", price: "₱90" },
-      { name: "Mango pomelo", note: "Mango, pomelo, sago", price: "₱120", draft: true } ] } ] },
+  { shop: "rosal", word: "Menu", sections: [
+    { name: "Bouquets", items: [
+      { name: "Red roses", note: "One dozen, hand-tied", price: "₱950" },
+      { name: "Sunflowers", note: "Three stems, kraft wrap", price: "₱450" },
+      { name: "Mixed blooms", note: "Seasonal, florist's choice", price: "₱650" } ] },
+    { name: "Single stems", items: [
+      { name: "Rose", note: "Wrapped, with ribbon", price: "₱80" },
+      { name: "Carnation", note: "Pink, red or white", price: "₱45", draft: true } ] } ] },
   { shop: "gupit", word: "Services", sections: [
     { name: "Hair", items: [
       { name: "Haircut", note: "30 minutes", price: "₱180" },

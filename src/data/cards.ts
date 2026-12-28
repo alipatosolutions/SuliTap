@@ -2,8 +2,8 @@
 export const cards = [
   { id: "kapihan", name: "Kapihan Nene", type: "Café", material: "Capiz shell", goal: 10, have: 7, unit: "visit", reward: "Free brewed coffee",
     bg: "#2B180F", ink: "#F8E7CF", back: ["#5A3B28", "#1F0F08"], edge: "#3A2114" },
-  { id: "perlas", name: "Perlas Milk Tea", type: "Milk tea", material: "Glossy pearls", goal: 8, have: 5, unit: "drink", reward: "Free regular milk tea",
-    bg: "#FFC2CF", ink: "#4A0A22", back: ["#7E1F45", "#4A0320"], edge: "#E2546F" },
+  { id: "rosal", name: "Rosal Flower Shop", type: "Flower shop", material: "Fresh blooms", goal: 8, have: 5, unit: "bouquet", reward: "Free small bouquet",
+    bg: "#D3C2E0", ink: "#45123A", back: ["#6E2A63", "#38102F"], edge: "#A58ABD" },
   { id: "gupit", name: "Gupit Kanto", type: "Barbershop", material: "Leather and stripe", goal: 6, have: 2, unit: "haircut", reward: "Free haircut",
     bg: "#151517", ink: "#F5F5F5", back: ["#3A3B40", "#0D0D0F"], edge: "#0B0B0C" },
   { id: "panaderia", name: "Panaderia Luz", type: "Bakery", material: "Gold foil", goal: 10, have: 4, unit: "visit", reward: "Free dozen pandesal",

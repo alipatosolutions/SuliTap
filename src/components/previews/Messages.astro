@@ -3,7 +3,7 @@ import Icon from "../Icon.astro";
 interface Props { name: "alert" | "inbox" | "choices" | "offer" }
 const { name } = Astro.props;
 const messages = [
-  { shop: "Perlas Milk Tea", image: "perlas", time: "1:42 PM", text: "Your free regular milk tea is ready. Show your code to get it." },
+  { shop: "Rosal Flower Shop", image: "rosal", time: "1:42 PM", text: "Your free small bouquet is ready. Show your code to get it." },
   { shop: "Kapihan Nene", image: "kapihan", time: "1:00 PM", text: "Double stamps from 2 to 5 PM today." },
   { shop: "Panaderia Luz", image: "panaderia", time: "Yesterday", text: "One more stamp for a free pan de coco." },
   { shop: "Gupit Kanto", image: "gupit", time: "October 18", text: "Time for a trim? Your card has 2 of 6 stamps." },
@@ -49,7 +49,7 @@ const entries = name === "offer" ? [messages[1]] : lock ? messages.slice(0, 2) :
       <span class="tile message">
         <span class:list={["thumb", m.image]} style={m.image !== "gupit" ? { backgroundImage: `url(/app-preview/card-${m.image}.webp)` } : {}}></span>
         <span class="copy">
-          <span class="line"><b>{m.shop}</b><span class="time">{lock ? (m.image === "perlas" ? "now" : "42 min ago") : m.time}</span></span>
+          <span class="line"><b>{m.shop}</b><span class="time">{lock ? (m.image === "rosal" ? "now" : "42 min ago") : m.time}</span></span>
           {m.text}
         </span>
       </span>
@@ -71,7 +71,7 @@ const entries = name === "offer" ? [messages[1]] : lock ? messages.slice(0, 2) :
   .message { display:flex; align-items:flex-start; gap: 3cqw; padding: 3.45cqw; }
   .message + .message { margin-top: 2.6cqw; }
   .thumb { flex: none; width: 11cqw; aspect-ratio:1; border-radius: 2.6cqw; background-size: 275%; background-position: 72% 49%; }
-  .perlas { background-position: 85% 55%; }
+  .rosal { background-position: 85% 55%; }
   .panaderia { background-position: 50% 85%; }
   .gupit { background:linear-gradient(95deg,#121212 78%,transparent 79%),repeating-linear-gradient(-40deg,#224168 0 1cqw,#fff 1cqw 2cqw,#ab1520 2cqw 3cqw,#fff 3cqw 4cqw); }
   .copy { flex:1; font-size: 4.25cqw; line-height: 1.33; }

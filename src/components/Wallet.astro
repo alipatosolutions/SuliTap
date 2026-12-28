@@ -8,7 +8,7 @@ const wallet = [
   { id: "linis", left: "Five more to go", next: "Then your next 7 kg wash is free.", rule: "One stamp for each load", last: "October 18" },
   { id: "ganda", left: "Four more to go", next: "Then your next gel polish is free.", rule: "One stamp for each visit", last: "October 9" },
   { id: "panaderia", left: "Six more to go", next: "Then you get a free dozen pandesal.", rule: "One stamp each day you buy", last: "Yesterday, 6:20 AM" },
-  { id: "perlas", have: 8, left: "Your free drink is ready", next: "Show your code to get a regular milk tea.", rule: "One stamp for each regular or large cup", last: "Today, 1:40 PM" },
+  { id: "rosal", have: 8, left: "Your bouquet is ready", next: "Show your code to get a free small bouquet.", rule: "One stamp for each bouquet", last: "Today, 1:40 PM" },
   { id: "gupit", left: "Four more to go", next: "Then your next haircut is free.", rule: "One stamp for each haircut", last: "October 12" },
   { id: "kapihan", left: "Three more to go", next: "Then your next brewed coffee is free.", rule: "One stamp each time you buy", last: "Today, 8:12 AM" },
 ].map((w) => { const c = cards.find((c) => c.id === w.id)!; return { ...c, ...w, have: w.have ?? c.have }; });
@@ -25,7 +25,7 @@ const wallet = [
     <div class="phone">
       <div class="screen">
         <div class="top" data-w-home>
-          <p><b>My cards</b><span>Your free milk tea at Perlas is ready.</span></p>
+          <p><b>My cards</b><span>Your free bouquet at Rosal is ready.</span></p>
           <i aria-hidden="true"><Icon name="Bell" size="100%" strokeWidth={1.8} /></i><i aria-hidden="true"><Icon name="Plus" size="100%" strokeWidth={1.8} /></i>
         </div>
         <button type="button" class="back" data-w-back hidden><Icon name="ChevronLeft" size={20} strokeWidth={2.2} /> My cards</button>
@@ -47,7 +47,7 @@ const wallet = [
 
         {wallet.map((c, i) => (
           <div class:list={["panel", `p-${c.id}`]} data-w-panel={i} data-name={c.name} hidden style={{ color: c.ink, "--paper": c.bg }}>
-            <p class="say"><b data-w-left>{c.left}</b><span data-w-next data-next={c.next} data-scan={c.have === c.goal ? "Staff scan this and give you the drink." : "Staff scan this to add your stamp."}>{c.next}</span></p>
+            <p class="say"><b data-w-left>{c.left}</b><span data-w-next data-next={c.next} data-scan={c.have === c.goal ? "Staff scan this and give you the bouquet." : "Staff scan this to add your stamp."}>{c.next}</span></p>
             <div class="stamps" style={{ "--n": c.goal === 8 ? 4 : c.goal === 6 ? 3 : 5 }}>
               {Array.from({ length: c.goal }, (_, n) => <span style={{ "--n": n }}><Stamp kind={c.id} gift={n === c.goal - 1 && c.have < c.goal} on={n < c.have} /></span>)}
             </div>
@@ -110,7 +110,7 @@ const wallet = [
   .rule b { font-weight: 700; }
   .rule span { font-size: 3.6cqw; opacity: .8; }
   .stamps { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3.4cqw; margin: 6cqw 0 6.5cqw; }
-  .p-linis .stamps, .p-perlas .stamps { gap: 4cqw 5.5cqw; }
+  .p-linis .stamps, .p-rosal .stamps { gap: 4cqw 5.5cqw; }
   .p-gupit .stamps { gap: 3.4cqw 9cqw; padding-inline: 5cqw; }
   .p-kapihan .stamps { gap: .8cqw; padding: .8cqw; background: #5A3B28; }
   .p-kapihan :global(.stamp > span) { border-radius: 0 !important; box-shadow: none !important; }

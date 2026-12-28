@@ -11,7 +11,7 @@ const parts: [string, string?, boolean?][] = [
   [".story .phone"],
   [".story .flip", "perspective(700px) rotateY(48deg)"],
   [".story .staff", "rotate(6deg)"],
-  ...["perlas", "gupit", "panaderia", "linis", "ganda"].map((k): [string, string, boolean] => [`#cards .stamp.k-${k}.is-on`, "", true]),
+  ...["rosal", "gupit", "panaderia", "linis", "ganda"].map((k): [string, string, boolean] => [`#cards .stamp.k-${k}.is-on`, "", true]),
   ["#cards .wrap"],
   ["#seasons .wrap"],
   ["#wallet .wrap"],

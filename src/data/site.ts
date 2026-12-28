@@ -1,7 +1,7 @@
 /** Pages of the site, used by the menu and the footer. */
 export const shopPages = [
   { slug: "cafes", id: "kapihan", label: "Cafés" },
-  { slug: "milk-tea", id: "perlas", label: "Milk tea shops" },
+  { slug: "flower-shops", id: "rosal", label: "Flower shops" },
   { slug: "barbershops", id: "gupit", label: "Barbershops" },
   { slug: "bakeries", id: "panaderia", label: "Bakeries" },
   { slug: "laundry", id: "linis", label: "Laundry shops" },
