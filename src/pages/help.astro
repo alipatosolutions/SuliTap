@@ -21,7 +21,7 @@ const groups = [
   { id: "team", name: "Your team", items: [
     ["Does each person need an account?", "Each person gets their own 4-digit PIN. It shows who gave every stamp."],
     ["Can staff share one PIN?", "Please don't. Separate PINs protect your staff as much as they protect you."],
-    ["Someone is leaving the shop.", "Tell our team at hello@sulitap.ph and we will help you remove their access."],
+    ["Someone is leaving the shop.", "Tell our team at alipatosolutions@gmail.com and we will help you remove their access."],
   ] },
   { id: "customers", name: "Your customers", items: [
     ["Do customers need to download an app?", "No. The card opens in Chrome or Safari."],
@@ -37,7 +37,7 @@ const groups = [
     ["The camera won't open.", "Allow camera access for the page in your browser settings, then reload. You can still find the customer by mobile number."],
     ["The code won't scan.", "Ask the customer to turn up their brightness and wait for a fresh code. Wiping the camera helps more often than you would think."],
     ["A customer is not getting alerts.", "Check that alerts are allowed for the card. On iPhone, the card must be on the Home Screen and opened from there. Nothing is sent from 9 PM to 8 AM."],
-    ["I need a person.", "Write to hello@sulitap.ph and tell us your shop's name and what you see on the screen."],
+    ["I need a person.", "Write to alipatosolutions@gmail.com and tell us your shop's name and what you see on the screen."],
   ] },
 ];
 ---
@@ -121,6 +121,6 @@ const groups = [
       g.querySelectorAll<HTMLElement>("[data-item]").forEach((d) => { const ok = words.every((w) => d.textContent!.toLowerCase().includes(w)); d.hidden = !ok; if (ok) here++; });
       g.hidden = !here; found += here;
     });
-    none.textContent = found ? "" : "No answer for that yet. Write to hello@sulitap.ph and we will help.";
+    none.textContent = found ? "" : "No answer for that yet. Write to alipatosolutions@gmail.com and we will help.";
   });
 </script>
