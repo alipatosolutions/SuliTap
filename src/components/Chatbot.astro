@@ -113,7 +113,7 @@ const demoLink: string = Astro.props.demoHref;
   const send = form.querySelector("button")!;
   const booking = chat.querySelector<HTMLAnchorElement>("[data-book-demo]")!;
   booking.addEventListener("click", () => chat.hidePopover());
-  const [starter, growth] = plans;
+  const [starter, growth, max] = plans;
 
   // Mobile keyboards can shrink the visible viewport without resizing the page.
   function fitChat() {
@@ -155,7 +155,7 @@ const demoLink: string = Astro.props.demoHref;
     },
     {
       match: /\b(seasons?|seasonal|halloween|christmas|summer|holidays?|events?|promos?)\b/,
-      text: "Yes. A shop can run a seasonal event next to its regular one, each with its own stamps, reward and QR code. Starter runs 2 stamp events at once, and Growth runs 5.",
+      text: "Yes. A shop can run a seasonal event next to its regular one, each with its own stamps, reward and QR code. Starter runs 2 stamp events at once, Growth runs 5, and Max runs 10.",
       link: { label: "See seasonal cards", href: "/#seasons" },
     },
     { match: /\b(near ?by|location|gps|geofenc\w*)\b/, text: "Yes. Customers who turn it on can get a reminder when they are close to your shop. It stays off for everyone else." },
@@ -165,22 +165,22 @@ const demoLink: string = Astro.props.demoHref;
     { match: /\b(cancel|stop|quit|cancellation|end my subscription|downgrade)\b/, text: "You can stop any time. " + faqs.cancel.a },
     {
       match: /\b(set ?up fee|setup cost|credit card required|need a credit card|payment details)\b/,
-      text: "Setup is free on both plans, and the 14-day trial starts at your first real stamp with no payment details asked.",
+      text: "Setup is free on all plans, and the 14-day trial starts at your first real stamp with no payment details asked.",
     },
     {
       match: /\b(texts?|sms)\b/,
-      text: "Starter includes 100 texts each month and Growth includes 250. You can buy 100 more texts for ₱200, and when texts run out, sign-in codes go by email so nobody is blocked.",
+      text: "Starter includes 100 texts each month, Growth includes 250, and Max includes 500. You can buy 100 more texts for ₱200, and when texts run out, sign-in codes go by email so nobody is blocked.",
       link: { label: "Compare plans", href: "/#pricing" },
     },
     {
       match: /\b(how many|number of|limit|unlimited)\b.*\b(staff|employees|cards?|events?|cashiers|members)\b/,
-      text: "Both plans include unlimited members and staff (subject to fair use). Starter runs 2 stamp events at once for one shop, and Growth runs 5 across up to 3 branches.",
+      text: "All plans include unlimited members and staff (subject to fair use). Starter runs 2 stamp events at once for one shop, Growth runs 5 across up to 3 branches, and Max runs 10 across up to 10 branches.",
       link: { label: "Compare plans", href: "/#pricing" },
     },
     { match: /\b(apps?|download|install|wallet|android|iphone|browser)\b/, text: faqs.app.a },
     {
-      match: /\b(pric(e|es|ing)|costs?|plans?|how much|magkano|monthly|annual|annually|yearly|fees?|rates?|starter|growth|branches)\b/,
-      text: `${starter.name} is ${starter.monthly} a month or ${starter.annual} a year for one shop. ${growth.name} is ${growth.monthly} a month or ${growth.annual} a year for up to 3 branches. Every shop starts with 14 days free with everything in Growth. Have 4 or more branches? Talk to us.`,
+      match: /\b(pric(e|es|ing)|costs?|plans?|how much|magkano|monthly|annual|annually|yearly|fees?|rates?|starter|growth|max|branches)\b/,
+      text: `${starter.name} is ${starter.monthly} a month or ${starter.annual} a year for one shop. ${growth.name} is ${growth.monthly} a month or ${growth.annual} a year for up to 3 branches. ${max.name} is ${max.monthly} a month or ${max.annual} a year for up to 10 branches. Every shop starts with 14 days free with everything in Growth. More than 10 branches? Talk to us.`,
       link: { label: "Compare plans", href: "/#pricing" },
     },
     {

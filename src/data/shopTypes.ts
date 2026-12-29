@@ -25,7 +25,7 @@ export const shopTypes: ShopType[] = [
     asks: [
       { q: "Will it slow down my morning line?", a: "It is one scan. The customer flips their card, staff point a phone at the code, and the stamp lands." },
       { q: "Can I give a stamp only for drinks?", a: "Yes. You set the rule, such as one stamp per drink or one per visit, and your team follows it." },
-      { q: "Can I run a summer card beside the regular one?", a: "Yes. Starter runs 2 stamp cards at once, and Growth runs 5." },
+      { q: "Can I run a summer card beside the regular one?", a: "Yes. Starter runs 2 stamp events at once, Growth runs 5, and Max runs 10." },
     ],
   },
   {
@@ -128,7 +128,7 @@ export const shopTypes: ShopType[] = [
     event: { name: "Valentine's set", rule: "Any gel service in February", stamps: 3, reward: "Free nail art", icon: "Heart" },
     alert: "Happy birthday, Ana! We added a stamp to your card.", say: "Ma'am, may stamp card po kami sa phone. Limang visit, may libreng gel polish.", menuTitle: "Every service, with time and price.",
     asks: [
-      { q: "Can the card match my studio's look?", a: "Yes. We design the material, colors, lettering and stamps around your brand, on both plans." },
+      { q: "Can the card match my studio's look?", a: "Yes. We design the material, colors, lettering and stamps around your brand, on all plans." },
       { q: "Can clients book through the page?", a: "The page shows your services, times and prices. Bookings still go through you." },
       { q: "Can I add my own seasonal cards?", a: "Yes. Choose an icon, a shape, the number of stamps and the reward. It takes a few taps." },
     ],

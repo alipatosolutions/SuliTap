@@ -239,7 +239,7 @@ const thumb = "/app-preview/thumb-kapihan.webp";
             <p class="row"><span>Main branch</span><b>Liza, Marco</b></p>
             <p class="row"><span>Plaza branch</span><b>Joy</b></p>
           </div>
-          <p class="small">Every stamp carries a name, and can be undone for a few seconds. Growth covers up to 3 branches, with a report for each.</p>
+          <p class="small">Every stamp carries a name, and can be undone for a few seconds. Growth covers up to 3 branches and Max covers up to 10, with a report for each.</p>
         </div>
         <div class="demo">
           <p class="ask">Who is at the counter?</p>
@@ -277,7 +277,7 @@ const thumb = "/app-preview/thumb-kapihan.webp";
             <p class="row"><span>Looks like</span><b data-look-note>{looks[0].note}</b></p>
             <div class="looks" role="group" aria-label="Sample designs">{looks.map((l, i) => <button type="button" data-look={l.src} data-note={l.note} aria-label={l.name} aria-pressed={i === 0 ? "true" : "false"}><img src={`/app-preview/thumb-${l.id}.webp`} width="90" height="55" alt="" loading="lazy" /></button>)}</div>
           </div>
-          <p class="small">These are samples. Yours starts from your own logo, colors and story, on both plans.</p>
+          <p class="small">These are samples. Yours starts from your own logo, colors and story, on all plans.</p>
         </div>
         <div class="see big"><p class="who">Your customer keeps</p><img class="hold" data-look-out src={looks[0].src} width="1148" height="700" alt="Sample card" loading="lazy" /></div>
       </article>
@@ -323,7 +323,7 @@ const thumb = "/app-preview/thumb-kapihan.webp";
           <p class="who">We do</p>
           <h4>You run the shop. We do the setup.</h4>
           <ol class="form jobs">{jobs.map((j, i) => <li style={{ "--i": i }}><i><Icon name="Check" size={19} strokeWidth={3} /></i>{j}</li>)}</ol>
-          <p class="small">Setup is free on both plans.</p>
+          <p class="small">Setup is free on all plans.</p>
           <button type="button" class="go alone" data-play><Icon name="Play" size={18} /> <span>Play it again</span></button>
         </div>
         <div class="see big"><p class="who">You get</p>

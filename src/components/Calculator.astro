@@ -11,6 +11,7 @@ import Stamp from "./Stamp.astro";
           <span data-flip-indicator></span>
           <button type="button" data-plan="399" data-flip-active="true" aria-pressed="true">Starter ₱399</button>
           <button type="button" data-plan="799" data-flip-active="false" aria-pressed="false">Growth ₱799</button>
+          <button type="button" data-plan="1499" data-flip-active="false" aria-pressed="false">Max ₱1,499</button>
         </div>
         <label for="profit">What you earn from one visit, after costs <output data-profit>₱70</output></label>
         <input id="profit" type="range" min="20" max="400" step="5" value="70" />
@@ -51,6 +52,10 @@ import Stamp from "./Stamp.astro";
     .grid { grid-template-columns: minmax(0, 1fr); }
     .dots { grid-template-columns: repeat(10, 1fr); }
     label { align-items: center; }
+  }
+  @media (width < 560px) {
+    .seg { width: 100%; }
+    .seg button { flex: 1 1 auto; padding-inline: .55em; font-size: .88rem; white-space: nowrap; }
   }
 </style>
 

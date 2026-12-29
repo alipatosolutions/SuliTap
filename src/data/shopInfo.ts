@@ -37,16 +37,32 @@ export const plans = [
     ],
     featured: false,
   },
+  {
+    id: "max",
+    name: "Max",
+    who: "Up to 10 branches",
+    monthly: "₱1,499",
+    annual: "₱14,990",
+    features: [
+      "Everything in Growth",
+      "10 stamp events at once",
+      "500 texts each month",
+      "Multi-branch setup",
+      "Staff training per branch",
+      "Priority support",
+    ],
+    featured: false,
+  },
 ];
 
 export const faqs = {
   custom: {
     q: "Do I have to pick one of the sample cards?",
-    a: "No. The cards on this page are samples. We design yours around your business, brand and preferences, on both plans.",
+    a: "No. The cards on this page are samples. We design yours around your business, brand and preferences, on all plans.",
   },
   stamps: {
     q: "Can I make my own events and stamps?",
-    a: "Yes, on both plans. Name the event, choose an icon and a shape for the stamp, then set how many stamps are needed and the reward.",
+    a: "Yes, on all plans. Name the event, choose an icon and a shape for the stamp, then set how many stamps are needed and the reward.",
   },
   app: {
     q: "Do customers need to download an app?",
@@ -66,7 +82,7 @@ export const faqs = {
   },
   setup: {
     q: "Do you really set it up for me?",
-    a: "Yes, free on both plans. Send us your logo, colors and menu or service list, even as a photo. We design the card, set up your page and counter poster, and train your staff. Only hand-made artwork is a paid extra.",
+    a: "Yes, free on all plans. Send us your logo, colors and menu or service list, even as a photo. We design the card, set up your page and counter poster, and train your staff. Only hand-made artwork is a paid extra.",
   },
   trial: {
     q: "How does the free trial work?",
@@ -78,6 +94,6 @@ export const faqs = {
   },
   cancel: {
     q: "What happens if I stop or move down a plan?",
-    a: "Your shop stays active until the end of the period you paid for, and customers get 30 days to claim earned rewards. Moving from Growth to Starter lets you pick which 2 events stay, and people on the others get 30 days to finish and claim.",
+    a: "Your shop stays active until the end of the period you paid for, and customers get 30 days to claim earned rewards. Moving to a smaller plan lets you pick which active events stay, and people on the others get 30 days to finish and claim.",
   },
 };

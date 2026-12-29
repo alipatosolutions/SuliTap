@@ -45,7 +45,7 @@ const signs: Record<string, string> = { regular: "Coffee", summer: "Sun", hallow
         <input id="month" type="range" min="1" max="12" step="1" value="12" aria-valuetext="December, Christmas Mornings" data-names={full.join(",")} />
         <div class="ticks" aria-hidden="true">{months.map((m, i) => <span class:list={[seasons.some((s) => (s.months as readonly number[]).includes(i + 1)) && "has"]}>{m}</span>)}</div>
       </div>
-      <p>Create an event for any day you like. Run two cards at once on Starter, or five on Growth.</p>
+      <p>Create an event for any day you like. Run 2 stamp events at once on Starter, 5 on Growth, or 10 on Max.</p>
     </div>
   </div>
 </section>

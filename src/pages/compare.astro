@@ -5,7 +5,7 @@ import Icon from "../components/Icon.astro";
 const quiz = [
   { id: "people", q: "How many regulars do you have?", a: [["few", "Under 20"], ["some", "20 to 100"], ["many", "Over 100"]] },
   { id: "design", q: "Who should design the card?", a: [["me", "I'll do it myself"], ["you", "Please do it for me"]] },
-  { id: "shops", q: "How many branches?", a: [["one", "One"], ["three", "Two or three"], ["more", "More than three"]] },
+  { id: "shops", q: "How many branches?", a: [["one", "One"], ["three", "2 or 3"], ["ten", "4 to 10"], ["more", "More than 10"]] },
   { id: "wallet", q: "Do customers need it in Apple or Google Wallet?", a: [["yes", "Yes, a must"], ["no", "Their browser is fine"]] },
 ];
 const rows: [string, string, string, string][] = [
@@ -13,7 +13,7 @@ const rows: [string, string, string, string][] = [
   ["If the card is lost", "The stamps are gone", "Depends on the app", "Staff find the customer by mobile number"],
   ["Copied stamps", "Possible", "Depends on the app", "Code changes every 45 seconds and works once"],
   ["Phone alerts", "No", "Depends on the app", "Yes, for customers who allow them"],
-  ["Seasonal cards", "Print a new set", "Depends on the app", "Yes, on both plans"],
+  ["Seasonal cards", "Print a new set", "Depends on the app", "Yes, on all plans"],
   ["Menu or services page", "No", "Depends on the app", "Yes"],
   ["Pay with GCash or Maya", "Depends on the printer", "Depends on the app", "Yes"],
   ["Apple or Google Wallet card", "No", "Some have it", "Not yet"],
@@ -94,9 +94,10 @@ const rows: [string, string, string, string][] = [
   const picked: Record<string, string> = {};
   const answer = (): [string, string, boolean] => {
     if (picked.wallet === "yes") return ["Another app fits you better today.", "SuliTap cards open in the phone's browser. They are not in Apple or Google Wallet yet.", false];
-    if (picked.shops === "more") return ["Let's talk first.", "Growth covers up to 3 branches. Book a call and tell us how your branches work.", true];
+    if (picked.shops === "more") return ["Let's talk first.", "Max covers up to 10 branches. Book a call and tell us how your branches work.", true];
     if (picked.people === "few") return ["Paper is fine for now.", "With a small group you already know everyone. Come back when you start forgetting faces.", false];
     if (picked.design === "me") return ["A make-it-yourself app could work.", "If you enjoy designing, you may like that better. With SuliTap we design the card, and you make your own events and stamps.", true];
+    if (picked.shops === "ten") return ["Yes. Max fits you.", "₱1,499 a month for up to 10 branches, with multi-branch setup, staff training per branch and priority support. The first 14 days are free.", true];
     return picked.shops === "three" ? ["Yes. Growth fits you.", "₱799 a month for up to 3 branches, with a report for each. The first 14 days are free.", true] : ["Yes. Starter fits you.", "₱399 a month for one shop. We design the card and set it up with you. The first 14 days are free.", true];
   };
   const render = () => {
