@@ -70,14 +70,16 @@ function positionIndicator(indicator: HTMLElement, btn: HTMLElement, animate: bo
   const bRect = btn.getBoundingClientRect();
   if (bRect.width === 0 || bRect.height === 0) return;
 
-  const left = bRect.left - cRect.left - container.clientLeft + container.scrollLeft;
-  const top = bRect.top - cRect.top - container.clientTop;
+  // The button may still be squashed by its press, so take its resting size around its center.
+  const width = btn.offsetWidth, height = btn.offsetHeight;
+  const left = bRect.left + (bRect.width - width) / 2 - cRect.left - container.clientLeft + container.scrollLeft;
+  const top = bRect.top + (bRect.height - height) / 2 - cRect.top - container.clientTop;
   const isUnderline = indicator.dataset.flipIndicator === "underline";
   const currentOpacity = Number(gsap.getProperty(indicator, "opacity") || 0);
 
   const targetVars: gsap.TweenVars = isUnderline
-    ? { x: left, width: bRect.width, opacity: 1 }
-    : { x: left, y: top, width: bRect.width, height: bRect.height, opacity: 1 };
+    ? { x: left, width, opacity: 1 }
+    : { x: left, y: top, width, height, opacity: 1 };
 
   if (!animate || prefersReducedMotion) {
     gsap.set(indicator, targetVars);

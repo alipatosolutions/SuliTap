@@ -5,14 +5,7 @@ import { plans } from "../data/shopInfo";
 
 <section id="pricing" class="sec">
   <div class="wrap">
-    <div class="head">
-      <h2 class="h2" data-split>Simple peso plans.</h2>
-      <div id="pricing-billing-group" class="seg" data-flip-group role="group" aria-label="Billing">
-        <span data-flip-indicator></span>
-        <button type="button" data-billing="monthly" data-flip-active="true" aria-pressed="true">Monthly</button>
-        <button type="button" data-billing="annual" data-flip-active="false" aria-pressed="false">Yearly, 2 months free</button>
-      </div>
-    </div>
+    <h2 class="h2" data-split>Simple peso plans.</h2>
 
     <div class="trial" data-trial>
       <h3>14 days free.</h3>
@@ -20,12 +13,22 @@ import { plans } from "../data/shopInfo";
       <div class="days" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i>{i + 1}</i>)}</div>
     </div>
 
-    <div class="plans">
+    <div id="pricing-billing-group" class="seg billing" data-flip-group role="group" aria-label="Billing">
+      <span data-flip-indicator></span>
+      <button type="button" data-billing="monthly" data-flip-active="true" aria-pressed="true">Monthly</button>
+      <button type="button" data-billing="annual" data-flip-active="false" aria-pressed="false">Yearly <span class="tag">2 months free</span></button>
+    </div>
+
+    <div class="plans" data-mode="monthly">
       {plans.map((p) => (
         <article class:list={["plan", p.featured && "is-main"]}>
           <h3 class="h3">{p.name}</h3>
           <p>{p.who}</p>
           <p class="price" data-monthly={p.monthly} data-annual={p.annual}><span class="roll"><b>{p.monthly}</b></span><small data-period>a month</small></p>
+          <div class="deal">
+            <p class="on-monthly">Or {p.annual} a year</p>
+            <p class="on-annual"><s><span class="sr-only">Twelve months would cost </span>{p.fullYear}</s> <b>You save {p.saved}</b></p>
+          </div>
           <ul>{p.features.map((f) => <li><Icon name="Check" size={19} strokeWidth={2.5} />{f}</li>)}</ul>
           <a class:list={["btn", !p.featured && "btn-line"]} href="#demo">Book a demo <Icon name="ArrowRight" size={18} strokeWidth={2.2} /></a>
         </article>
@@ -44,8 +47,20 @@ import { plans } from "../data/shopInfo";
 <style>
   #pricing { background: #fff; }
   #pricing { padding-bottom: 0; }
-  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 28px; }
-  .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+  .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+  .billing { display: flex; width: fit-content; margin: clamp(28px, 3.2vw, 44px) auto 0; padding: 6px; border-radius: 18px; background: color-mix(in srgb, #CCEAD9 62%, #fff); }
+  .billing button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 1.4em; border-radius: 13px; font-size: 1.06rem; white-space: nowrap; }
+  .billing button[aria-pressed="true"] { color: #fff; }
+  .billing [data-flip-indicator] { border-radius: 13px; background: var(--color-emerald-dark); }
+  /* Until the sliding marker is placed, the chosen button carries its own color. */
+  .billing:not(:has([data-flip-indicator][style])) button[aria-pressed="true"] { background: var(--color-emerald-dark); }
+  .tag { padding: 5px 10px 6px; border-radius: 9px; background: var(--color-lime); color: var(--color-forest-deep); font-size: .94rem; font-weight: 700; line-height: 1.1; }
+  .deal { display: grid; margin: 12px 0 clamp(24px, 2.6vw, 38px); font-size: 1.06rem; font-weight: 600; line-height: 1.35; }
+  .deal p { grid-area: 1 / 1; transition: opacity .3s var(--ease), translate .45s var(--ease), visibility .3s; }
+  .deal s { margin-right: 8px; font-weight: 500; opacity: .8; }
+  .deal b { font-weight: 750; color: var(--color-emerald-dark); }
+  .is-main .deal b { color: var(--color-lime); }
+  [data-mode="monthly"] .on-annual, [data-mode="annual"] .on-monthly { visibility: hidden; opacity: 0; translate: 0 10px; }
   .trial { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 6px clamp(28px, 4vw, 64px); align-items: center; margin-top: clamp(32px, 4.6vw, 68px); padding: clamp(24px, 2.6vw, 40px) clamp(26px, 3.6vw, 56px); border-radius: 28px; background: var(--color-lime); color: var(--color-forest-deep); }
   .trial h3 { align-self: end; font: 700 clamp(3.5rem, 7.4vw, 7.2rem)/.9 var(--font-display); letter-spacing: -.055em; }
   .trial p { text-wrap: balance; align-self: start; margin-top: 10px; font-size: clamp(1.06rem, 1.3vw, 1.25rem); line-height: 1.45; }
@@ -56,9 +71,8 @@ import { plans } from "../data/shopInfo";
   .is-main .btn { --b: #fff; --f: var(--color-emerald-dark); }
   .is-main :focus-visible { outline-color: #fff; }
   .plan > p { margin-top: 4px; }
-  .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: clamp(24px, 2.6vw, 38px) 0 !important; }
-  .roll { display: block; overflow: hidden; padding: .06em .05em .06em 0; margin-block: -.06em; font: 700 clamp(2.8rem, 4.1vw, 4.5rem)/.88 var(--font-display); letter-spacing: -.05em; }
-  .plan:not(.is-main) .roll { font-size: clamp(2.45rem, 3.45vw, 3.8rem); }
+  .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: clamp(24px, 2.6vw, 38px) 0 0 !important; }
+  .roll { display: block; overflow: hidden; padding: .06em .05em .06em 0; margin-block: -.06em; font: 700 clamp(2.7rem, 4.1vw, 4.4rem)/.88 var(--font-display); letter-spacing: -.05em; }
   .roll b { display: block; font-weight: 700; }
   small { font-size: 1.05rem; font-weight: 600; white-space: nowrap; }
   ul { display: grid; gap: 12px 24px; margin-bottom: clamp(28px, 3vw, 44px); }
@@ -71,17 +85,23 @@ import { plans } from "../data/shopInfo";
   @media (width < 1100px) { .foot { grid-template-columns: repeat(2, 1fr); } }
   @media (width < 1024px) {
     .plans { grid-template-columns: minmax(0, 1fr); }
-    .roll, .plan:not(.is-main) .roll { font-size: clamp(3.2rem, 8.5vw, 4.8rem); }
+    .roll { font-size: clamp(3.2rem, 8.5vw, 4.8rem); }
   }
   @media (width < 900px) {
     .trial { grid-template-columns: minmax(0, 1fr); gap: 10px; border-radius: 26px; }
     .days { grid-area: auto; gap: 6px; margin-top: 10px; }
     .plan { border-radius: 26px; }
-    .seg { width: 100%; }
-    .seg button { flex: 1 1 auto; padding-inline: .5em; white-space: nowrap; }
+    .billing { width: 100%; max-width: 460px; }
+    .billing button { flex: 1 1 auto; gap: 8px; padding-inline: .6em; }
   }
   @media (width < 600px) { .foot { grid-template-columns: minmax(0, 1fr); } }
   @media (width < 560px) { .btn { width: 100%; } }
+  @media (width < 360px) { .billing button { gap: 6px; padding-inline: .45em; font-size: 1rem; } .tag { padding-inline: 7px; font-size: .86rem; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .billing [aria-pressed="true"] .tag { animation: tag-stamp .42s .1s cubic-bezier(.5, 0, .6, 1) backwards; }
+  }
+  @keyframes tag-stamp { from { scale: 1.45; rotate: -9deg; } 60% { scale: .93; rotate: 2deg; } }
+  @media (prefers-reduced-motion: reduce) { .deal p { transition: none; } }
 </style>
 
 <script>
@@ -99,15 +119,19 @@ import { plans } from "../data/shopInfo";
   const group = document.getElementById("pricing-billing-group")!;
   const buttons = [...group.querySelectorAll<HTMLButtonElement>("[data-billing]")];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const plansEl = document.querySelector<HTMLElement>("#pricing .plans")!;
+  const rolls = new Map<HTMLElement, gsap.core.Timeline>();
   buttons.forEach((b) => b.addEventListener("click", () => {
     if (b.getAttribute("aria-pressed") === "true") return;
     const mode = b.dataset.billing as "monthly" | "annual", dir = mode === "annual" ? 1 : -1;
     buttons.forEach((o) => { o.setAttribute("aria-pressed", String(o === b)); o.setAttribute("data-flip-active", String(o === b)); });
     window.__sulitapFlipIndicator?.(group, b);
+    plansEl.dataset.mode = mode;
     document.querySelectorAll<HTMLElement>("#pricing .price").forEach((p) => {
       const n = p.querySelector("b")!, set = () => { n.textContent = p.dataset[mode]!; p.querySelector("[data-period]")!.textContent = mode === "annual" ? "a year" : "a month"; };
       if (reduced) return set();
-      gsap.timeline({ overwrite: true }).to(n, { yPercent: -110 * dir, duration: 0.26, ease: "power3.in" }).add(set).fromTo(n, { yPercent: 110 * dir }, { yPercent: 0, duration: 0.5, ease: "power3.out" });
+      rolls.get(p)?.kill();
+      rolls.set(p, gsap.timeline().to(n, { yPercent: -110 * dir, duration: 0.26, ease: "power3.in" }).add(set).fromTo(n, { yPercent: 110 * dir }, { yPercent: 0, duration: 0.5, ease: "power3.out" }));
     });
   }));
 </script>
