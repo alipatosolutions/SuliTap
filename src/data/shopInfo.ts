@@ -1,10 +1,13 @@
+const peso = (n: number) => `₱${n.toLocaleString("en-US")}`;
+// A year costs ten months, so two are free. Change only the monthly price.
+const prices = (month: number) => ({ monthly: peso(month), annual: peso(month * 10), fullYear: peso(month * 12), saved: peso(month * 2) });
+
 export const plans = [
   {
     id: "starter",
     name: "Starter",
     who: "One shop with regulars",
-    monthly: "₱399",
-    annual: "₱3,990",
+    ...prices(399),
     features: [
       "Unlimited members and staff*",
       "2 stamp events at once",
@@ -23,8 +26,7 @@ export const plans = [
     id: "growth",
     name: "Growth",
     who: "Up to 3 branches",
-    monthly: "₱799",
-    annual: "₱7,990",
+    ...prices(799),
     features: [
       "Everything in Starter",
       "5 stamp events at once",
@@ -41,8 +43,7 @@ export const plans = [
     id: "max",
     name: "Max",
     who: "Up to 10 branches",
-    monthly: "₱1,499",
-    annual: "₱14,990",
+    ...prices(1499),
     features: [
       "Everything in Growth",
       "10 stamp events at once",
